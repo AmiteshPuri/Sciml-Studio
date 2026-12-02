@@ -21,6 +21,10 @@ You bring a model (yours, someone else's or a public checkpoint), or only its st
 | [docs/06-tools.md](docs/06-tools.md) | Open-source tools with version, licence and verdict |
 | [docs/07-data-and-models.md](docs/07-data-and-models.md) | Datasets, checkpoints, contamination |
 | [docs/08-roadmap.md](docs/08-roadmap.md) | Slices, risks, decisions |
+| [docs/09-experience.md](docs/09-experience.md) | How a model is tested and its results explored |
+| [docs/10-all-domains.md](docs/10-all-domains.md) | One contract from neural ODEs and SDEs to CFD on meshes |
+| [docs/11-build-with.md](docs/11-build-with.md) | PhysicsNeMo, OpenFOAM, Hugging Face, FAISS: build with them, not on them |
+| [docs/12-maps.md](docs/12-maps.md) | Mind map, decision graph, system and journey |
 
 `docs/overview.html` is a one-page visual summary. `docs/evidence/` holds the scripts and registry snapshots behind the numbers.
 

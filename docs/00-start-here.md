@@ -1,4 +1,22 @@
-# SciML Evaluation Studio: concept and system design
+# SciML Studio: concept and system design
+
+## Update, 2026-12-02
+
+The goal widened: one testing ground for everyone, for every kind of AI-for-science model (neural ODEs, SDEs, PDE operators, CFD surrogates, chaotic systems), with the experience of testing and reading results at the centre. Four new documents answer that:
+
+| File | Question it answers |
+| --- | --- |
+| [09-experience](09-experience.md) | How does someone test a model and understand the result? Goals that can be measured, four ways in, five levels of a result, explorers, the simulation lab, how it is validated |
+| [10-all-domains](10-all-domains.md) | Can one contract cover ODE to CFD? What applies where, known-answer tests, domain packs |
+| [11-build-with](11-build-with.md) | Is it fine to build on PhysicsNeMo, OpenFOAM and others? Licences, trademarks, Hugging Face limits, FAISS, Rust, what PINNeAPPle's build teaches |
+| [12-maps](12-maps.md) | Mind map of the problem, the graph used to reach decisions, the system and the journey |
+
+Three findings from today changed the plan. Windows blocked torch in both of your environments and a freshly installed NumPy (C17), so compute moves to WSL2. Distance from the training data detects shifts but correlates negatively with error (A14), so the interface shows novelty and difficulty separately. Hugging Face now charges for Gradio and Docker Spaces but static pages are free and can read Hub data directly (C16, C18), so the public hub is a static page.
+
+The roadmap and decisions in [08](08-roadmap.md) and the scope in [03](03-concept.md) were revised to match.
+
+---
+
 
 Date: 2026-12-01. Phase: concept, system design and thinking. **Nothing has been built.** Building waits for your permission.
 
@@ -29,6 +47,7 @@ So the proposed product is a **test bench with a checker and an evidence record*
 | [06-tools](06-tools.md) | Which open-source tools, with version, licence, Python range, Windows support and verdict | reference |
 | [07-data-and-models](07-data-and-models.md) | Which datasets and checkpoints, what can be verified, contamination | 10 |
 | [08-roadmap](08-roadmap.md) | Slices with exit tests, the CFD track bound to them, risks, decisions | 10 |
+| [09-experience](09-experience.md) to [12-maps](12-maps.md) | The update of 2026-12-02 (above) | 40 |
 
 If you only read two: 01 and 04. The decisions that need you are at the end of 08.
 

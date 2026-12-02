@@ -146,6 +146,22 @@ Measured, `exp11.py`. Of 20 facts a physics-aware evaluation needs, the files an
 
 These are listed as evidence that metric code needs one tested home, not as criticism. The same class of bug existed in The Well's trainer (B5).
 
+### A14. Distance from the training data detects a shift but does not predict error
+
+Measured, `exp13.py`, NumPy only on the CPU (torch was blocked by Windows at the time, C17). Fully dealiased Kolmogorov flow at 64², trained at viscosity 1e-3 only (24 trajectories), tested at five viscosities with fresh seeds (12 trajectories each, 24 one-step pairs per trajectory). Distance: exact 5-nearest-neighbour distance to the training frames on standardised log energy spectra, which is what a flat FAISS index computes. Model: a per-mode linear one-step operator fitted on the training pairs.
+
+| viscosity | mean distance | AUROC against in-distribution cases | model one-step error | persistence one-step error | model / persistence |
+| --- | --- | --- | --- | --- | --- |
+| 4e-3 | 18.8 | 1.00 | 0.041 | 0.041 | 1.02 |
+| 2e-3 | 7.5 | 0.98 | 0.057 | 0.056 | 1.01 |
+| 1e-3 (training regime) | 3.7 | | 0.076 | 0.076 | 1.01 |
+| 5e-4 | 4.4 | 0.85 | 0.095 | 0.095 | 1.00 |
+| 2.5e-4 | 6.9 | 0.98 | 0.114 | 0.114 | 1.00 |
+
+- The distance flags every shifted regime (AUROC 0.85 to 1.00).
+- Across all 60 test cases it correlates **negatively** with the model's error (Spearman -0.43): the far-away high-viscosity flows are easier. Against excess error (model over persistence) the correlation is weak (+0.30).
+- Limit: this simple model is almost exactly persistence, so it shows nothing about how a real neural surrogate degrades. What it does show is that novelty and difficulty are different axes, and a single "OOD score" would mislead.
+
 ---
 
 ## B. What public sources show
@@ -192,6 +208,11 @@ These are listed as evidence that metric code needs one tested home, not as crit
 | C13 | Hashing cost | 0.5 GB/s SHA-256 on this machine: 6.5 s for `dataset.h5`, about 33 min per TB | Measured |
 | C14 | SQLite location | The project folder is inside OneDrive. WAL needs all processes on one host and does not work on network filesystems (SQLite docs). Databases and stores must live outside synced folders | Verified; the risk for OneDrive is inferred |
 | C15 | SFNO on Windows | `torch-harmonics` 0.9.x publishes Linux wheels only | Verified, PyPI |
+| C16 | Can a static web page read Hub data directly? | Yes. A public dataset file answered a cross-origin range request with `206 Partial Content`, and the CDN copy of a large binary file returned `access-control-allow-origin: *` with the requested byte range. Preflight for the `range` header is allowed | Measured on 2026-12-02 |
+| C17 | Is native Windows reliable for compute here? | No, on this machine. On 2026-12-02 Smart App Control blocked torch in the conda base environment (`caffe2_nvrtc.dll`, then `_C`), torch in `pinns` (`asmjit.dll`), a freshly installed NumPy (`_umath_linalg`), and FAISS (`_swigfaiss`) in a new environment. Retrying did not help within minutes. These libraries loaded the day before | Measured, Windows Code Integrity log |
+| C18 | What does the Hub host for free? | Static Spaces are free for everyone. Gradio and Docker Spaces need a paid plan to create; free accounts in good standing can host 2 ZeroGPU Spaces. Spaces have 16 GB RAM, 2 CPU cores and 50 GB non-persistent disk by default. Jobs need a positive credit balance | Verified, Hub documentation |
+| C19 | Does PhysicsNeMo run on Windows? | Its CUDA 12 backend is Linux-only (README). The basic install uses PyPI's default PyTorch and is a pure-Python wheel; whether it works on Windows was not tested | Verified README; install not tested |
+| C20 | Can a product use the name OpenFOAM? | OpenCFD's policy: the marks may be used only to refer to its software; not in names of goods or services without a written licence, not in company or domain names, not shortened or recapitalised, and without implying endorsement. Its guidelines discourage names such as `hydrostaticFoam` | Verified, OpenCFD pages |
 
 ## D. Closest existing work
 

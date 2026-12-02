@@ -22,6 +22,7 @@ Three sentences that define its boundary:
 | A SciML researcher writing or reviewing a paper | Defensible tables, a supplement a reviewer can re-run | Bring-your-own-predictions, LaTeX export, `ses verify` | Slices 1 to 4 |
 | A research group | The same protocol for every student's model, regressions caught | Gates in CI, shared registry folder | Slice 5 on |
 | An engineer choosing a surrogate | "Is it good enough for this design range?" | Operating envelope, QoI tolerances | Slice 5 on |
+| Anyone browsing the field | "Which models are verified on which data, and where do they break?" | The public hub and its verified records | Slice 7 on |
 
 What would make them not use it: needing to write an adapter before seeing anything, needing a server, being blocked without explanation, or numbers that disagree with their own and no way to see why.
 
@@ -62,13 +63,17 @@ The value is integration, defaults and the record. If that turns out not to be e
 
 ## Scope
 
-**v1:** fields on regular grids in 1D and 2D, steady and time-dependent, periodic and wall-bounded. Deterministic, ensemble and sampling models. Local machine, one GPU. Command line, Python, HTML report, viewer.
+Revised on 2026-12-02: the goal is one testing ground for everyone and for every kind of AI-for-science model, with the testing experience at the centre ([09](09-experience.md), [10](10-all-domains.md), [11](11-build-with.md)).
 
-**v1.1:** meshes (cylinder flow), 3D by slices, SSH or Slurm worker, Hugging Face import with three verified entries.
+**The contract covers everything from the start:** vector states (ODEs, neural ODEs, SDEs, chaotic systems), grids (PDE fields), meshes (CFD), with deterministic, ensemble and statistical truth.
 
-**Later, on demand:** probes of frozen representations (your I-JEPA work needs this: fit a closed-form readout on some cases, score on others), detection benchmarks, inverse problems.
+**Packs arrive one at a time:** grid PDEs and ODEs, then SDEs and chaos, then CFD on meshes. Each item is listed, exercised or validated, and only validated items appear on the public hub.
 
-**Not planned:** hosted service, multi-user accounts, training, climate, molecular dynamics, a model zoo.
+**For everyone:** a local Studio that anyone installs, and a public hub that costs nothing to run because it is a static page reading Hub datasets. Other people's models run on their own machines; only predictions and records are published.
+
+**Later, on demand:** probes of frozen representations (your I-JEPA work needs this), particles, detection benchmarks, inverse problems, an MCP server for AI assistants.
+
+**Not planned:** running other people's models on our servers, multi-user accounts, training, climate, a model zoo of our own.
 
 ## Ideas worth keeping in view
 

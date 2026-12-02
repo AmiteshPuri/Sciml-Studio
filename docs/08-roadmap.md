@@ -4,25 +4,26 @@ Nothing starts without your go-ahead. Durations are rough guesses for one person
 
 ## 1. Slices
 
-Each slice is usable on its own and ends with a test that can fail.
+Revised on 2026-12-02 for the wider goal: every kind of AI-for-science model, a public surface for everyone, and the experience of [09](09-experience.md) at the centre. Each slice is usable on its own and ends with a test that can fail. Sizes are rough guesses at about ten hours a week.
 
 | # | Slice | You can then | Exit test | Size |
 | --- | --- | --- | --- | --- |
-| S0 | **Paper prototype.** Cards for your three datasets and two models, tasks, one protocol. No code | argue about the language while it is cheap | every fact in A12 is filled in or marked unknown, and two people read a card the same way | 1 week |
-| S1 | **Score a file.** Contracts, readers (HDF5, Zarr, npz), metrics with ids, per-case tables, paired statistics, first 15 rules, HTML report | judge any stored prediction | reproduces the card values of one PDEBench prediction file; D0 known-answer tests pass; a pixel-level split is blocked | 5 weeks |
-| S2 | **Trust the reference.** Audit, five floors, canaries, credibility card | audit a dataset before training on it | finds A1 unaided, plus planted duplicates and a planted half-cell shift; blind-spot list matches A5 | 3 weeks |
-| S3 | **Run a model.** Host protocol, environments, rollout, shards, queue, resume, VRAM admission | evaluate in the model's own environment | your DiT rollout survives a kill at a random point with byte-identical scores; UNetConvNext on TRL-2D lands within 0.1885 to 0.1975 | 5 weeks |
-| | **Stop and decide** (see the stopping rule in 03) | | | |
-| S4 | **Look at it.** Player, failure gallery, LaTeX tables | show and publish | four panels at 256² at 30 fps; report opens offline | 3 weeks |
-| S5 | **Shift it.** Regime axes, solver hosts, re-verified references, controls, excess degradation, envelope, gate | say where a model may be used | viscosity ladder of D1 with controls; gate returns the right exit code on a planted regression | 5 weeks |
-| S6 | **Doubt it.** Representations, ensembles, sampling, conformal targets, calibration reports | make defensible uncertainty claims | A8 and A9 reproduced as tests; empirical coverage under shift reported | 4 weeks |
-| S7 | **Share it.** Hub import, catalogue, verification levels, RO-Crate, docs, first release | let others check you | a second person passes V1 and V3 on three entries | 4 weeks |
-| S8 | **Mesh it.** Mesh reader, weights, mesh diagnostics, 3D slices | second modality | entry 6 of 07 reproduced | 5 weeks |
-| S9 | **Scale it.** SSH and Slurm hosts | use a cluster | same record from laptop and cluster at V3 | 3 weeks |
+| S0 | **Paper prototype.** Cards for your three datasets, one ODE system, one SDE and the cylinder case; tasks; one protocol per domain | argue about the language while it is cheap | every field of [10](10-all-domains.md) filled or marked unknown for all six examples | 1 to 2 weeks |
+| S1 | **Score a file.** Contracts for grid and vector supports, readers, metrics with ids, per-case tables, paired statistics, first rules, `ses quick`, HTML report | judge any stored prediction, PDE or ODE | reproduces a public prediction file; known-answer tests of grid and ODE packs pass; a pixel-level split is blocked | 5 weeks |
+| S2 | **Trust the reference.** Audit, floors, canaries, credibility card | audit data before training on it | finds A1 unaided; canary matrix of A5 reproduced; planted duplicates found | 3 weeks |
+| S3 | **Run a model.** Host protocol, locked environments, WSL2 hosts, rollout, shards, at-least-once queue with fencing, resume | test a model in its own environment | your DiT rollout survives a random kill with byte-identical scores; a Windows policy block is reported as an environment error | 5 weeks |
+| S3m | **Clickable mock and first usability round** | know the explorer works before building it | G4 and G9 of 09 met by 4 of 5 participants | 2 weeks |
+| | **Stop and decide** (03): did it change a research decision? would a neighbour project take the rules? | | | |
+| S4 | **Studio v1.** Results explorer: verdict, scorecard, regimes, rollout, one case, evidence; notebook widgets | see and explore results | G5, G7, G8 in CI | 6 weeks |
+| S5 | **Shift and simulate.** Regime axes, solver hosts (exponax, scikit-fem, diffrax), re-verified references, controls, excess degradation, envelope, simulation lab for grid scenarios, `ses gate` | say where a model may be used, generate new cases | viscosity ladder with controls; envelope drawn; gate catches a planted regression | 5 weeks |
+| S6 | **Doubt it.** Representations, ensembles, sampling, conformal targets; SDE pack (energy score, signature MMD); chaos measures | defensible uncertainty, stochastic models | A8, A9 and the Ornstein-Uhlenbeck tests pass; path-law canaries detected | 5 weeks |
+| S7 | **Share it.** Records on the Hub, static public hub, free-CI rescoring, verification badges, catalogue with verified entries, docs | let everyone check everyone | a stranger reproduces three entries at V1 and V3 | 5 weeks |
+| S8 | **Mesh and CFD.** Mesh supports, weights, surface quantities, OpenFOAM and SU2 hosts (GPL adapter separate), cylinder scenario in the lab | the CFD domain | MeshGraphNet entry reproduced; Schäfer-Turek values within their published ranges | 6 weeks |
+| S9 | **Scale it.** SSH and Slurm hosts, PhysicsNeMo host, larger stores | clusters and big models | one record from laptop and cluster at V3 | 4 weeks |
 
-S0 to S3 are the product in its smallest honest form: about 14 weeks.
+S0 to S3m is the smallest honest product: about 16 to 17 weeks.
 
-**What changed against M1 to M10.** M1 and M2 are in S1, M3 in S3, M4 moves to S7, M5 is split (rules in S1, OOD in S5, UQ in S6), M6 is S3 and S4, M7 is S2 and S6, M8 is S1 and S4, M9 is S9, M10 is S8.
+**What changed against the first plan.** ODE and SDE examples join S0 and S1, because the contract must hold for them from the start (10). A mock and a usability round come before the Studio is built (09, section 12). The public hub is a static Space with free CI (11). PhysicsNeMo arrives as a host in S9, not as a dependency. Hosted execution of other people's models stays out.
 
 ## 2. The learning track, bound to the software
 
@@ -63,18 +64,21 @@ The 20-week plan is kept. Each project now delivers an asset.
 
 ## 4. Decisions for you
 
-Each has a recommendation, so "go with your recommendations" is a valid answer.
+Revised on 2026-12-02. "Go with your recommendations" is a complete answer.
 
 | # | Decision | Recommendation | If you choose otherwise |
 | --- | --- | --- | --- |
-| D1 | First user and first claim | You, replacing the evaluation code of the Navier-Stokes study | A public benchmark first would move S7 before S3 |
-| D2 | Where hosts run | Install WSL2 (one admin command and a reboot). Core stays native | Native only: no SFNO, no PhysicsNeMo on this machine without friction, no real isolation, intermittent DLL blocks |
-| D3 | v1 domain | 2D fields on grids, then one mesh | More domains multiply cases, references and rules |
-| D4 | Interface | CLI, HTML report, then player. No Streamlit | Streamlit earlier is possible as a shell. It costs about two weeks and delays S2 |
-| D5 | Configuration | OmegaConf for layers, Pydantic for validation | OmegaConf alone keeps your convention and loses typed errors |
-| D6 | Licence and openness | Apache-2.0, public from S1 | Private until S7 is fine, but loses early feedback |
-| D7 | Tests | `pytest` inside, `ses selftest` for users | One `smoke_test.py` fits a study, not a library with plugins |
-| D8 | Dataset version 2 | Project `dataset.h5` before any further training on it | Keep version 1 for old results and mark it |
+| D1 | First user | You, then the public through the hub in S7 | Going public before S3 means publishing an evaluator nobody has used |
+| D2 | Where compute runs | Install WSL2 now. Hosts run there by default; the core stays native and cross-platform | Native only: on 2026-12-02 Windows blocked torch in both of your environments and a fresh NumPy (C17) |
+| D3 | Domain order | Grid PDEs and ODEs first, then SDEs and chaos, then CFD on meshes | CFD first means OpenFOAM, meshes and 3D viewers before anything works |
+| D4 | Interface | CLI and report first, then a React and TypeScript Studio after a usability round; no Streamlit | Streamlit or Gradio first is faster to start and cannot do linked views and playback well |
+| D5 | Configuration | OmegaConf for layers, Pydantic for validation | OmegaConf alone loses typed errors |
+| D6 | Licence | Apache-2.0 for the core; GPL adapters in separate packages | Without a licence the public repository is not reusable by anyone |
+| D7 | Tests | pytest inside, `ses selftest` for users | One smoke test fits a study, not a library with plugins |
+| D8 | Your dataset | Project it to version 2 before training on it again | Keep version 1 for old results and mark it |
+| D9 | Public surface | A static Hugging Face Space plus Hub datasets, verified by free CI | A hosted server needs a paid plan and runs strangers' code |
+| D10 | PhysicsNeMo, OpenFOAM and others | Build with them as hosts and separate processes, not on them (11) | Depending on one platform in the core gives up model neutrality |
+| D11 | Hugging Face organisation and name | Choose a public name before S7; the trademark rules of 11 apply to any CFD adapter | Late renaming breaks links to published records |
 
 ## 5. What to do first, when you say go
 

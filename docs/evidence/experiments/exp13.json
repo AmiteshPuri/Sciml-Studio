@@ -1,0 +1,63 @@
+{
+ "nu_train": 0.001,
+ "regimes": {
+  "0.004": {
+   "knn_distance": 18.82144979908678,
+   "model_one_step": 0.04125502602165745,
+   "persistence_one_step": 0.04048177531390336,
+   "model_10_steps": 0.3641801205070428,
+   "model_over_persistence": 1.0191012054624125,
+   "ratio_model": 0.5426722477327889,
+   "ratio_persistence": 0.5353154312995757,
+   "excess_degradation": 1.013742956027539,
+   "auroc_vs_id": 1.0
+  },
+  "0.002": {
+   "knn_distance": 7.48765080391892,
+   "model_one_step": 0.056872364042257845,
+   "persistence_one_step": 0.05613695075150435,
+   "model_10_steps": 0.46131061141080026,
+   "model_over_persistence": 1.0131003426603784,
+   "ratio_model": 0.7481040882749044,
+   "ratio_persistence": 0.7423334517906793,
+   "excess_degradation": 1.0077736446745125,
+   "auroc_vs_id": 0.9791666666666666
+  },
+  "0.001": {
+   "knn_distance": 3.6955996691530375,
+   "model_one_step": 0.07602199337448222,
+   "persistence_one_step": 0.07562228351166055,
+   "model_10_steps": 0.5394659700966117,
+   "model_over_persistence": 1.0052856095354492,
+   "ratio_model": 1.0,
+   "ratio_persistence": 1.0,
+   "excess_degradation": 1.0
+  },
+  "0.0005": {
+   "knn_distance": 4.431232767367166,
+   "model_one_step": 0.0950731578081987,
+   "persistence_one_step": 0.09471170623156129,
+   "model_10_steps": 0.5994698586227907,
+   "model_over_persistence": 1.0038163347596514,
+   "ratio_model": 1.250600695773274,
+   "ratio_persistence": 1.2524311860664359,
+   "excess_degradation": 0.9985384504046798,
+   "auroc_vs_id": 0.8541666666666666
+  },
+  "0.00025": {
+   "knn_distance": 6.873584902298386,
+   "model_one_step": 0.11428320290064792,
+   "persistence_one_step": 0.11429747866036455,
+   "model_10_steps": 0.6530508507676215,
+   "model_over_persistence": 0.9998750999594745,
+   "ratio_model": 1.5032913217322788,
+   "ratio_persistence": 1.5114259098343743,
+   "excess_degradation": 0.994617937902767,
+   "auroc_vs_id": 0.9791666666666666
+  }
+ },
+ "spearman_distance_vs_model_error_all_cases": -0.4332314531814393,
+ "spearman_distance_vs_excess_error_all_cases": 0.3036954709641567,
+ "n_cases": 60,
+ "seconds": 140.37843704223633
+}
