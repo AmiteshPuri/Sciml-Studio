@@ -1,0 +1,436 @@
+<title>SciML Evaluation Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with wide figures, set like a calibration certificate. Palette follows the brief: navy ink, teal, amber for caveats. */
+:root {
+  --ground: #f4f7f9; --panel: #ffffff; --ink: #14263a; --ink-2: #4b5d70; --rule: #d3dce4; --rule-2: #e6ecf1;
+  --accent: #0f7a78; --accent-soft: #e1f0ef; --amber: #8f5a00; --amber-soft: #fbf0da; --red: #a8322a; --red-soft: #f9e4e1; --ok: #1c6b3f; --ok-soft: #e2f2e8;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --shade: #f3e3c8;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --cond: "IBM Plex Sans Condensed", "Arial Narrow", "Segoe UI", sans-serif; --mono: "IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #0e151c; --panel: #16202a; --ink: #e6edf3; --ink-2: #a7b6c4; --rule: #2c3b49; --rule-2: #22303c;
+  --accent: #45bdb8; --accent-soft: #12302f; --amber: #e6b25a; --amber-soft: #33270f; --red: #f29a8f; --red-soft: #3b1d19; --ok: #7fd3a0; --ok-soft: #14301f;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --shade: #3a2f18; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #0e151c; --panel: #16202a; --ink: #e6edf3; --ink-2: #a7b6c4; --rule: #2c3b49; --rule-2: #22303c;
+  --accent: #45bdb8; --accent-soft: #12302f; --amber: #e6b25a; --amber-soft: #33270f; --red: #f29a8f; --red-soft: #3b1d19; --ok: #7fd3a0; --ok-soft: #14301f;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --shade: #3a2f18; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font: 16px/1.6 var(--sans); margin: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 80px; }
+h1, h2, h3 { font-family: var(--cond); font-weight: 600; line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.12rem; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--accent); }
+code, .num { font-family: var(--mono); font-size: 0.92em; font-variant-numeric: tabular-nums; }
+section { padding-block: 44px 0; display: grid; gap: 16px; }
+section > h2 { border-top: 2px solid var(--ink); padding-top: 12px; }
+.lead { font-size: 1.15rem; line-height: 1.55; }
+.muted { color: var(--ink-2); }
+.small { font-size: 0.9rem; line-height: 1.5; }
+.mast { display: grid; gap: 28px; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; }
+.mast .words { display: grid; gap: 16px; }
+.cert { border: 1px solid var(--rule); background: var(--panel); font-size: 0.9rem; }
+.cert dl { margin: 0; }
+.cert div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--rule-2); }
+.cert div:last-child { border-bottom: 0; }
+.cert dt { color: var(--ink-2); } .cert dd { margin: 0; }
+.scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule-2); }
+thead th { font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--rule); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; } td.n, th.n { text-align: right; white-space: nowrap; }
+p, dd, li, figcaption { overflow-wrap: anywhere; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 3px; font-size: 0.82rem; font-weight: 500; white-space: nowrap; }
+.t-keep { background: var(--ok-soft); color: var(--ok); } .t-change { background: var(--amber-soft); color: var(--amber); } .t-cut { background: var(--red-soft); color: var(--red); } .t-add { background: var(--accent-soft); color: var(--accent); }
+figure { margin: 0; display: grid; gap: 10px; }
+figcaption { color: var(--ink-2); font-size: 0.92rem; line-height: 1.5; max-width: 76ch; }
+.draw { background: var(--panel); border: 1px solid var(--rule); padding: 14px; overflow-x: auto; }
+.draw svg { display: block; width: 100%; min-width: 0; height: auto; color: var(--ink); }
+.draw.wide svg { min-width: 720px; }
+.bx { fill: var(--panel); stroke: currentColor; stroke-width: 1.3; } .bx2 { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; } .bxd { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.band { fill: var(--rule-2); stroke: none; } .ln { stroke: currentColor; stroke-width: 1.3; fill: none; } .lnd { stroke: currentColor; stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; }
+.tx { fill: currentColor; font: 500 13px var(--sans); } .tl { fill: var(--ink-2); font: 400 12px var(--sans); } .tb { fill: var(--red); font: 500 12px var(--sans); }
+.two { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.two > * { min-width: 0; }
+.chart { background: var(--panel); border: 1px solid var(--rule); padding: 14px 14px 10px; display: grid; gap: 8px; position: relative; align-content: start; }
+.chart h3 { font-size: 1.02rem; font-family: var(--sans); font-weight: 600; }
+.chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.axis { fill: var(--ink-2); font: 400 12px var(--sans); } .grid { stroke: var(--rule-2); stroke-width: 1; } .base { stroke: var(--rule); stroke-width: 1; }
+.tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--rule); padding: 6px 9px; font-size: 0.82rem; line-height: 1.4; box-shadow: 0 2px 8px rgb(0 0 0 / .14); white-space: nowrap; }
+.tip b { font-family: var(--mono); font-weight: 500; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.86rem; color: var(--ink-2); }
+.legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+.seg { display: inline-flex; border: 1px solid var(--rule); justify-self: start; }
+.seg button { font: 500 0.86rem var(--sans); background: none; color: var(--ink-2); border: 0; padding: 5px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details summary { cursor: pointer; color: var(--ink-2); font-size: 0.86rem; }
+details table { font-size: 0.84rem; margin-top: 6px; } details th, details td { padding: 3px 8px; }
+.mx td, .mx th { padding: 6px 9px; } .mx td.c { text-align: center; font-family: var(--mono); font-size: 0.84rem; white-space: nowrap; } .mx thead th { white-space: normal; text-align: center; min-width: 84px; } .mx thead th:first-child { text-align: left; min-width: 190px; }
+.seen { background: var(--ok-soft); color: var(--ok); } .miss { color: var(--ink-2); } .wrong { background: var(--red-soft); color: var(--red); font-weight: 500; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.88rem; color: var(--ink-2); } .key span span { padding: 1px 7px; margin-right: 6px; }
+ul, ol { margin: 0; padding-left: 1.2rem; max-width: 72ch; } li + li { margin-top: 5px; }
+.layers td:first-child, .first td:first-child { font-weight: 500; white-space: nowrap; }
+.stop td { background: var(--amber-soft); color: var(--amber); font-weight: 500; }
+@media (max-width: 760px) { .mast { grid-template-columns: minmax(0, 1fr); } .cert div { grid-template-columns: 6.4rem minmax(0, 1fr); } .first td:first-child, .layers td:first-child { white-space: normal; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+<header class="mast">
+  <div class="words">
+    <h1>SciML Evaluation Studio</h1>
+    <p class="lead">A test bench for learned simulators. You give it predictions, the reference they should match, and a protocol. It checks that the protocol is valid, shows what it could and could not have noticed, scores, and leaves a record someone else can verify.</p>
+    <p class="muted">The brief asks how accurate a model is. The evidence gathered for this design says another question comes first: would the evaluation have noticed if something were wrong?</p>
+  </div>
+  <div class="cert"><dl>
+    <div><dt>Phase</dt><dd>Concept and system design. Nothing is built.</dd></div>
+    <div><dt>Date</dt><dd class="num">2026-12-01</dd></div>
+    <div><dt>Basis</dt><dd>Your 15-page brief, your two PDE repositories, 12 experiments on your data, about 270 packages and 100 repositories checked, primary sources</dd></div>
+    <div><dt>Full text</dt><dd>Nine files in <code>sciml-evaluation-studio/docs</code>, every number with its script or source</dd></div>
+    <div><dt>Waiting for</dt><dd>Eight decisions, at the end of this page</dd></div>
+  </dl></div>
+</header>
+
+<section>
+  <h2>What your own files showed</h2>
+  <p>All of this was measured read-only on your data and one checkpoint. One laptop and three small datasets: it shows the problems are real here, not how large they are everywhere.</p>
+  <div class="scroll"><table class="first"><thead><tr><th>Finding</th><th class="n">Measured</th><th>What it means for the design</th></tr></thead><tbody>
+    <tr><td>Debris in the reference</td><td class="n">34.5%</td><td>Relative L2 between your stored vorticity and the part the solver evolves. The nonlinear product is not masked before saving. A perfect model would score 33%. Projecting the files repairs them, with no simulation re-run.</td></tr>
+    <tr><td>Resolution floor</td><td class="n">19.7%</td><td>After the repair, 64² against 128² at 100 steps. Every error needs a floor printed beside it.</td></tr>
+    <tr><td>A metric in the wrong order</td><td class="n">4.21 vs 0.51</td><td>Your log-spectral distance rates a 0.5% bias worse than a frozen field. Protocols must be tested before models.</td></tr>
+    <tr><td>Error bars too small</td><td class="n">7.6x, 89x</td><td>When frames, or pixels, are counted as independent. The unit is the trajectory.</td></tr>
+    <tr><td>One name, many numbers</td><td class="n">0.26 to 0.63</td><td>The same predictions under six definitions of relative L2. Metrics need ids.</td></tr>
+    <tr><td>Precision hides in averages</td><td class="n">4.6%</td><td>Codebook indices changed by bf16 while the headline error moved 0.08%. Precision is part of a run's identity.</td></tr>
+    <tr><td>Files that do not describe themselves</td><td class="n">7, 4, 3 of 20</td><td>Facts a physics check needs that are machine-readable in your three datasets. Cards are written beside the data.</td></tr>
+  </tbody></table></div>
+  <div class="two">
+    <div class="chart" id="spec"><h3>Your stored vorticity, power by wavenumber shell</h3><p class="small muted">Beyond shell 21 the solver does not evolve the flow. The bump there is aliasing that was never removed, 12.9% of the enstrophy.</p></div>
+    <div class="chart" id="ood"><h3>Error growth under a viscosity shift, with no learned model</h3><p class="small muted">Error relative to viscosity 1e-3. None of these predictors has training data, so an OOD ratio near these values says nothing about generalisation.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>The design in one picture</h2>
+  <figure>
+    <div class="draw wide"><svg viewBox="0 0 960 470" role="img" aria-label="Callers meet a plan, the plan is checked, and everything below meets only at three file formats: cards, prediction sets and records">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+      <rect class="bx" x="65" y="16" width="150" height="38"/><text class="tx" x="140" y="40" text-anchor="middle">Notebook</text>
+      <rect class="bx" x="235" y="16" width="150" height="38"/><text class="tx" x="310" y="40" text-anchor="middle">Command line</text>
+      <rect class="bx" x="405" y="16" width="150" height="38"/><text class="tx" x="480" y="40" text-anchor="middle">HTTP API</text>
+      <rect class="bx" x="575" y="16" width="150" height="38"/><text class="tx" x="650" y="40" text-anchor="middle">CI gate</text>
+      <rect class="bx" x="745" y="16" width="150" height="38"/><text class="tx" x="820" y="40" text-anchor="middle">Viewer</text>
+      <path class="ln" d="M140 54 V74 H820 V54 M310 54 V74 M480 54 V74 M650 54 V74"/><path class="ln" d="M480 74 V98" marker-end="url(#a)"/>
+      <rect class="bx" x="345" y="100" width="270" height="48"/><text class="tx" x="480" y="129" text-anchor="middle">Plan: resolved and hashed</text>
+      <rect class="bx2" x="65" y="100" width="180" height="48"/><text class="tx" x="155" y="129" text-anchor="middle">Checker: 56 rules</text>
+      <rect class="bx2" x="715" y="100" width="180" height="48"/><text class="tx" x="805" y="129" text-anchor="middle">Audit and canaries</text>
+      <path class="ln" d="M345 115 H247" marker-end="url(#a)"/><text class="tl" x="296" y="109" text-anchor="middle">validate</text>
+      <path class="ln" d="M245 136 H343" marker-end="url(#a)"/><text class="tl" x="294" y="165" text-anchor="middle">block or caveat</text>
+      <path class="ln" d="M715 124 H617" marker-end="url(#a)"/><text class="tl" x="666" y="116" text-anchor="middle">floors, gaps</text>
+      <rect class="band" x="45" y="206" width="870" height="100"/><text class="tl" x="485" y="226" text-anchor="middle">the narrow waist: three file formats</text>
+      <rect class="bx2" x="65" y="236" width="195" height="54"/><text class="tx" x="162" y="259" text-anchor="middle">Cards</text><text class="tl" x="162" y="277" text-anchor="middle">YAML, text only</text>
+      <rect class="bx2" x="280" y="236" width="410" height="54"/><text class="tx" x="485" y="259" text-anchor="middle">Prediction Set</text><text class="tl" x="485" y="277" text-anchor="middle">Zarr: case, offset, lead, sample, variable, space</text>
+      <rect class="bx2" x="710" y="236" width="185" height="54"/><text class="tx" x="802" y="259" text-anchor="middle">Record</text><text class="tl" x="802" y="277" text-anchor="middle">JSON, immutable</text>
+      <path class="ln" d="M200 236 L398 150" marker-end="url(#a)"/><text class="tl" x="330" y="196">read</text>
+      <path class="ln" d="M560 148 L762 234" marker-end="url(#a)"/><text class="tl" x="640" y="176">write</text>
+      <rect class="bx" x="65" y="376" width="195" height="62"/><text class="tx" x="162" y="402" text-anchor="middle">Readers</text><text class="tl" x="162" y="421" text-anchor="middle">HDF5, Zarr, npz, mesh</text>
+      <rect class="bxd" x="280" y="376" width="195" height="62"/><text class="tx" x="377" y="402" text-anchor="middle">Your prediction file</text><text class="tl" x="377" y="421" text-anchor="middle">any framework, no adapter</text>
+      <rect class="bx" x="495" y="376" width="195" height="62"/><text class="tx" x="592" y="402" text-anchor="middle">Model and solver hosts</text><text class="tl" x="592" y="421" text-anchor="middle">one process each</text>
+      <rect class="bx" x="710" y="376" width="185" height="62"/><text class="tx" x="802" y="402" text-anchor="middle">Scorers</text><text class="tl" x="802" y="421" text-anchor="middle">one row per case</text>
+      <path class="ln" d="M162 376 V292" marker-end="url(#a)"/><text class="tl" x="170" y="340">describe</text>
+      <path class="ln" d="M377 376 V292" marker-end="url(#a)"/><text class="tl" x="385" y="340">import</text>
+      <path class="ln" d="M592 376 V292" marker-end="url(#a)"/><text class="tl" x="600" y="340">write shards</text>
+      <path class="ln" d="M684 290 L742 374" marker-end="url(#a)"/><text class="tl" x="722" y="330">read</text>
+      <path class="ln" d="M830 376 V292" marker-end="url(#a)"/><text class="tl" x="838" y="340">scores</text>
+    </svg></div>
+    <figcaption>Inference and scoring meet only at a stored Prediction Set. A new metric never triggers new inference, a researcher can start with a file and no adapter, and code from a model repository never enters the core process.</figcaption>
+  </figure>
+  <div class="scroll"><table class="first"><thead><tr><th>Object</th><th>What it holds</th><th>In the brief?</th></tr></thead><tbody>
+    <tr><td>Dataset card</td><td>variables, axes, grid and registration, boundaries, equation, parameters, splits, regime axes</td><td>yes</td></tr>
+    <tr><td>Reference card</td><td>solver, resolved band, five floors, defects, credibility level C0 to C4</td><td><span class="tag t-add">added</span></td></tr>
+    <tr><td>Task</td><td>inputs, outputs, history, stride, horizon, and what is being claimed</td><td><span class="tag t-add">added</span></td></tr>
+    <tr><td>Model card</td><td>hashes, environment lock, signature, capabilities, normalisation owner, training lineage, licences, trust tier</td><td>yes, extended</td></tr>
+    <tr><td>Protocol</td><td>four levels merged, every value with its origin, one primary endpoint</td><td>yes, extended</td></tr>
+    <tr><td>Prediction Set</td><td>arrays, per-case status, timings, seeds, precision</td><td><span class="tag t-add">added</span></td></tr>
+    <tr><td>Record</td><td>all of the above by reference, rules fired, verification level reached</td><td>yes, extended</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>Why every model gets its own process</h2>
+  <p>This is forced by facts, not taste. <code>the_well</code> 1.2.0 pins <code>fsspec==2024.10.0</code> while <code>nvidia-physicsnemo</code> 2.3.0 needs <code>2026.9.0</code> or later. Conda MKL and pip torch abort when they share a process. The core needs Python 3.12 or 3.13, and this machine has 3.11, 3.14 and 3.15.</p>
+  <figure>
+    <div class="draw wide"><svg viewBox="0 0 960 380" role="img" aria-label="The core environment leases jobs, controls hosts over standard input and output, receives arrays in shared memory, commits shards to a store and scores from it">
+      <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+      <rect class="band" x="16" y="14" width="440" height="352"/><text class="tl" x="30" y="36">core environment: Python 3.12, no torch</text>
+      <rect class="bx" x="36" y="56" width="150" height="48"/><text class="tx" x="111" y="85" text-anchor="middle">CLI and API</text>
+      <rect class="bx" x="286" y="56" width="150" height="48"/><text class="tx" x="361" y="85" text-anchor="middle">Job queue (SQLite)</text>
+      <rect class="bx2" x="286" y="166" width="150" height="48"/><text class="tx" x="361" y="195" text-anchor="middle">Supervisor</text>
+      <rect class="bx" x="286" y="290" width="150" height="56"/><text class="tx" x="361" y="315" text-anchor="middle">Store</text><text class="tl" x="361" y="333" text-anchor="middle">shards, write once</text>
+      <rect class="bx" x="36" y="290" width="150" height="56"/><text class="tx" x="111" y="315" text-anchor="middle">Scorer</text><text class="tl" x="111" y="333" text-anchor="middle">per-case tables</text>
+      <path class="ln" d="M186 80 H284" marker-end="url(#b)"/><text class="tl" x="235" y="72" text-anchor="middle">enqueue</text>
+      <path class="ln" d="M361 104 V164" marker-end="url(#b)"/><text class="tl" x="352" y="139" text-anchor="end">lease, heartbeat</text>
+      <path class="ln" d="M361 214 V288" marker-end="url(#b)"/><text class="tl" x="352" y="247" text-anchor="end">commit shard,</text><text class="tl" x="352" y="263" text-anchor="end">fenced by attempt</text>
+      <path class="ln" d="M286 318 H188" marker-end="url(#b)"/><text class="tl" x="237" y="310" text-anchor="middle">read</text>
+      <rect class="bx" x="690" y="34" width="250" height="76"/><text class="tx" x="815" y="66" text-anchor="middle">Your model</text><text class="tl" x="815" y="87" text-anchor="middle">Python 3.11, torch 2.8</text>
+      <rect class="bx" x="690" y="152" width="250" height="76"/><text class="tx" x="815" y="184" text-anchor="middle">Someone else's model</text><text class="tl" x="815" y="205" text-anchor="middle">Python 3.12, JAX</text>
+      <rect class="bx" x="690" y="270" width="250" height="76"/><text class="tx" x="815" y="302" text-anchor="middle">A numerical solver</text><text class="tl" x="815" y="323" text-anchor="middle">exponax, scikit-fem, OpenFOAM</text>
+      <path class="ln" d="M436 180 H580 M580 62 V298"/><path class="ln" d="M580 62 H688" marker-end="url(#b)"/><path class="ln" d="M580 180 H688" marker-end="url(#b)"/><path class="ln" d="M580 298 H688" marker-end="url(#b)"/>
+      <path class="lnd" d="M688 86 H606 M688 204 H606 M688 322 H606 M606 86 V322"/><path class="lnd" d="M606 204 H438" marker-end="url(#b)"/>
+      <text class="tl" x="463" y="172">JSON lines</text><text class="tl" x="463" y="222">arrays in</text><text class="tl" x="463" y="238">shared memory</text>
+      <text class="tl" x="616" y="136">26 to 38 µs a call</text><text class="tl" x="616" y="258">about 1 GB/s</text>
+    </svg></div>
+    <figcaption>A solver is a host like any other, so baselines, out-of-distribution references and twin runs use the same path as neural models. Execution is at-least-once: in one of 14 crash tests a slow worker outlasted its lease and a job ran twice, so commits are fenced and a late result is discarded.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>A run, step by step</h2>
+  <figure>
+    <div class="draw wide"><svg viewBox="0 0 960 218" role="img" aria-label="Ten steps from resolve to verify. Check can block. New weights restart at smoke, a new metric restarts at score">
+      <defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+      <path class="ln" d="M208 44 V34 H378 V44"/><text class="tl" x="293" y="26" text-anchor="middle">once per dataset and protocol</text>
+      <rect class="bx" x="14" y="54" width="80" height="44"/><text class="tx" x="54" y="81" text-anchor="middle">resolve</text>
+      <rect class="bx2" x="108" y="54" width="80" height="44"/><text class="tx" x="148" y="81" text-anchor="middle">check</text>
+      <rect class="bx2" x="202" y="54" width="80" height="44"/><text class="tx" x="242" y="81" text-anchor="middle">audit</text>
+      <rect class="bx2" x="296" y="54" width="80" height="44"/><text class="tx" x="336" y="81" text-anchor="middle">canaries</text>
+      <rect class="bx" x="390" y="54" width="80" height="44"/><text class="tx" x="430" y="81" text-anchor="middle">smoke</text>
+      <rect class="bx" x="484" y="54" width="80" height="44"/><text class="tx" x="524" y="81" text-anchor="middle">infer</text>
+      <rect class="bx" x="578" y="54" width="80" height="44"/><text class="tx" x="618" y="81" text-anchor="middle">score</text>
+      <rect class="bx" x="672" y="54" width="80" height="44"/><text class="tx" x="712" y="81" text-anchor="middle">analyse</text>
+      <rect class="bx" x="766" y="54" width="80" height="44"/><text class="tx" x="806" y="81" text-anchor="middle">report</text>
+      <rect class="bx" x="860" y="54" width="80" height="44"/><text class="tx" x="900" y="81" text-anchor="middle">verify</text>
+      <path class="ln" d="M94 76 H106" marker-end="url(#c)"/><path class="ln" d="M188 76 H200" marker-end="url(#c)"/><path class="ln" d="M282 76 H294" marker-end="url(#c)"/><path class="ln" d="M376 76 H388" marker-end="url(#c)"/><path class="ln" d="M470 76 H482" marker-end="url(#c)"/><path class="ln" d="M564 76 H576" marker-end="url(#c)"/><path class="ln" d="M658 76 H670" marker-end="url(#c)"/><path class="ln" d="M752 76 H764" marker-end="url(#c)"/><path class="ln" d="M846 76 H858" marker-end="url(#c)"/>
+      <path class="ln" d="M148 98 V128" style="color:var(--red)"/><path d="M143 126 L153 126 L148 135 z" style="fill:var(--red)"/><text class="tb" x="148" y="152" text-anchor="middle">blocked, with a reason</text>
+      <path class="ln" d="M430 160 V100" marker-end="url(#c)"/><text class="tl" x="430" y="178" text-anchor="middle">new weights</text><text class="tl" x="430" y="194" text-anchor="middle">restart here</text>
+      <path class="ln" d="M618 160 V100" marker-end="url(#c)"/><text class="tl" x="618" y="178" text-anchor="middle">a new metric</text><text class="tl" x="618" y="194" text-anchor="middle">restarts here</text>
+      <text class="tl" x="524" y="124" text-anchor="middle">a kill loses</text><text class="tl" x="524" y="140" text-anchor="middle">one shard</text>
+    </svg></div>
+    <figcaption>Each step is idempotent and fingerprinted, so rerunning the same command continues. The three highlighted steps run before any model and are what other tools mostly lack.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Testing the protocol before the model</h2>
+  <p>A canary is a predictor made from the reference with a known defect. Before any model is scored, the protocol must show which defects it notices. This matrix is real: 50 of your trajectories, 101 frames, after projection.</p>
+  <div class="key"><span><span class="seen">0.00</span>noticed</span><span><span class="miss">0.00</span>missed, or inside natural variability</span><span><span class="wrong">0.00</span>ranked worse than a frozen field although the error is under 6%</span></div>
+  <div class="scroll"><table class="mx" id="mx"><thead></thead><tbody></tbody></table></div>
+  <ul>
+    <li>Vorticity error cannot see defects in velocity. Divergence sees one defect in fourteen, because velocity is derived from vorticity.</li>
+    <li>A completely wrong trajectory has a perfect physics residual.</li>
+    <li>Averages miss the one case that drifts. The worst case finds it.</li>
+    <li>With 50 cases a 9.8% enstrophy error is inside natural variability (13.7%), so that metric cannot see it on this data.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Rules that block or qualify</h2>
+  <p>56 rules in eight groups. Each has an id, a reason, a piece of evidence and two fixtures, one that must fire and one that must not. A block can be overridden with a written reason that stays in the report.</p>
+  <div class="scroll"><table class="first"><thead><tr><th>Rule</th><th>Severity</th><th>What it says</th><th>Why</th></tr></thead><tbody>
+    <tr><td class="num">R003</td><td><span class="tag t-cut">block</span></td><td>A residual needs the reference's own residual under the same operator</td><td>Yours is 0.0066 to 0.19 of dw/dt depending on the time stencil</td></tr>
+    <tr><td class="num">R005</td><td><span class="tag t-cut">block</span></td><td>No duplicate cases across splits, checked per variable</td><td>The Well <code>shear_flow</code>: about 80% of test trajectories were copies, and the v2 fix still leaks three of four channels</td></tr>
+    <tr><td class="num">P001</td><td><span class="tag t-cut">block</span></td><td>Divergence only on directly predicted velocity</td><td>It reads 6e-7 on data that is one third debris</td></tr>
+    <tr><td class="num">U003</td><td><span class="tag t-cut">block</span></td><td>Coverage names its target</td><td>See the next table</td></tr>
+    <tr><td class="num">O003</td><td><span class="tag t-cut">block</span></td><td>A degradation ratio is shown with a model-free control</td><td>1.02 to 1.67 with no model at all</td></tr>
+    <tr><td class="num">S005</td><td><span class="tag t-cut">block</span></td><td>Frames, pixels and samples are never independent units</td><td>7.6 and 89 times</td></tr>
+    <tr><td class="num">T006</td><td><span class="tag t-cut">block</span></td><td>No generalisation claim on cases in the training lineage</td><td>Walrus lists 15 Well datasets on its card, so The Well is not zero-shot for it</td></tr>
+    <tr><td class="num">T005</td><td><span class="tag t-change">caveat</span></td><td>Unknown training data means OOD labels read "unknown"</td><td>Common for checkpoints found on a hub</td></tr>
+    <tr><td class="num">K001</td><td><span class="tag t-cut">block</span></td><td>A speed-up names the solver, its error, the hardware and the training cost</td><td>79% of 76 papers compared with a weak baseline</td></tr>
+  </tbody></table></div>
+  <h3>Three meanings of 90% coverage, same predictor, your data</h3>
+  <div class="scroll"><table class="first"><thead><tr><th>Target</th><th class="n">Half-width</th><th class="n">Pixels inside</th><th class="n">Cases with 90% inside</th><th class="n">Fully inside</th></tr></thead><tbody>
+    <tr><td>Pooled pixels (usual practice)</td><td class="n">1.33</td><td class="n">89.9%</td><td class="n">56%</td><td class="n">0%</td></tr>
+    <tr><td>Field fraction per case (the default here)</td><td class="n">1.50</td><td class="n">92.6%</td><td class="n">82%</td><td class="n">0%</td></tr>
+    <tr><td>Simultaneous</td><td class="n">8.05</td><td class="n">100.0%</td><td class="n">100%</td><td class="n">94%</td></tr>
+  </tbody></table></div>
+  <p class="small muted">50 calibration and 50 test trajectories. With 50 calibration cases the realised coverage of a nominal 90% band ranges from 82.6% to 96.0%, so 82% is within expectation. Method: arXiv 2608.28515.</p>
+</section>
+
+<section>
+  <h2>The brief, part by part</h2>
+  <div class="scroll"><table class="first"><thead><tr><th>Part</th><th>Verdict</th><th>Why</th></tr></thead><tbody>
+    <tr><td>01 Six capabilities</td><td><span class="tag t-keep">keep</span> <span class="tag t-add">add one</span></td><td>Cost against accuracy versus a solver is missing, and it is the reason surrogates exist</td></tr>
+    <tr><td>02 Users and domains</td><td><span class="tag t-add">add</span> <span class="tag t-cut">cut</span></td><td>No user is named. First user: you. First domain: 2D fields on grids, then one mesh</td></tr>
+    <tr><td>03 Architecture</td><td><span class="tag t-keep">keep</span> <span class="tag t-change">sharpen</span></td><td>Add the narrow waist and the process boundary</td></tr>
+    <tr><td>03 Hosted mode</td><td><span class="tag t-cut">cut</span></td><td>It means running strangers' code and paying for it</td></tr>
+    <tr><td>03 Streamlit first</td><td><span class="tag t-change">change</span></td><td>A self-contained report first, then one small player that any shell can embed</td></tr>
+    <tr><td>04 Profiles</td><td><span class="tag t-keep">keep</span> <span class="tag t-change">sharpen</span></td><td>The best part of the brief. It becomes the rule engine</td></tr>
+    <tr><td>05 Large data</td><td><span class="tag t-keep">keep</span> <span class="tag t-add">add</span></td><td>Add sharding and a retention policy. Dask is optional</td></tr>
+    <tr><td>06 Catalogue</td><td><span class="tag t-change">change</span></td><td>Three verified entries beat thirty listed ones. Published FNO weights for one Well dataset score 2.00 against 0.50</td></tr>
+    <tr><td>06 Security</td><td><span class="tag t-change">change</span></td><td>A tampered <code>.pt2</code> ran code on load in both your torch versions. Windows Home cannot hide your files from a model</td></tr>
+    <tr><td>07 Metrics, OOD, UQ</td><td><span class="tag t-change">change</span></td><td>Definitions are ambiguous, the ratio is confounded, coverage has three meanings</td></tr>
+    <tr><td>08 Records</td><td><span class="tag t-keep">keep</span></td><td>Your run-directory convention is adopted unchanged. The database is an index that can be rebuilt</td></tr>
+    <tr><td>09 Milestones</td><td><span class="tag t-change">change</span></td><td>Vertical slices. In M1 to M10 nothing is useful before M7</td></tr>
+    <tr><td>09 Demonstrators</td><td><span class="tag t-change">change</span></td><td>Both are regular grids, so "two modalities" is not met. The Darcy forcing shift is linear and trivial</td></tr>
+    <tr><td>10 to 14 CFD and dynamics</td><td><span class="tag t-keep">keep</span> <span class="tag t-add">bind</span></td><td>Each learning project delivers a dataset, a known-answer test or a credibility card</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>What already exists</h2>
+  <p>Almost no single idea here is new, and several have a 2026 paper. What was not found is one maintained, model-neutral tool that applies them by default to a researcher's own data. After slice 3 there is a planned stop: if PhysicsNeMo-CFD or PDECheck would take the checker and audit as contributions, contributing is the better outcome.</p>
+  <div class="scroll"><table class="first"><thead><tr><th>Neighbour</th><th>Already does</th><th>Relation</th></tr></thead><tbody>
+    <tr><td>PhysicsNeMo-CFD</td><td>Pluggable benchmark harness for aerodynamics meshes, one contract for uncertainty, residual and spectral metrics</td><td>Closest. Possible upstream</td></tr>
+    <tr><td>PDECheck</td><td>Audits propagators or saved predictions: composition, generators, residuals, missing prerequisites</td><td>Adopt as a diagnostic plugin</td></tr>
+    <tr><td>PINNeAPPle</td><td>Broad toolkit with a trust layer</td><td>Trains and serves what it judges</td></tr>
+    <tr><td>WeatherBench-X, scores, Earth2Studio</td><td>Evaluation of stored forecasts for weather</td><td>Borrow the structure, leave weather to them</td></tr>
+    <tr><td>StatClaim, Tacet</td><td>Languages that type-check statistical claims</td><td>Borrow the idea of refusing</td></tr>
+    <tr><td>Inspect AI, lm-eval, geo-eval-harness</td><td>Harness architecture in other fields</td><td>Borrow tasks, caching, log viewer</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>Tools, all free and open source</h2>
+  <p>Versions, licences, Python ranges and Windows wheels were read from registries on 2026-12-01. The full register has 172 entries with a verdict each.</p>
+  <div class="scroll"><table class="layers"><thead><tr><th>Layer</th><th>Adopt</th><th>Avoid, and why</th></tr></thead><tbody>
+    <tr><td>Data</td><td>zarr 3.4, h5py 3.16, xarray, pyarrow, DuckDB 2.0, huggingface-hub 2.5, PyVista for meshes</td><td>Small-file stores: 14 MB/s against 545 MB/s for shards on this disk</td></tr>
+    <tr><td>Contracts</td><td>Pydantic 2.14 to validate, OmegaConf 2.4 to merge, JSON Schema, import-linter</td><td>Hydra takes over the entry point</td></tr>
+    <tr><td>Hosts</td><td>uv 0.13, Appose 0.12 (spike), safetensors, psutil</td><td>MLflow or BentoML as runtimes, <code>.pt2</code> as a safe format</td></tr>
+    <tr><td>Jobs</td><td>SQLite lease queue, later submitit</td><td>Anything that needs a broker or a server</td></tr>
+    <tr><td>Uncertainty</td><td>scoringrules 0.12, scores as a cross-check</td><td>Fortuna and properscoring (unmaintained), alibi-detect (not open source)</td></tr>
+    <tr><td>Statistics and dynamics</td><td>SciPy, arch, dysts 1.0</td><td>rliable and physicsnemo-sym (archived), xrft (2023)</td></tr>
+    <tr><td>Solvers and CFD</td><td>exponax, scikit-fem, CFDverify (GCI), OpenFOAM and foamlib as separate processes, SU2 8.6</td><td>GPL code inside the core</td></tr>
+    <tr><td>Viewer and reports</td><td>Jinja2, Plotly, one WebGL player with anywidget, FastAPI, Typst, Zensical</td><td>mkdocs-material (end of life 2027-05-05)</td></tr>
+    <tr><td>Quality</td><td>pytest, hypothesis, nox, ruff, mypy, pip-licenses, pip-audit</td><td></td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>First data and first verified entries</h2>
+  <div class="scroll"><table class="first"><thead><tr><th>Entry</th><th>Number to reproduce</th><th>Why this one</th></tr></thead><tbody>
+    <tr><td>Stored FNO predictions on PDEBench (MIT)</td><td>per-test nRMSE, for example <span class="num">4.68e-3</span></td><td>No model needed. Tests bring-your-own-predictions</td></tr>
+    <tr><td>scirex FNO on Darcy (Apache-2.0, 11 MB)</td><td><span class="num">1.109%</span> relative L2</td><td>Safe format with a test vector, second framework (JAX)</td></tr>
+    <tr><td>The Well UNetConvNext, radiative layer 2D</td><td><span class="num">0.1956</span> published, <span class="num">0.1931</span> by a third party</td><td>Real turbulence, 0.98 GB test split, reproduces</td></tr>
+    <tr><td>The Well FNO, same dataset</td><td><span class="num">0.5001</span> published, <span class="num">2.0035</span> by a third party</td><td>Negative entry. Copying the last frame scores 0.5755</td></tr>
+    <tr><td>MeshGraphNet, cylinder flow (Apache-2.0, 9 MB)</td><td><span class="num">2.35, 6.67, 55.83</span> x 1e-3 at 1, 50, 600 steps</td><td>The mesh modality</td></tr>
+  </tbody></table></div>
+  <p class="small muted">A floor that changes a benchmark: on PDEBench Darcy at forcing 0.01, 0.1 and 1 the labels differ from an exact discrete solve by 37.6%, 16.4% and 3.4%. The best FNO on a public re-evaluation scores 26.7%, 11.8% and 2.8%, so ranking models there ranks how well they imitate an unconverged solve. The value at forcing 1 was confirmed on your local copy. The others were measured by a research agent, and the comparison is an inference.</p>
+</section>
+
+<section>
+  <h2>Roadmap, with the CFD track attached</h2>
+  <p>Each slice is useful on its own and ends with a test that can fail. Sizes are rough guesses at about ten hours a week.</p>
+  <div class="scroll"><table class="first"><thead><tr><th>Slice</th><th>You can then</th><th>Exit test</th><th>Learning project that feeds it</th><th class="n">Weeks</th></tr></thead><tbody>
+    <tr><td>S0 Paper prototype</td><td>argue about the language cheaply</td><td>cards for your three datasets, every gap filled or marked unknown</td><td></td><td class="n">1</td></tr>
+    <tr><td>S1 Score a file</td><td>judge any stored prediction</td><td>reproduces a public prediction file, blocks a pixel-level split</td><td>1D advection-diffusion: exact solutions, observed order</td><td class="n">5</td></tr>
+    <tr><td>S2 Trust the reference</td><td>audit data before training on it</td><td>finds the debris unaided, and planted duplicates</td><td>Burgers, cavity, channel, plus a short spectral module</td><td class="n">3</td></tr>
+    <tr><td>S3 Run a model</td><td>evaluate in the model's own environment</td><td>survives a random kill with byte-identical scores</td><td></td><td class="n">5</td></tr>
+    <tr class="stop"><td colspan="5">Stop and decide: did it change a decision in your research?</td></tr>
+    <tr><td>S4 Look at it</td><td>show and publish</td><td>four panels at 256² at 30 fps, report opens offline</td><td></td><td class="n">3</td></tr>
+    <tr><td>S5 Shift it</td><td>say where a model may be used</td><td>viscosity ladder with controls, gate catches a planted regression</td><td>Kolmogorov flow: stability threshold, growth rates</td><td class="n">5</td></tr>
+    <tr><td>S6 Doubt it</td><td>make defensible uncertainty claims</td><td>coverage and ensemble results above become tests</td><td></td><td class="n">4</td></tr>
+    <tr><td>S7 Share it</td><td>let others check you</td><td>a second person verifies three entries</td><td></td><td class="n">4</td></tr>
+    <tr><td>S8 Mesh it</td><td>second modality</td><td>MeshGraphNet entry reproduced</td><td>Cylinder wake in OpenFOAM: Schäfer-Turek values, Strouhal number</td><td class="n">5</td></tr>
+    <tr><td>S9 Scale it</td><td>use a cluster</td><td>same record from laptop and cluster</td><td></td><td class="n">3</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>Decisions for you</h2>
+  <p>"Go with your recommendations" is a complete answer.</p>
+  <div class="scroll"><table class="first"><thead><tr><th>Decision</th><th>Recommendation</th><th>If you choose otherwise</th></tr></thead><tbody>
+    <tr><td>First user</td><td>You, replacing the evaluation code of the Navier-Stokes study</td><td>A public benchmark first moves sharing before running</td></tr>
+    <tr><td>Where hosts run</td><td>Install WSL2. The core stays native</td><td>Smart App Control blocked Python libraries in three of your environments today, intermittently. Native only also means no SFNO and no real isolation</td></tr>
+    <tr><td>First domain</td><td>2D fields on grids, then one mesh</td><td>More domains multiply references and rules</td></tr>
+    <tr><td>Interface</td><td>Command line, HTML report, then player</td><td>Streamlit earlier costs about two weeks and delays the audit</td></tr>
+    <tr><td>Configuration</td><td>OmegaConf for layers, Pydantic for validation</td><td>OmegaConf alone loses typed errors</td></tr>
+    <tr><td>Licence</td><td>Apache-2.0, public from S1</td><td>Private until S7 loses early feedback</td></tr>
+    <tr><td>Tests</td><td>pytest inside, <code>ses selftest</code> for users</td><td>One smoke test fits a study, not a library with plugins</td></tr>
+    <tr><td>Your dataset</td><td>Project it to version 2 before training on it again</td><td>Keep version 1 for old results and mark it</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>What this does not show</h2>
+  <ul>
+    <li>No user was interviewed and nobody outside this session has reviewed the design.</li>
+    <li>No proposed component was benchmarked beyond the small tests listed in the evidence file.</li>
+    <li>2026 papers were read as abstracts unless stated. PhysicsNeMo-CFD was judged from its README and guides.</li>
+    <li>Some engineering and data facts were measured by research agents. Those that drive decisions were re-run: five were confirmed and one was wrong, which changed the queue design.</li>
+  </ul>
+</section>
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function txt(p, x, y, s, anchor, cls) { var t = el("text", { x: x, y: y, "class": cls || "axis", "text-anchor": anchor || "start" }, p); t.textContent = s; return t; }
+  function tipFor(box) { var d = document.createElement("div"); d.className = "tip"; d.hidden = true; box.appendChild(d); return d; }
+  function place(tip, box, cx) { var w = box.clientWidth, tw = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(w - tw - 8, cx - tw / 2)) + "px"; }
+  function tipRows(tip, head, rows) {
+    tip.textContent = ""; var h = document.createElement("div"); h.textContent = head; tip.appendChild(h);
+    rows.forEach(function (r) { var d = document.createElement("div"); if (r.c) { var i = document.createElement("i"); i.style.cssText = "display:inline-block;width:14px;border-top:3px solid;vertical-align:middle;margin-right:6px;border-color:var(--" + r.c + ")"; d.appendChild(i); } var b = document.createElement("b"); b.textContent = r.v; d.appendChild(b); d.appendChild(document.createTextNode(" " + r.n)); tip.appendChild(d); });
+  }
+  function table(box, head, rows) {
+    var d = document.createElement("details"), s = document.createElement("summary"); s.textContent = "Show the numbers"; d.appendChild(s);
+    var t = document.createElement("table"), h = document.createElement("tr"); head.forEach(function (x) { var c = document.createElement("th"); c.textContent = x; h.appendChild(c); }); t.appendChild(h);
+    rows.forEach(function (r) { var tr = document.createElement("tr"); r.forEach(function (x) { var c = document.createElement("td"); c.className = "num"; c.textContent = x; tr.appendChild(c); }); t.appendChild(tr); }); d.appendChild(t); box.appendChild(d); return d;
+  }
+
+  /* chart 1: spectrum, shells 1 to 31 */
+  (function () {
+    var P = [8.77e6, 1.26e7, 1.16e7, 1.49e7, 8.06e6, 3.84e6, 3.47e6, 2.45e6, 1.73e6, 1.53e6, 1.08e6, 1.07e6, 8.83e5, 6.85e5, 6.03e5, 5.11e5, 5.08e5, 4.39e5, 3.87e5, 3.53e5, 4.41e5, 3.36e6, 2.16e6, 1.36e6, 1.38e6, 1.08e6, 7.92e5, 5.59e5, 7.88e5, 4.28e5, 1.89e5];
+    var box = document.getElementById("spec"), W = 480, H = 300, L = 46, R = 12, T = 14, B = 40;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", tabindex: "0", "aria-label": "Power falls from shell 4 to shell 20, then jumps by a factor of nearly eight at shell 22, beyond the dealiasing cutoff" });
+    box.appendChild(svg);
+    var x = function (k) { return L + (k - 1) / 30 * (W - L - R); }, y = function (v) { return T + (7.4 - Math.log10(v)) / 2.4 * (H - T - B); };
+    el("rect", { x: x(21.5), y: T, width: W - R - x(21.5) , height: H - T - B, style: "fill:var(--shade)" }, svg);
+    [5, 6, 7].forEach(function (e) { el("line", { x1: L, x2: W - R, y1: y(Math.pow(10, e)), y2: y(Math.pow(10, e)), "class": "grid" }, svg); txt(svg, L - 8, y(Math.pow(10, e)) + 4, "1e" + e, "end"); });
+    [1, 5, 10, 15, 20, 25, 30].forEach(function (k) { txt(svg, x(k), H - B + 18, k, "middle"); });
+    txt(svg, (L + W - R) / 2, H - 6, "wavenumber shell", "middle"); el("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, "class": "base" }, svg);
+    txt(svg, x(21.5) + 6, T + 16, "not evolved", "start"); txt(svg, x(21.5) - 6, T + 16, "resolved", "end");
+    el("polyline", { points: P.map(function (v, i) { return x(i + 1) + "," + y(v); }).join(" "), style: "fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round" }, svg);
+    var g = el("line", { y1: T, y2: H - B, style: "stroke:var(--ink-2);stroke-width:1;visibility:hidden" }, svg), dot = el("circle", { r: 4.5, style: "fill:var(--s1);stroke:var(--panel);stroke-width:2;visibility:hidden" }, svg), tip = tipFor(box), cur = 22;
+    function show(k) { cur = k; g.setAttribute("x1", x(k)); g.setAttribute("x2", x(k)); dot.setAttribute("cx", x(k)); dot.setAttribute("cy", y(P[k - 1])); g.style.visibility = dot.style.visibility = "visible"; tipRows(tip, "shell " + k + (k > 21 ? ", not evolved" : ""), [{ v: P[k - 1].toExponential(2), n: "power" }]); tip.hidden = false; tip.style.top = (svg.offsetTop + 34) + "px"; place(tip, box, svg.offsetLeft + x(k) / W * svg.clientWidth); }
+    function hide() { g.style.visibility = dot.style.visibility = "hidden"; tip.hidden = true; }
+    svg.addEventListener("pointermove", function (e) { var r = svg.getBoundingClientRect(), k = Math.round(1 + ((e.clientX - r.left) / r.width * W - L) / (W - L - R) * 30); show(Math.max(1, Math.min(31, k))); });
+    svg.addEventListener("pointerleave", hide); svg.addEventListener("focus", function () { show(cur); }); svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { show(Math.min(31, cur + 1)); e.preventDefault(); } if (e.key === "ArrowLeft") { show(Math.max(1, cur - 1)); e.preventDefault(); } });
+    table(box, ["shell", "power"], P.map(function (v, i) { return [i + 1, v.toExponential(2)]; }));
+  })();
+
+  /* chart 2: ratios without a model */
+  (function () {
+    var nu = ["4e-3", "2e-3", "1e-3", "5e-4", "2.5e-4"];
+    var D = { "10": { persistence: [.71, .87, 1, 1.10, 1.18], coarse: [.59, .83, 1, 1.11, 1.18], twin: [.82, .90, 1, 1.13, 1.28] }, "50": { persistence: [.92, .97, 1, 1.02, 1.03], coarse: [.50, .78, 1, 1.14, 1.23], twin: [.55, .75, 1, 1.31, 1.67] } };
+    var S = [{ k: "persistence", n: "persistence", c: "s1" }, { k: "coarse", n: "coarse 32² solver", c: "s2" }, { k: "twin", n: "twin, 1% perturbed start", c: "s3" }];
+    var box = document.getElementById("ood"), seg = document.createElement("div"); seg.className = "seg"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Forecast horizon"); box.appendChild(seg);
+    var leg = document.createElement("div"); leg.className = "legend"; S.forEach(function (s) { var d = document.createElement("span"), i = document.createElement("i"); i.style.borderColor = "var(--" + s.c + ")"; d.appendChild(i); d.appendChild(document.createTextNode(s.n)); leg.appendChild(d); }); box.appendChild(leg);
+    var W = 480, H = 268, L = 40, R = 16, T = 12, B = 40, svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", tabindex: "0" }); box.appendChild(svg);
+    var x = function (i) { return L + 14 + i / 4 * (W - L - R - 28); }, y = function (v) { return T + (1.8 - v) / 1.4 * (H - T - B); };
+    [.4, .6, .8, 1, 1.2, 1.4, 1.6, 1.8].forEach(function (v) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), "class": v === 1 ? "base" : "grid", style: v === 1 ? "stroke:var(--ink-2)" : "" }, svg); txt(svg, L - 8, y(v) + 4, v.toFixed(1), "end"); });
+    nu.forEach(function (s, i) { txt(svg, x(i), H - B + 18, s, "middle"); }); txt(svg, (L + W - R) / 2, H - 6, "viscosity, lower is harder", "middle");
+    var G = el("g", {}, svg), g = el("line", { y1: T, y2: H - B, style: "stroke:var(--ink-2);stroke-width:1;visibility:hidden" }, svg), tip = tipFor(box), h = "50", cur = 3, tbl = null;
+    function draw() {
+      while (G.firstChild) G.removeChild(G.firstChild);
+      S.forEach(function (s) { var d = D[h][s.k]; el("polyline", { points: d.map(function (v, i) { return x(i) + "," + y(v); }).join(" "), style: "fill:none;stroke:var(--" + s.c + ");stroke-width:2;stroke-linejoin:round" }, G); d.forEach(function (v, i) { el("circle", { cx: x(i), cy: y(v), r: 4, style: "fill:var(--" + s.c + ");stroke:var(--panel);stroke-width:2" }, G); }); });
+      svg.setAttribute("aria-label", "At " + h + " frames, error of three model-free predictors relative to viscosity 1e-3, from " + Math.min.apply(null, D[h].coarse) + " at the highest viscosity to " + Math.max.apply(null, D[h].twin) + " at the lowest");
+      if (tbl) tbl.remove(); tbl = table(box, ["viscosity"].concat(S.map(function (s) { return s.n; })), nu.map(function (n, i) { return [n].concat(S.map(function (s) { return D[h][s.k][i].toFixed(2); })); }));
+    }
+    ["10", "50"].forEach(function (k) { var b = document.createElement("button"); b.type = "button"; b.id = "h" + k; b.textContent = k + " frames"; b.setAttribute("aria-pressed", k === h); b.addEventListener("click", function () { h = k; seg.querySelectorAll("button").forEach(function (q) { q.setAttribute("aria-pressed", q === b); }); draw(); }); seg.appendChild(b); });
+    function show(i) { cur = i; g.setAttribute("x1", x(i)); g.setAttribute("x2", x(i)); g.style.visibility = "visible"; tipRows(tip, "viscosity " + nu[i], S.map(function (s) { return { c: s.c, v: D[h][s.k][i].toFixed(2), n: s.n }; })); tip.hidden = false; tip.style.top = (svg.offsetTop + 4) + "px"; place(tip, box, svg.offsetLeft + x(i) / W * svg.clientWidth + (i < 2 ? 110 : -110)); }
+    function hide() { g.style.visibility = "hidden"; tip.hidden = true; }
+    svg.addEventListener("pointermove", function (e) { var r = svg.getBoundingClientRect(), p = (e.clientX - r.left) / r.width * W, i = Math.round((p - L - 14) / (W - L - R - 28) * 4); show(Math.max(0, Math.min(4, i))); });
+    svg.addEventListener("pointerleave", hide); svg.addEventListener("focus", function () { show(cur); }); svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { show(Math.min(4, cur + 1)); e.preventDefault(); } if (e.key === "ArrowLeft") { show(Math.max(0, cur - 1)); e.preventDefault(); } });
+    draw();
+  })();
+
+  /* canary matrix: value, then state by the stated thresholds */
+  (function () {
+    var C = ["vorticity rel. L2, mean", "rel. L2, worst case", "log-spectrum, your repo", "log-spectrum, band 1-21", "residual / floor", "divergence", "velocity-vorticity match", "enstrophy error"];
+    var R = [["perfect copy", 0, 0, 0, 0, 1, 0, 0, 0], ["+0.01 mean bias (0.5% of std)", .0049, .0067, 4.21, 0, 1, 0, .0047, 0], ["amplitude x 0.95", .05, .05, .104, .103, 3.12, 0, 0, .0975], ["over-smoothed, k > 8 removed", .409, .504, 24.6, 24.7, 15, 0, 0, .166], ["white noise, 5% of std", .051, .071, 7.42, .018, 40.8, 0, .05, .0025], ["one-frame lag", .087, .109, .102, .031, 4.15, 0, 0, .0023], ["one-pixel shift", .427, .578, .018, 0, 1, 0, 0, 0], ["mirror image", 1.288, 1.467, .018, 0, 102, 0, 0, 0], ["wrong trajectory", 1.406, 1.812, .57, .51, 1, 0, 0, 0], ["frozen field", .977, 1.119, .511, .401, 40.3, 0, 0, .132], ["climatology", .972, 1.011, 5.45, 5.44, 7.67, 0, 0, .941], ["compressible noise in velocity", 0, 0, 0, 0, 3.33, .2075, 0, 0], ["velocity lags by 3 frames", 0, 0, 0, 0, 7.53, 0, .251, 0], ["1 case in 50 drifts late", .0032, .162, .006, .006, 4.27, 0, 0, .0092], ["spurious k = 20 ripple", .104, .142, .221, .271, 26.8, 0, 0, .01]];
+    var th = [.01, .01, .5704, .5102, 1.5, .001, .01, .137], t = document.getElementById("mx"), hr = document.createElement("tr"), h0 = document.createElement("th"); h0.textContent = "Defect"; hr.appendChild(h0);
+    C.forEach(function (c) { var x = document.createElement("th"); x.textContent = c; hr.appendChild(x); }); t.tHead.appendChild(hr);
+    R.forEach(function (r) { var tr = document.createElement("tr"), a = document.createElement("td"); a.textContent = r[0]; tr.appendChild(a);
+      r.slice(1).forEach(function (v, j) { var d = document.createElement("td"), wrong = j === 2 && r[1] > 0 && r[1] < .06 && v > .511; d.className = "c " + (wrong ? "wrong" : v > th[j] ? "seen" : "miss"); d.textContent = v === 0 ? "0" : v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toFixed(3); if (wrong) d.setAttribute("aria-label", d.textContent + ", wrong order"); tr.appendChild(d); }); t.tBodies[0].appendChild(tr); });
+  })();
+})();
+</script>

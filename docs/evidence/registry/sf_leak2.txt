@@ -1,0 +1,9 @@
+v1_HF scalars: 4 test trajectories; y-range via dims done separately
+v1_HF Sc 1e-1 ntrain 32 min|dV| to train SAME Sc ['0.0e+00', '0.0e+00', '0.0e+00', '5.6e-02'] min|dTracer| same Sc ['0.0e+00', '0.0e+00', '0.0e+00', '2.0e-01'] min|dV| other Sc {'1e0': ['0.0e+00', '0.0e+00', '0.0e+00', '3.0e-08'], '1e1': ['0.0e+00', '0.0e+00', '2.8e-02', '0.0e+00']} max|V| 0.70
+v1_HF Sc 1e0 ntrain 32 min|dV| to train SAME Sc ['0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00'] min|dTracer| same Sc ['0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00'] min|dV| other Sc {'1e-1': ['0.0e+00', '0.0e+00', '1.6e-01', '3.5e-02'], '1e1': ['0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00']} max|V| 0.67
+v1_HF Sc 1e1 ntrain 32 min|dV| to train SAME Sc ['0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00'] min|dTracer| same Sc ['0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00'] min|dV| other Sc {'1e-1': ['0.0e+00', '0.0e+00', '1.2e-02', '0.0e+00'], '1e0': ['0.0e+00', '0.0e+00', '1.2e-02', '1.1e-01']} max|V| 0.60
+v2_Flatiron scalars: 4 test trajectories; y-range via dims done separately
+v2_Flatiron Sc 1e-1 ntrain 32 min|dV| to train SAME Sc ['1.5e-01', '1.6e-01', '1.2e-02', '1.2e-02'] min|dTracer| same Sc ['7.1e-02', '2.7e-01', '1.4e-01', '1.1e-01'] min|dV| other Sc {'1e0': ['0.0e+00', '0.0e+00', '0.0e+00', '1.2e-02'], '1e1': ['1.5e-01', '0.0e+00', '0.0e+00', '0.0e+00']} max|V| 0.68
+v2_Flatiron Sc 1e0 ntrain 32 min|dV| to train SAME Sc ['1.1e-01', '2.3e-01', '9.0e-02', '5.7e-02'] min|dTracer| same Sc ['5.2e-01', '2.3e-01', '2.5e-01', '7.4e-01'] min|dV| other Sc {'1e-1': ['0.0e+00', '6.0e-08', '0.0e+00', '3.0e-08'], '1e1': ['0.0e+00', '0.0e+00', '9.0e-02', '3.0e-08']} max|V| 0.73
+v2_Flatiron Sc 1e1 ntrain 32 min|dV| to train SAME Sc ['1.5e-01', '2.0e-01', '1.4e-02', '2.8e-02'] min|dTracer| same Sc ['7.4e-01', '7.6e-01', '3.0e-01', '5.3e-01'] min|dV| other Sc {'1e-1': ['0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00'], '1e0': ['0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00']} max|V| 0.70
+bytes 3833856

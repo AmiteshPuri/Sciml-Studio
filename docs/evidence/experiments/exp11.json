@@ -1,0 +1,66 @@
+{
+ "ns2d dataset.h5": {
+  "present": 7,
+  "of": 20,
+  "missing": [
+   "variable meaning / quantity",
+   "units or explicit nondimensional",
+   "axis order",
+   "domain extents",
+   "grid registration (node/cell, offsets)",
+   "boundary conditions",
+   "governing equation id",
+   "relations and sign conventions between variables",
+   "solver and scheme",
+   "resolved band / filtering",
+   "per-case parameters or ids",
+   "target semantics (DNS, filtered, averaged)",
+   "reference error estimate"
+  ]
+ },
+ "li2021 ns.h5": {
+  "present": 4,
+  "of": 20,
+  "missing": [
+   "variable meaning / quantity",
+   "units or explicit nondimensional",
+   "axis order",
+   "domain extents",
+   "grid registration (node/cell, offsets)",
+   "boundary conditions",
+   "governing equation id",
+   "forcing / source definition",
+   "relations and sign conventions between variables",
+   "solver and scheme",
+   "solver resolution and time step",
+   "resolved band / filtering",
+   "initial or coefficient distribution",
+   "per-case parameters or ids",
+   "target semantics (DNS, filtered, averaged)",
+   "reference error estimate"
+  ]
+ },
+ "pdebench darcy.h5": {
+  "present": 3,
+  "of": 20,
+  "missing": [
+   "variable meaning / quantity",
+   "units or explicit nondimensional",
+   "axis order",
+   "domain extents",
+   "grid registration (node/cell, offsets)",
+   "boundary conditions",
+   "time step or time values",
+   "governing equation id",
+   "forcing / source definition",
+   "relations and sign conventions between variables",
+   "solver and scheme",
+   "solver resolution and time step",
+   "resolved band / filtering",
+   "initial or coefficient distribution",
+   "per-case parameters or ids",
+   "target semantics (DNS, filtered, averaged)",
+   "reference error estimate"
+  ]
+ }
+}

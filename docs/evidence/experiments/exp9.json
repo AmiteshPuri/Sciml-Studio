@@ -1,0 +1,44 @@
+{
+ "constant width": {
+  "pixel-pooled (usual practice)": {
+   "mean_halfwidth": 1.3256864547729492,
+   "pointwise": 0.8988311396059783,
+   "traj_with_90pct_pixels_inside": 0.56,
+   "traj_fully_inside": 0.0
+  },
+  "per-trajectory: 90% of pixels, 90% of trajectories": {
+   "mean_halfwidth": 1.5046368837356567,
+   "pointwise": 0.9259361413043479,
+   "traj_with_90pct_pixels_inside": 0.82,
+   "traj_fully_inside": 0.0
+  },
+  "simultaneous: every pixel and frame": {
+   "mean_halfwidth": 8.054780960083008,
+   "pointwise": 0.9999977072010869,
+   "traj_with_90pct_pixels_inside": 1.0,
+   "traj_fully_inside": 0.94
+  }
+ },
+ "width scaled by local gradient": {
+  "pixel-pooled (usual practice)": {
+   "mean_halfwidth": 1.2809929695594686,
+   "pointwise": 0.8995873386548913,
+   "traj_with_90pct_pixels_inside": 0.5,
+   "traj_fully_inside": 0.0
+  },
+  "per-trajectory: 90% of pixels, 90% of trajectories": {
+   "mean_halfwidth": 1.4141205949230111,
+   "pointwise": 0.9237696161684783,
+   "traj_with_90pct_pixels_inside": 0.88,
+   "traj_fully_inside": 0.0
+  },
+  "simultaneous: every pixel and frame": {
+   "mean_halfwidth": 11.16952426646625,
+   "pointwise": 0.9999997452445653,
+   "traj_with_90pct_pixels_inside": 1.0,
+   "traj_fully_inside": 0.9
+  }
+ },
+ "sha256_seconds_for_3.29GB": 6.49332594871521,
+ "sha256_GB_per_s": 0.5064484596912434
+}

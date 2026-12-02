@@ -1,0 +1,81 @@
+{
+ "torch": "2.13.0+cu130",
+ "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+ "weights_only_load": "works",
+ "ckpt_keys": [
+  "epoch",
+  "val_loss",
+  "model",
+  "optimiser",
+  "scheduler",
+  "config",
+  "best_val_loss"
+ ],
+ "epoch": 15,
+ "val_loss": 0.5336274723946547,
+ "load_state": "<All keys matched successfully>",
+ "params": 1283595,
+ "n_frames": 192,
+ "relL2_base(gpu,bs64,fp32)": 0.4800225401253204,
+ "variants": {
+  "gpu bs64 repeat": {
+   "bitwise_equal": true,
+   "mean_rel_field_change": 0.0,
+   "max_rel_field_change": 0.0,
+   "codebook_indices_changed": 0.0,
+   "metric": 0.4800225401253204,
+   "metric_change_pct": 0.0
+  },
+  "gpu bs1": {
+   "bitwise_equal": false,
+   "mean_rel_field_change": 1.320761384704383e-06,
+   "max_rel_field_change": 1.577552893650136e-06,
+   "codebook_indices_changed": 0.0,
+   "metric": 0.48002254485525414,
+   "metric_change_pct": 9.85356596316933e-07
+  },
+  "gpu bs17": {
+   "bitwise_equal": false,
+   "mean_rel_field_change": 9.858886187430471e-07,
+   "max_rel_field_change": 1.1193969839951023e-06,
+   "codebook_indices_changed": 0.0,
+   "metric": 0.48002254266308525,
+   "metric_change_pct": 5.286761917133731e-07
+  },
+  "cpu bs64": {
+   "bitwise_equal": false,
+   "mean_rel_field_change": 1.0676228612283012e-06,
+   "max_rel_field_change": 1.2432727771738428e-06,
+   "codebook_indices_changed": 0.0,
+   "metric": 0.4800225424263733,
+   "metric_change_pct": 4.793635044464395e-07
+  },
+  "gpu bs64 tf32": {
+   "bitwise_equal": false,
+   "mean_rel_field_change": 0.009162926115095615,
+   "max_rel_field_change": 0.1031196117401123,
+   "codebook_indices_changed": 0.0030110676307231188,
+   "metric": 0.48002870453145063,
+   "metric_change_pct": 0.0012841909733163348
+  },
+  "gpu bs64 bf16 autocast": {
+   "bitwise_equal": false,
+   "mean_rel_field_change": 0.08252505213022232,
+   "max_rel_field_change": 0.17562562227249146,
+   "codebook_indices_changed": 0.0459798164665699,
+   "metric": 0.48039404053985013,
+   "metric_change_pct": 0.07739228546075338
+  },
+  "gpu bs64 fp16 autocast": {
+   "bitwise_equal": false,
+   "mean_rel_field_change": 0.019482722505927086,
+   "max_rel_field_change": 0.10311887413263321,
+   "codebook_indices_changed": 0.0068359375,
+   "metric": 0.47995888240700263,
+   "metric_change_pct": -0.013261401912745274
+  }
+ },
+ "vorticity_relL2_vs_stored_reference": 0.5024233495120952,
+ "vorticity_relL2_vs_projected_reference": 0.4003166714131588,
+ "relL2_of_a_PERFECT_in_band_model_vs_stored_reference": 0.33286249452501143
+}

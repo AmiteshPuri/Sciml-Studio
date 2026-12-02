@@ -1,0 +1,11 @@
+beta 0.01: nRMSE of exact discrete steady solution vs stored label, samples 0-63 (part of the PDEBench test split): mean 0.3763 median 0.1990 p90 0.9361 max 0.982; frac>1% 0.81
+beta 0.1: nRMSE of exact discrete steady solution vs stored label, samples 0-63 (part of the PDEBench test split): mean 0.1640 median 0.0241 p90 0.5927 max 0.844; frac>1% 0.64
+beta 1.0: nRMSE of exact discrete steady solution vs stored label, samples 0-63 (part of the PDEBench test split): mean 0.0335 median 0.0023 p90 0.1195 max 0.340; frac>1% 0.39
+beta 10.0: nRMSE of exact discrete steady solution vs stored label, samples 0-63 (part of the PDEBench test split): mean 0.0025 median 0.0010 p90 0.0058 max 0.025; frac>1% 0.05
+beta 100.0: nRMSE of exact discrete steady solution vs stored label, samples 0-63 (part of the PDEBench test split): mean 0.0032 median 0.0009 p90 0.0066 max 0.030; frac>1% 0.08
+beta 0.01 rel diff of u/beta vs beta=100 file median 0.2492 mean 4.3957
+beta 0.1 rel diff of u/beta vs beta=100 file median 0.0262 mean 0.4405
+beta 1.0 rel diff of u/beta vs beta=100 file median 0.0033 mean 0.0444
+beta 10.0 rel diff of u/beta vs beta=100 file median 0.0017 mean 0.0048
+beta 100.0 rel diff of u/beta vs beta=100 file median 0.0000 mean 0.0000
+corr(nRMSE at beta 0.01, fraction of low-permeability cells) = 0.876 unique nu [0.1 1. ]

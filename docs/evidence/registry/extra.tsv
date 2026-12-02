@@ -1,0 +1,9 @@
+appose	0.12.0	2026-07-28	>=3.9	BSD-2-Clause	pure python
+cfdverify	0.0.3	2026-08-19	>=3.10	MIT	pure python
+zensical	0.1.4	2026-11-27	>=3.11	MIT	native wheel
+inspect-ai	0.3.292	2026-11-23	>=3.11	MIT	pure python
+lm-eval	0.4.13	2026-08-31	>=3.10	MIT	pure python
+geo-eval-harness	0.5.0	2026-11-23	>=3.12	MIT	pure python
+umbridge	1.2.10	2026-09-23	not stated	MIT	pure python
+tesseract-core	1.16.1	2026-11-22	<4,>=3.10	Apache-2.0	pure python
+scirex	1.0.0	2026-11-13	<3.13,>=3.10	LGPL-3.0	pure python

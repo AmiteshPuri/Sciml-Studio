@@ -1,0 +1,16 @@
+{
+ "projected: rms(dw/dt)": 4.8165978334142325,
+ "projected: residual/dwdt": {
+  "explicit_euler": 0.19198460344602608,
+  "trapezoid": 0.020922955961300622,
+  "central_2nd": 0.04105277145841186,
+  "central_4th": 0.006604167662385276
+ },
+ "raw residual energy share inside 2/3 band": 0.3662048696335171,
+ "raw residual energy share outside 2/3 band": 0.6337951303664828,
+ "relL2(stored vorticity, its own projection)": 0.3446190768055638,
+ "relL2(stored u, its own projection)": 0.038488166446671336,
+ "solver(w0)->w1 vs stored w1, full field": 1.7885864044594037e-07,
+ "fully dealiased solver(P w0) vs P(stored w1)": 1.5339195075589123e-07,
+ "as-coded solver started from raw w0, in-band part vs P(stored w1)": 1.533919507573242e-07
+}

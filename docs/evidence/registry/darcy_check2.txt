@@ -1,0 +1,23 @@
+beta 0.01 bytes 6427288 req 4
+beta 0.1 bytes 3215752 req 3
+beta 1.0 bytes 3215752 req 3
+beta 10.0 bytes 3215752 req 3
+beta 100.0 bytes 6427288 req 4
+nu identical across files for all 48 samples: True
+beta 0.01: transient r RMS median 3.734e-04 ; |r|/|beta*uss| median 0.2362 mean 3.5784 p90 10.8415 max 43.820 ; frac>5% 0.69 frac>50% 0.40
+beta 0.1: transient r RMS median 3.983e-04 ; |r|/|beta*uss| median 0.0252 mean 0.3590 p90 1.0857 max 4.382 ; frac>5% 0.40 frac>50% 0.21
+beta 1.0: transient r RMS median 5.511e-04 ; |r|/|beta*uss| median 0.0033 mean 0.0367 p90 0.1094 max 0.438 ; frac>5% 0.21 frac>50% 0.00
+beta 10.0: transient r RMS median 2.534e-03 ; |r|/|beta*uss| median 0.0018 mean 0.0044 p90 0.0117 max 0.044 ; frac>5% 0.00 frac>50% 0.00
+beta 100.0: transient r RMS median 2.534e-03 ; |r|/|beta*uss| median 0.0002 mean 0.0004 p90 0.0012 max 0.004 ; frac>5% 0.00 frac>50% 0.00
+corr of r between beta=0.01 and beta=0.1 files: median 0.9999828291256802
+beta 0.01: pooled nRMSE of exact steady solver vs labels (mean over samples of ||e||/||label||) = 0.3640
+beta 0.1: pooled nRMSE of exact steady solver vs labels (mean over samples of ||e||/||label||) = 0.1528
+beta 1.0: pooled nRMSE of exact steady solver vs labels (mean over samples of ||e||/||label||) = 0.0311
+beta 10.0: pooled nRMSE of exact steady solver vs labels (mean over samples of ||e||/||label||) = 0.0044
+beta 100.0: pooled nRMSE of exact steady solver vs labels (mean over samples of ||e||/||label||) = 0.0004
+frac nu==0.1 per sample median 0.522796630859375
+beta 0.01 relative steady residual RMS/beta (first 8 samples) median 2.620879546441251
+beta 0.1 relative steady residual RMS/beta (first 8 samples) median 0.2614833097049084
+beta 1.0 relative steady residual RMS/beta (first 8 samples) median 0.02430758781903419
+beta 10.0 relative steady residual RMS/beta (first 8 samples) median 0.0011305076006570833
+beta 100.0 relative steady residual RMS/beta (first 8 samples) median 0.0016358188088046153

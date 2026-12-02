@@ -1,0 +1,6 @@
+# Store text with LF everywhere, so content hashes match across Windows and Linux.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary

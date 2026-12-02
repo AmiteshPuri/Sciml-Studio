@@ -1,0 +1,10 @@
+{
+ "small_files_write_per_s": 2459.0187385456375,
+ "small_files_read_per_s": 20292.85096552183,
+ "small_files_delete_per_s": 8324.525800388608,
+ "one_file_write_records_per_s": 397752.8686581318,
+ "files_if_dataset_converted_chunk_for_chunk": 216000,
+ "est_seconds_to_write_216k_small_files": 87.83991622924805,
+ "sqlite_version": "3.53.2",
+ "sqlite_wal_commits_per_s": 3093.2814136318716
+}

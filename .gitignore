@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local stores and runs (never commit data, predictions or checkpoints)
+ses_home/
+runs/
+store/
+cache/
+*.zarr/
+*.h5
+*.hdf5
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.sqlite
+*.sqlite-*
+*.db
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key

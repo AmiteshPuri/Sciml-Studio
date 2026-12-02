@@ -1,0 +1,18 @@
+NOTES (verified this session 2026-12-01)
+- IPv6 hang on this machine for HF from Python; IPv4 patch fixes. curl fine.
+- Well HF sizes: raw hfsize output above (turbulent_radiative_layer_2D total 7.856 GB, test split 0.981 GB 9 files 109,051,904 B each; contiguous float32 HDF5; metadata of one file read with 131,072 B in 2 requests).
+- shear_flow HF card warns (2026-10-19) v1.0 ~80% of valid/test are exact copies of train. Issue 106 (2026-11-05): v2.0 u,p leak across Schmidt. VERIFIED by own 3.83 MB range reads: v1 Re=1e5 11/12 test traj identical to train same Sc; v2 12/12 velocity identical (<=6e-8) to a train traj at other Sc; 0/12 same Sc.
+- Well issue 49: HF baseline checkpoints don't reproduce; 2026-11-05 user: UNetConvNext TRL2D 0.1931 vs 0.1956, UNetClassic 0.2401 vs 0.2418 reproduce; FNO 2.0035 vs 0.5001, TFNO 3.983 vs 0.5016 do not.
+- Well weights: no licence field on any of the 60 baseline model cards. Datasets cc-by-4.0 except MHD_64 (tag lost 2026-02-25), TRL3D, SN128, euler openBC (no licence tag).
+- Well issue 91: hf:// streaming broken on Windows (os.path.join). the_well 1.2.0 pins fsspec==2024.10.0; physicsnemo 2.3.0 needs fsspec>=2026.9.0 -> cannot co-install.
+- PDEBench darus-2986 v8.0 2024-02-13 CC BY 4.0 336 files 3,902,903,970,421 B; darus-2987 v2.0 2023-11-30 CC BY 4.0 47 files 4,065,207,877 B.
+- PDEBench Darcy: nu identical in all 5 beta files (48/48), binary 0.1/1.0; own exact FV solve on test samples 0-63 vs labels: nRMSE 0.376 (b=0.01), 0.164 (0.1), 0.0335 (1), 0.0025 (10), 0.0032 (100).
+- PDEBench issue 102 identical nu -> different target (9676/9825). issue 94: ReacDiff 1D float32 stagnation. issue 103: paper-rerun.
+- paper-rerun PDEBench: 21/26 nRMSE match, all 10 Darcy match; 2022 tars.
+- PDEBench .pt in DaRUS: GLOBALS only OrderedDict/FloatStorage/ComplexFloatStorage/LongStorage/_rebuild_tensor_v2 => weights_only loadable. 
+- zenteiq-ai/scirex-* (2026-11-12): safetensors + config with normalisation + sample.safetensors (input, expected_output). Darcy FNO 1.109% vs 1.08% (Li). Apache-2.0 weights, code LGPL-3.0, JAX/Flax. data Zenodo 12784353 CC BY 4.0.
+- BGLab/DeepONet-FlowBench-FPO MIT, 4 ckpts 19.2MB, tensor-only pickle; 1.6M params; ~5% rel L2 single-step; random split 841/262 of 1103 cases; FlowBench cc-by-nc-4.0 1.72 TB, 1.44 GB per npz.
+- pdebench-fno-audit/fno-weights (HF, MIT, sha ef7e7d08, 2026-05-05, 286 MB, 36 .pt all tensor-only pickles) + fno-predictions dataset (MIT, 17.6 GB npz preds+targets, seeds 123/456 for tests 11,24,25,26). Card table gives nRMSE per test. Paper not on arXiv (API returned 0). code repo not linked.
+- AI4Science-WestlakeU/RealPDEBench-models (CC BY 4.0 weights, code repo licence 'other' / badge CC BY-NC 4.0; 10 archs x 5 scenarios x 3 paradigms; tensor-only pickles in 4 tested). Dataset cc-by-nc-4.0 782.8 GB; tags v2.0.0 (Table 1) and v2.0.1 (unit conversion fix). cylinder/real 36.1 GB (75 files), each real trajectory up to 785 MB; out_dist 10 Re, in_dist 10 Re. Table1: cylinder DeepONet 3.6M real-world training Rel L2 0.1528; U-Net 23.0M 0.0701; FNO 50.4M 0.0855.
+- PINNeAPPle-Labs darcy-2d-li2021 (71.1 MB npz, CC BY 4.0, ref error ~8e-4 rel L2 Richardson) and NS nu=1e-3 (12 npz shards 76.6MB = 919 MB; parquet 918 MB; max rel L2 error 4.0e-8) v1.0.0.post1 tags. NOT the original Li data: regenerated. PINNeAPPle v0.7.0 Apache-2.0 2026-10-13 = partial competitor (physics linter, trust checks).
+- Zenodo 12784353 Darcy neuraloperator cc-by-4.0: darcy_16 1.0 MB, _32 93.7MB, _64 187 MB, _128 374 MB, _421 12.09 GB; 12825163 NS Re500 cc-by-4.0: nsforcing_128.tgz 1.45 GB, 1024 15.36GB.

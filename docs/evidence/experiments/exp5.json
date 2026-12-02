@@ -1,0 +1,42 @@
+{
+ "persistence_error": {
+  "mean": 0.39774757623672485,
+  "se_naive_frames": 0.000836462509198389,
+  "se_trajectory": 0.0063193214489597055,
+  "ratio": 7.554817316338218,
+  "boot_ci95": [
+   0.38575467467308044,
+   0.4094609320163727
+  ],
+  "iat_frames": 44.27919006347656,
+  "effective_frames_per_trajectory": 2.5971567630767822,
+  "frames_per_trajectory": 115,
+  "mse_rel_se_naive_pixels": 0.00048352853208515626,
+  "mse_rel_se_trajectory": 0.04305124397539152,
+  "pixel_ratio": 89.03558139524553
+ },
+ "paired_vs_unpaired": {
+  "damping": 0.9219064116477966,
+  "mean_diff": 0.006707657594233751,
+  "se_paired": 0.00046898889216884633,
+  "se_unpaired": 0.008618713356554508,
+  "variance_reduction": 337.7223174052967
+ },
+ "pixel_pooled_band": {
+  "halfwidth": 1.325256586074829,
+  "pointwise_coverage": 0.8987674082880435,
+  "simultaneous_frame_coverage": 0.0,
+  "simultaneous_trajectory_coverage": 0.0,
+  "per_trajectory_pointwise_coverage_min_max": [
+   0.7972889775815217,
+   0.9632578974184782
+  ]
+ },
+ "trajectory_sup_band": {
+  "n_cal": 50,
+  "halfwidth": 8.058176040649414,
+  "simultaneous_trajectory_coverage": 0.94,
+  "pointwise_coverage": 0.9999977072010869,
+  "width_ratio_vs_pixel_band": 6.080464813622453
+ }
+}

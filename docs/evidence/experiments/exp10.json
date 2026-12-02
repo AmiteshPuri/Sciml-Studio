@@ -1,0 +1,45 @@
+{
+ "recon_relL2_vs_stored": 0.46908295711926146,
+ "recon_relL2_clean_input_vs_clean_reference": 0.3754831658606432,
+ "output_change_when_debris_removed_from_input": 0.1342139066542967,
+ "translation": {
+  "shift_x_1px": {
+   "equivariance_error": 0.3008479915970063,
+   "spearman_with_true_error": 0.6199192775535488
+  },
+  "shift_x_2px": {
+   "equivariance_error": 0.3365550241350706,
+   "spearman_with_true_error": 0.686318350884308
+  },
+  "shift_x_4px": {
+   "equivariance_error": 0.3559207974602539,
+   "spearman_with_true_error": 0.6884978569384915
+  },
+  "shift_x_8px": {
+   "equivariance_error": 0.2511243113297483,
+   "spearman_with_true_error": 0.3825135625376737
+  },
+  "shift_x_16px": {
+   "equivariance_error": 0.27445442932526476,
+   "spearman_with_true_error": 0.4521089225247848
+  },
+  "shift_x_32px": {
+   "equivariance_error": 0.2840078717691226,
+   "spearman_with_true_error": 0.45558882108005855
+  },
+  "shift_y_4px (not a symmetry)": {
+   "equivariance_error": 0.3678527919624917,
+   "spearman_with_true_error": 0.7054951263753511
+  },
+  "shift_y_16px (symmetry)": {
+   "equivariance_error": 0.28422453736101416,
+   "spearman_with_true_error": 0.46640846224572846
+  }
+ },
+ "orbit_mean_relL2": 0.4243297537659842,
+ "spearman_frame_spread_vs_error": 0.8458724052011256,
+ "spearman_pixel_spread_vs_abs_error (vorticity)": 0.13044506723473512,
+ "spearman_frame_RELATIVE_spread_vs_RELATIVE_error": 0.684263289620249,
+ "spearman_field_norm_vs_abs_error (confound check)": 0.8100778613273926,
+ "spearman_case_level (n=50 independent cases), relative": 0.714765906362545
+}
