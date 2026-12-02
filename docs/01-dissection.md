@@ -13,10 +13,10 @@ Verdicts: **Keep**, **Keep and sharpen**, **Change**, **Add**, **Cut or postpone
 | 01 Idea, six capabilities | Keep, **add a seventh** | Cost against accuracy versus a solver is missing, and it is the reason surrogates exist |
 | 01 Four registered objects | **Change** to seven | Task, Reference and Prediction are missing. Without Task, model independence fails |
 | 02 Users and workflow | **Add** | The section titled "who uses SES" names no users |
-| 02 Six scientific domains | **Cut** to two for v1 | Fields on grids first, meshes second |
+| 02 Six scientific domains | **Cut** to two for v1, revised | Fields on grids first, meshes second. Revised on 2026-12-02: one contract covers every domain from the start, and packs arrive in order: grids and ODEs, SDEs and chaos, then meshes ([10](10-all-domains.md)) |
 | 03 Three layers, five systems | Keep and sharpen | Good split. Needs a narrow waist: stored predictions |
-| 03 Local, hosted, hybrid | Local now, institutional worker later, **hosted cut** | Hosted means running strangers' code on your account |
-| 03 Streamlit first | **Change** | Report first, then a small viewer that any interface can embed |
+| 03 Local, hosted, hybrid | Local now, institutional worker later, **hosted cut** | Hosted means running strangers' code on your account. Revised on 2026-12-02: the public hub is a static page that runs no code ([11](11-build-with.md)) |
+| 03 Streamlit first | **Change** | Report first, then a small viewer that any interface can embed. Revised on 2026-12-02: then a React and TypeScript Studio after a usability round ([09](09-experience.md)) |
 | 04 Four-level profiles | Keep and sharpen | This is the heart. Becomes a rule engine with stable rule ids |
 | 05 Scalability | Keep and sharpen | Right instincts. Dask becomes optional, sharding and retention are added |
 | 05/06 Catalogue | **Change** | Three verified entries beat thirty unverified ones |

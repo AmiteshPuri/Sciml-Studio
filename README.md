@@ -26,7 +26,7 @@ You bring a model (yours, someone else's or a public checkpoint), or only its st
 | [docs/11-build-with.md](docs/11-build-with.md) | PhysicsNeMo, OpenFOAM, Hugging Face, FAISS: build with them, not on them |
 | [docs/12-maps.md](docs/12-maps.md) | Mind map, decision graph, system and journey |
 
-`docs/overview.html` is a one-page visual summary. `docs/evidence/` holds the scripts and registry snapshots behind the numbers.
+`docs/overview.html` is a one-page visual summary with the mind map and graphs; open it in a browser (the diagrams load Mermaid from a CDN). `docs/evidence/` holds the scripts and registry snapshots behind the numbers.
 
 ## Licence
 

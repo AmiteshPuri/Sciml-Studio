@@ -1,4 +1,10 @@
-<title>SciML Evaluation Studio</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Copy of the published overview page. Open it in a browser; the diagrams load Mermaid from a CDN. -->
+<title>SciML Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -78,25 +84,440 @@ details table { font-size: 0.84rem; margin-top: 6px; } details th, details td { 
 ul, ol { margin: 0; padding-left: 1.2rem; max-width: 72ch; } li + li { margin-top: 5px; }
 .layers td:first-child, .first td:first-child { font-weight: 500; white-space: nowrap; }
 .stop td { background: var(--amber-soft); color: var(--amber); font-weight: 500; }
-@media (max-width: 760px) { .mast { grid-template-columns: minmax(0, 1fr); } .cert div { grid-template-columns: 6.4rem minmax(0, 1fr); } .first td:first-child, .layers td:first-child { white-space: normal; } }
+.lab td:first-child { font-weight: 500; }
+.mmd { background: var(--panel); border: 1px solid var(--rule); padding: 14px; overflow-x: auto; }
+.mmd pre.mermaid { margin: 0; font: 12px/1.45 var(--mono); color: var(--ink-2); white-space: pre; }
+.ladder { list-style: none; margin: 0; padding: 0; max-width: none; border: 1px solid var(--rule); background: var(--panel); counter-reset: lv; }
+.ladder li { display: grid; grid-template-columns: 1.6rem 6.5rem minmax(0, 1fr); gap: 2px 12px; align-items: baseline; padding: 9px 14px; margin: 0; border-bottom: 1px solid var(--rule-2); counter-increment: lv; }
+.ladder li:last-child { border-bottom: 0; }
+.ladder li::before { content: counter(lv); font: 500 0.88rem var(--mono); color: var(--accent); }
+.ladder b { font-family: var(--cond); font-weight: 600; font-size: 1.02rem; }
+.ladder span { color: var(--ink-2); font-size: 0.94rem; }
+.mock { border: 1px solid var(--rule); background: var(--panel); font-size: 0.9rem; line-height: 1.5; }
+.mock p { max-width: none; }
+.mk-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 9px 14px; background: var(--rule-2); border-bottom: 1px solid var(--rule); }
+.mk-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.mk-acts span { border: 1px solid var(--rule); background: var(--panel); color: var(--ink-2); padding: 0 9px; font-size: 0.82rem; }
+.lv { font: 600 0.72rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.mk-verdict { padding: 11px 14px; border-bottom: 1px solid var(--rule); font-size: 0.97rem; }
+.mk-verdict .lv { margin-right: 10px; color: var(--accent); }
+.mk-body { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); }
+.mk-card { padding: 11px 14px; border-right: 1px solid var(--rule); display: grid; gap: 8px; align-content: start; }
+.mk-main { padding: 11px 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.mk-score { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.mk-score li { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0; }
+.mk-x { overflow-x: auto; }
+.mk-reg { font-size: 0.84rem; }
+.mk-reg th, .mk-reg td { padding: 5px 8px; }
+.mk-reg td:first-child { color: var(--ink-2); min-width: 11.5rem; }
+.mk-chart { display: grid; gap: 6px; }
+.mk-chart svg { display: block; width: 100%; height: auto; }
+.mk-foot { padding: 8px 14px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 0.86rem; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 0 7px; border-radius: 3px; font: 500 0.8rem/1.6 var(--sans); white-space: nowrap; }
+.chip::before { content: ""; flex: none; width: 0.6em; height: 0.6em; background: currentColor; box-sizing: border-box; }
+.c-pass { background: var(--ok-soft); color: var(--ok); } .c-pass::before { border-radius: 50%; }
+.c-cav { background: var(--amber-soft); color: var(--amber); } .c-cav::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.c-fail { background: var(--red-soft); color: var(--red); } .c-fail::before { clip-path: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%); }
+.c-nt, .c-unk { color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--rule); }
+.c-nt::before { background: none; border: 1.5px solid currentColor; border-radius: 50%; }
+.c-unk::before { background: none; border: 1.5px dashed currentColor; border-radius: 50%; }
+.ap th, .ap td { padding: 7px 9px; font-size: 0.86rem; }
+.ap thead th { text-align: center; white-space: nowrap; }
+.ap td { text-align: center; min-width: 6.5rem; }
+.ap thead th:first-child, .ap td:first-child { text-align: left; }
+.ap td:first-child { min-width: 13rem; font-weight: 500; }
+.ap td.y { background: var(--ok-soft); color: var(--ok); font-weight: 500; }
+.ap td.w { background: var(--amber-soft); color: var(--amber); }
+.ap td.o { color: var(--ink-2); }
+@media (max-width: 760px) { .mast { grid-template-columns: minmax(0, 1fr); } .cert div { grid-template-columns: 6.4rem minmax(0, 1fr); } .first td:first-child, .layers td:first-child { white-space: normal; } .mk-body { grid-template-columns: minmax(0, 1fr); } .mk-card { border-right: 0; border-bottom: 1px solid var(--rule); } .ladder li { grid-template-columns: 1.6rem minmax(0, 1fr); } .ladder li span { grid-column: 2; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
 <div class="wrap">
 <header class="mast">
   <div class="words">
-    <h1>SciML Evaluation Studio</h1>
-    <p class="lead">A test bench for learned simulators. You give it predictions, the reference they should match, and a protocol. It checks that the protocol is valid, shows what it could and could not have noticed, scores, and leaves a record someone else can verify.</p>
+    <h1>SciML Studio</h1>
+    <p class="lead">A testing ground for learned models of physical systems, from neural ODEs and SDEs to PDE operators, CFD surrogates and chaotic dynamics. You bring a model, or only its predictions, and a dataset, or a solver to make one. The studio checks that the test is valid, runs it, shows where the model works and where it fails, and leaves a record anyone can verify.</p>
     <p class="muted">The brief asks how accurate a model is. The evidence gathered for this design says another question comes first: would the evaluation have noticed if something were wrong?</p>
   </div>
   <div class="cert"><dl>
     <div><dt>Phase</dt><dd>Concept and system design. Nothing is built.</dd></div>
-    <div><dt>Date</dt><dd class="num">2026-12-01</dd></div>
-    <div><dt>Basis</dt><dd>Your 15-page brief, your two PDE repositories, 12 experiments on your data, about 270 packages and 100 repositories checked, primary sources</dd></div>
-    <div><dt>Full text</dt><dd>Nine files in <code>sciml-evaluation-studio/docs</code>, every number with its script or source</dd></div>
-    <div><dt>Waiting for</dt><dd>Eight decisions, at the end of this page</dd></div>
+    <div><dt>Date</dt><dd><span class="num">2026-12-01</span>, updated <span class="num">2026-12-02</span></dd></div>
+    <div><dt>Basis</dt><dd>Your 15-page brief, your two PDE repositories, 13 experiments on your data, about 270 packages and 100 repositories checked, PINNeAPPle's source, primary documentation</dd></div>
+    <div><dt>Full text</dt><dd>13 files in <a href="https://github.com/AmiteshPuri/Sciml-Studio/tree/main/docs">docs</a> of the project repository, every number with its script or source</dd></div>
+    <div><dt>Waiting for</dt><dd>Eleven decisions and your go-ahead for the first slice, at the end of this page</dd></div>
   </dl></div>
 </header>
+
+<section>
+  <h2>What changed on 2 December</h2>
+  <p>The goal widened to one testing ground for everyone and for every kind of AI-for-science model, with the experience of testing a model and reading its result at the centre. Four findings from that day shaped the update.</p>
+  <div class="scroll"><table class="lab"><thead><tr><th>Finding</th><th>Evidence</th><th>What changed</th></tr></thead><tbody>
+    <tr><td>Windows blocks compiled code here</td><td>Smart App Control blocked torch in both of your environments, a freshly installed NumPy and FAISS. The same libraries loaded the day before</td><td>Model and solver hosts run in WSL2 by default and the core stays native. A block is reported as an environment error, never as a model failure</td></tr>
+    <tr><td>Novelty is not difficulty</td><td>Distance to the training data flagged every shifted regime but correlated negatively with error: Spearman &minus;0.43 over 60 cases</td><td>The result screen shows novelty, difficulty and excess degradation as separate layers, never as one out-of-distribution score</td></tr>
+    <tr><td>A scoring server is no longer free to host</td><td>Hugging Face now charges for Gradio and Docker Spaces. Static Spaces stay free, and Hub files answer range requests from any web page (tested)</td><td>The public hub is a static page that reads Hub datasets in the browser, and free CI rescores published records. No one's code runs on a server</td></tr>
+    <tr><td>Outside platforms fit as hosts</td><td>Licences, platform support and trademark rules, read from each project's own pages</td><td>PhysicsNeMo, OpenFOAM, SU2 and the others run as hosts or separate processes, never as dependencies of the core</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>The problem, and how the decisions were reached</h2>
+  <p>The mind map lays out the problem: who tests, what they test, the questions they ask, and what the experience, trust, outside projects and risks involve. The second graph is the process this design followed, including the loop back when the evidence did not hold.</p>
+  <figure>
+    <div class="mmd"><pre class="mermaid">
+mindmap
+  root((SciML Studio))
+    Who tests
+      Researchers with their own models
+      Groups comparing many models
+      Reviewers checking a paper
+      Engineers choosing a surrogate
+      Students learning the field
+    What is tested
+      Models
+        Your own checkpoint
+        Ours: baselines and solvers
+        Public: Hub, NGC, papers
+        Stored predictions only
+      Systems
+        ODEs and neural ODEs
+        SDEs and stochastic emulators
+        PDEs on grids
+        CFD on meshes
+        Chaotic dynamics
+      Data
+        Your files
+        Public benchmarks
+        Generated by a solver on demand
+    Questions
+      How accurate
+      For how long
+      Where does it break
+      How sure is it
+      Is it physical
+      Is it worth it against a solver
+      Can someone else reproduce it
+    Experience
+      First result in five minutes
+      Watch it run
+      Verdict first, evidence on click
+      Find the failures
+      Compare fairly
+      Simulate a new case
+      Share and verify
+    Trust
+      Validity rules
+      Reference floors
+      Canaries
+      Records and verification levels
+      Isolation tiers
+    Build with
+      PhysicsNeMo as a host
+      OpenFOAM and SU2 as solver processes
+      exponax, PhiFlow, scikit-fem, dysts, diffrax
+      Hugging Face Hub and a static Space
+      FAISS for case search
+      scoringrules and pysiglib
+    Risks
+      Sprawl
+      Wrong metrics
+      Windows policy blocks
+      Licences and trademarks
+      Hosting cost
+</pre></div>
+    <figcaption>The problem. Each branch has a document in the repository: experience (09), systems (10), outside projects (11), trust (05), risks (08).</figcaption>
+  </figure>
+  <figure>
+    <div class="mmd"><pre class="mermaid">
+flowchart TD
+  A[Goal: one testing ground for every AI-for-science model] --> B[Split into jobs: test, observe, compare, simulate, share]
+  B --> C[Constraints: one developer, free tools, Windows and Linux, models from strangers]
+  C --> D[Questions that decide the design]
+  D --> Q1[One data contract from ODE to CFD?]
+  D --> Q2[Where does compute run for everyone?]
+  D --> Q3[Build on PhysicsNeMo, or with it?]
+  D --> Q4[What must a result screen show?]
+  Q1 --> V1[Map real cases: your data, PDEBench, The Well, cylinder mesh, SDE paths]
+  Q2 --> V2[Measure: Hub limits, browser access to Hub data, Windows blocks]
+  Q3 --> V3[Read licences, platform support, extension points]
+  Q4 --> V4[Test the hard parts on real numbers: canaries, OOD distance]
+  V1 --> G{Does the evidence hold?}
+  V2 --> G
+  V3 --> G
+  V4 --> G
+  G -- no: revise the question --> D
+  G -- yes --> H[Decision, with what it costs and when to revisit]
+  H --> I[Write it down and push to the repository]
+  I --> J[Plan the validation that must pass before code]
+</pre></div>
+    <figcaption>The loop went back twice. The job queue was first recorded as running each job exactly once; a re-run showed a duplicate, and the design changed to at-least-once with fencing. A free scoring server on Hugging Face was the plan until the Hub's own documentation showed that such Spaces now need a paid plan, which moved the public surface to a static page.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Testing a model, start to finish</h2>
+  <p>A good experience here has to end in a correct conclusion. A researcher who leaves happy with a wrong reading of the result has had a bad experience, so the goals are measurable and the last one is about understanding.</p>
+  <div class="scroll"><table class="first"><thead><tr><th>#</th><th>Goal</th><th>Target</th><th>How it is checked</th></tr></thead><tbody>
+    <tr><td>G1</td><td>First trustworthy result from a predictions file</td><td class="num">5 min</td><td>timed usability sessions</td></tr>
+    <tr><td>G2</td><td>First result from your own PyTorch checkpoint, adapter included</td><td class="num">30 min</td><td>timed sessions, 5 people per round</td></tr>
+    <tr><td>G3</td><td>First result from a verified public model on its public data</td><td><span class="num">10 min</span> plus download</td><td>timed sessions</td></tr>
+    <tr><td>G4</td><td>From an open run to the worst regime's worst case</td><td><span class="num">3</span> clicks, <span class="num">30 s</span></td><td>task test</td></tr>
+    <tr><td>G5</td><td>Every number has its interval, case count, floor and caveats one click away</td><td class="num">100%</td><td>automated test over all views</td></tr>
+    <tr><td>G6</td><td>First partial results after starting a run</td><td class="num">60 s</td><td>instrumented runs</td></tr>
+    <tr><td>G7</td><td>Open a finished run of 1,000 cases</td><td class="num">2 s</td><td>performance test</td></tr>
+    <tr><td>G8</td><td>Playback of four 2D panels at 256²</td><td class="num">30 fps</td><td>performance test</td></tr>
+    <tr><td>G9</td><td>People draw the right conclusion</td><td><span class="num">4</span> of <span class="num">5</span></td><td>participants state the verdict and its main caveat after each session</td></tr>
+  </tbody></table></div>
+  <h3>Four ways in, one check for all</h3>
+  <div class="scroll"><table class="lab"><thead><tr><th>You have</th><th>You do</th><th>The studio does</th></tr></thead><tbody>
+    <tr><td>Predictions, from any framework or language</td><td><code>ses quick preds.npz ref.h5</code>, or drop the files on the Studio's home page</td><td>infers the layout, asks only what it cannot infer, scores, and marks results as uncarded until a dataset card exists</td></tr>
+    <tr><td>Your model: a checkpoint and the code that builds it</td><td>pick an adapter template (PyTorch, JAX, Julia, ONNX), fill four functions, run the smoke test</td><td>builds a locked environment, runs one case, checks shapes, units and range against the reference, then runs the rest</td></tr>
+    <tr><td>A public model, by name from the catalogue or the Hub</td><td>choose it</td><td>downloads only what is needed at a pinned revision, into its own environment. Unverified entries say so before you start</td></tr>
+    <tr><td>A question, such as what happens at Re 180</td><td>pick a scenario, set parameters inside its declared range, choose models</td><td>runs the solver and the models, checks the new reference's floors, and keeps it in the reference bank</td></tr>
+  </tbody></table></div>
+  <p>When the studio cannot run something itself, such as a large GPU model on a laptop, it prints the exact command to run elsewhere and how to bring the predictions back.</p>
+  <figure>
+    <div class="mmd"><pre class="mermaid">
+flowchart LR
+  A1[I have predictions] --> Q[Quick score, no adapter]
+  A2[I have a model] --> W[Pick or write an adapter] --> S[Smoke test on one case]
+  A3[I want a public model] --> C[Catalogue: verified entries] --> S
+  A4[I want a new case simulated] --> SL[Simulation lab: scenario and solver] --> R
+  S --> CK[Compatibility and validity check]
+  Q --> CK
+  CK -->|blocked, with reason and fix| S
+  CK --> R[Run, results stream in]
+  R --> V[Verdict]
+  V --> SCD[Scorecard]
+  SCD --> EX[Explorers: regimes, rollouts, uncertainty, physics, cost]
+  EX --> CS[One case: playback and probes]
+  CS --> EV[Evidence: rules, floors, settings, hashes]
+  EX --> CMP[Compare with another run]
+  V --> SH[Report, record, verify badge]
+</pre></div>
+    <figcaption>Every door ends at the same compatibility and validity check. A block names the rule, the cause and the fastest fix.</figcaption>
+  </figure>
+  <h3>During and after a run</h3>
+  <div class="scroll"><table class="first"><thead><tr><th>Moment</th><th>What the studio does</th></tr></thead><tbody>
+    <tr><td>While it runs</td><td>Cases stream in as shards commit, under an interim label, with intervals that narrow. A diverged case appears at its divergence step. Stopping early is allowed only under a rule fixed in advance, with intervals that stay valid however often you look</td></tr>
+    <tr><td>Comparing two runs</td><td>A comparability gate first: same cases, task, reference version and metric ids, or a list of the differences. Then who wins where, as a regime map of paired differences with intervals, and a non-inferiority answer when a margin is declared</td></tr>
+    <tr><td>Simulating a new case</td><td>Scenarios with declared parameter ranges and the quantities engineers read. Each new reference is audited, cached by scenario, parameters, solver version and mesh, and can be published so nobody pays for the same run twice. The lab says how long a run will take before it starts</td></tr>
+    <tr><td>When something blocks</td><td>A message with the cause and the fix: "Windows Smart App Control blocked torch\lib\asmjit.dll. This is a Windows security setting, not a model failure. Fastest fix: run this model's host in WSL2." It never suggests turning the protection off</td></tr>
+    <tr><td>Sharing</td><td>An offline HTML report, a PDF, LaTeX tables with the record id, a record bundle on a Hugging Face dataset, a public page rendered in the reader's browser, and a verification badge at the level reached</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>Reading a result</h2>
+  <p>Readers come with different questions. The answer is one record seen at five depths, never five different reports.</p>
+  <ol class="ladder">
+    <li><b>Verdict</b><span>one sentence and up to three bullets, generated from rules and numbers, never free text</span></li>
+    <li><b>Scorecard</b><span>accuracy, rollout, shift, uncertainty, physics, cost and reproducibility, each with its value, interval, floor, skill against a baseline and a status</span></li>
+    <li><b>Explorers</b><span>regimes, rollouts, uncertainty, physics, cost and protocol</span></li>
+    <li><b>Case</b><span>reference, prediction, error and uncertainty on one clock and one colour scale, with probes and similar cases</span></li>
+    <li><b>Evidence</b><span>metric definition, case count, interval method, rules fired, floors, settings and their origin, hashes, and the command that reproduces the number</span></li>
+  </ol>
+  <figure>
+    <div class="mock">
+      <div class="mk-top"><span class="num">run 20261202-141500</span><b>vqvae-dit on ns2d v2</b><span class="mk-acts"><span>Compare</span><span>Report</span><span>Reproduce</span></span></div>
+      <p class="mk-verdict"><span class="lv">Verdict</span>Usable for viscosity 5e-4 to 2e-3 at 10% one-step error with 90% confidence. Not tested beyond. Uncertainty under-covers after 20 steps: 78% for a nominal 90%. This protocol cannot see compressible errors in velocity.</p>
+      <div class="mk-body">
+        <div class="mk-card"><span class="lv">Scorecard</span>
+          <ul class="mk-score">
+            <li><span>accuracy</span><span class="chip c-pass">pass</span></li>
+            <li><span>rollout</span><span class="chip c-cav">caveat</span></li>
+            <li><span>shift</span><span class="chip c-cav">caveat</span></li>
+            <li><span>uncertainty</span><span class="chip c-fail">fail</span></li>
+            <li><span>physics</span><span class="chip c-unk">unknown</span></li>
+            <li><span>cost</span><span class="chip c-nt">not tested</span></li>
+            <li><span>reproducibility</span><span class="chip c-pass">pass</span></li>
+            <li><span>protocol</span><span class="chip c-cav">2 gaps</span></li>
+          </ul>
+        </div>
+        <div class="mk-main">
+          <span class="lv">Explorer: regimes</span>
+          <div class="mk-x"><table class="mk-reg"><thead><tr><th>viscosity</th><th class="n">4e-3</th><th class="n">2e-3</th><th class="n">1e-3, trained</th><th class="n">5e-4</th><th class="n">2.5e-4</th></tr></thead><tbody>
+            <tr><td>model, one-step error</td><td class="n"><span class="chip c-nt">not tested</span></td><td class="n"><span class="chip c-pass">3.0%</span></td><td class="n"><span class="chip c-pass">3.2%</span></td><td class="n"><span class="chip c-pass">6.0%</span></td><td class="n"><span class="chip c-fail">14.9%</span></td></tr>
+            <tr><td>novelty: distance to training</td><td class="n">18.8</td><td class="n">7.5</td><td class="n">3.7</td><td class="n">4.4</td><td class="n">6.9</td></tr>
+            <tr><td>difficulty: persistence error</td><td class="n">4.1%</td><td class="n">5.6%</td><td class="n">7.6%</td><td class="n">9.5%</td><td class="n">11.4%</td></tr>
+            <tr><td>excess degradation</td><td class="n">&ndash;</td><td class="n">1.27</td><td class="n">1.00</td><td class="n">1.50</td><td class="n">3.10</td></tr>
+          </tbody></table></div>
+          <span class="lv">Explorer: rollout</span>
+          <div class="mk-chart" id="roll"></div>
+        </div>
+      </div>
+      <p class="mk-foot">Click a cell for its cases, worst first. Click a case for playback and probes. Click any number for its evidence.</p>
+    </div>
+    <div class="key"><span class="chip c-pass">pass</span><span class="chip c-cav">caveat</span><span class="chip c-fail">fail</span><span class="chip c-nt">not tested</span><span class="chip c-unk">unknown</span></div>
+    <figcaption>Mock-up of the result screen. The novelty and difficulty rows are the measured values of the experiment below; the model, its scores and its verdict are illustrative. Excess degradation is the model's error ratio against the trained regime divided by the same ratio for persistence. Status is shown by shape and word as well as colour, and unknown is a state of its own.</figcaption>
+  </figure>
+  <div class="scroll"><table class="first"><thead><tr><th>Explorer</th><th>Answers</th><th>Built from</th></tr></thead><tbody>
+    <tr><td>Regimes</td><td>where does it work?</td><td>parameter map with the training support drawn on it, the operating envelope, and novelty, difficulty and excess degradation as separate layers</td></tr>
+    <tr><td>Rollout</td><td>for how long?</td><td>error against lead with persistence, twin and floor lines; a valid-time histogram; divergence markers that keep failed cases in view</td></tr>
+    <tr><td>Uncertainty</td><td>is the stated uncertainty honest?</td><td>reliability diagram, coverage against lead for the named target, rank histograms, spread against skill, interval width</td></tr>
+    <tr><td>Physics</td><td>is it physical, compared with the reference?</td><td>residual over floor through time, budgets, spectra, symmetry checks</td></tr>
+    <tr><td>Cost</td><td>is it worth it?</td><td>error against time with a solver ladder, and the number of solves at which training pays off</td></tr>
+    <tr><td>Protocol</td><td>could this evaluation have noticed?</td><td>canary matrix, rules fired, smallest detectable difference, test-set ledger</td></tr>
+  </tbody></table></div>
+  <h3>Novelty is not difficulty</h3>
+  <p>The obvious design colours each regime by its distance from the training data. It was tested before being adopted: a simple model trained on Kolmogorov flow at viscosity 1e-3 only, then tested at five viscosities with 12 fresh trajectories each.</p>
+  <div class="scroll"><table class="first"><thead><tr><th>Viscosity</th><th class="n">Distance to training</th><th class="n">Shift detected, AUROC</th><th class="n">Model one-step error</th><th class="n">Persistence one-step error</th></tr></thead><tbody>
+    <tr><td>4e-3</td><td class="n">18.8</td><td class="n">1.00</td><td class="n">0.041</td><td class="n">0.041</td></tr>
+    <tr><td>2e-3</td><td class="n">7.5</td><td class="n">0.98</td><td class="n">0.057</td><td class="n">0.056</td></tr>
+    <tr><td>1e-3, trained</td><td class="n">3.7</td><td class="n">&ndash;</td><td class="n">0.076</td><td class="n">0.076</td></tr>
+    <tr><td>5e-4</td><td class="n">4.4</td><td class="n">0.85</td><td class="n">0.095</td><td class="n">0.095</td></tr>
+    <tr><td>2.5e-4</td><td class="n">6.9</td><td class="n">0.98</td><td class="n">0.114</td><td class="n">0.114</td></tr>
+  </tbody></table></div>
+  <p>Distance flags every shifted regime, yet across all 60 test cases it correlates negatively with error (Spearman &minus;0.43): the distant high-viscosity flows are the easiest. A single colour for out-of-distribution would have told users the opposite of the truth. The limit: this model is almost exactly persistence, so the experiment shows that the two axes differ, not how a neural surrogate degrades.</p>
+  <p class="small muted">Distance: exact 5-nearest-neighbour distance to the training frames on standardised log energy spectra, which is what a flat FAISS index computes. Fully dealiased solver at 64², 24 training trajectories, NumPy on the CPU.</p>
+  <h3>Where results are seen</h3>
+  <div class="scroll"><table class="lab"><thead><tr><th>Surface</th><th>For</th><th>Built with</th></tr></thead><tbody>
+    <tr><td>Studio, a local web app</td><td>daily work</td><td>React and TypeScript; uPlot for time series, Observable Plot for statistics, WebGL for fields, vtk.js for meshes, DuckDB-wasm for score tables, zarrita for Zarr; served by FastAPI on your machine</td></tr>
+    <tr><td>Notebook widgets</td><td>Jupyter, marimo, Colab</td><td>the same components through anywidget</td></tr>
+    <tr><td>Command line</td><td>scripts and CI</td><td>Python</td></tr>
+    <tr><td>Public hub</td><td>browsing, leaderboards, verified records</td><td>the same front-end as a static Hugging Face Space, reading Hub datasets in the browser</td></tr>
+    <tr><td>Demos</td><td>trying a curated public model</td><td>Gradio on ZeroGPU, two Spaces free per account</td></tr>
+  </tbody></table></div>
+  <p class="small muted">Streamlit and Gradio rebuild the page from server state on each interaction, which makes linked views over thousands of cases and synchronised playback slow. The cost of the choice is a second language, kept thin: all statistics come from the Python core, and the front-end only queries and draws.</p>
+  <h3>How the experience will be validated</h3>
+  <ol>
+    <li>A clickable mock with real numbers is tested with five researchers on six tasks before any front-end is built. It passes when G4 and G9 are met, with at most two rounds.</li>
+    <li>Every release gets task tests with five participants: think-aloud, timed tasks G1 to G4, and the comprehension check G9.</li>
+    <li>Performance budgets G6 to G8 run in CI on a fixed dataset, and a regression fails the build.</li>
+    <li>Contrast and keyboard access are checked automatically, and every chart has a table view.</li>
+    <li>Your own studies are the first runs. A view nobody opens for a month is removed.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>One contract, from neural ODEs to CFD</h2>
+  <p>Can neural ODEs, SDE emulators, PDE operators on grids, CFD surrogates on meshes and models of chaotic systems be tested by one system without each becoming a shallow special case? Yes, if the contract says what a case is, where its state lives, how time is sampled and what kind of truth exists, and if every metric declares what it needs. The rule engine then refuses combinations that make no sense: pointwise error against an ensemble truth is refused, and an energy score or a path distance is offered instead.</p>
+  <div class="scroll"><table class="lab"><thead><tr><th>Question</th><th>Options</th><th>Decides</th></tr></thead><tbody>
+    <tr><td>Where does the state live?</td><td>vector, grid, mesh, points, graph</td><td>weights, interpolation, viewers, symmetry tests</td></tr>
+    <tr><td>How is time sampled?</td><td>none, uniform, irregular, continuous</td><td>rollout metrics, horizon units, neural ODE tests</td></tr>
+    <tr><td>What kind of truth exists?</td><td>deterministic, ensemble, statistical</td><td>whether pointwise error is defined at all</td></tr>
+    <tr><td>What does the model return?</td><td>point, samples, quantiles, Gaussian, interval; optionally a vector field, Jacobian or latent</td><td>uncertainty metrics, and which tests are possible</td></tr>
+    <tr><td>What is observed?</td><td>full state, some variables, sensors, quantities of interest</td><td>what error means to the user</td></tr>
+  </tbody></table></div>
+  <h3>Which metrics apply where</h3>
+  <div class="scroll"><table class="ap"><thead><tr><th>Family</th><th>ODE</th><th>SDE</th><th>PDE grid</th><th>CFD mesh</th><th>Chaos</th></tr></thead><tbody>
+    <tr><td>Pointwise: relative L2, RMSE</td><td class="y">yes</td><td class="w">strong error, only with noise input</td><td class="y">yes</td><td class="y">yes, cell-weighted</td><td class="w">before the predictability horizon</td></tr>
+    <tr><td>Trajectory: valid time, error growth</td><td class="y">yes</td><td class="w">weak version</td><td class="y">yes</td><td class="y">yes</td><td class="w">in Lyapunov times</td></tr>
+    <tr><td>Marginal distribution: CRPS, energy score</td><td class="w">with sampled output</td><td class="y">yes</td><td class="w">with sampled output</td><td class="w">with sampled output</td><td class="y">yes</td></tr>
+    <tr><td>Path distribution: signature MMD</td><td class="o">&ndash;</td><td class="y">yes</td><td class="w">on observables</td><td class="w">on observables</td><td class="y">yes</td></tr>
+    <tr><td>Statistical: spectra, Lyapunov exponents</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+    <tr><td>Physics: residual over floor, invariants</td><td class="w">invariants</td><td class="w">moments where known</td><td class="y">yes</td><td class="y">yes</td><td class="w">invariants</td></tr>
+    <tr><td>Quantities of interest: drag, exit time</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+    <tr><td>Vector field: off-trajectory error, fixed points</td><td class="y">yes</td><td class="w">drift and diffusion</td><td class="o">&ndash;</td><td class="o">&ndash;</td><td class="y">yes</td></tr>
+    <tr><td>Cost at matched error</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+  </tbody></table></div>
+  <p class="small muted">Green applies, amber applies under the stated condition, a dash does not apply. Two model capabilities exist for this scope. A neural ODE that exposes its vector field can be compared with the true one away from the training trajectories. An SDE emulator that accepts the Brownian increments can be scored pathwise with the reference's own noise; otherwise only distributional error is defined, and the report says so.</p>
+  <h3>Known answers every metric must reproduce first</h3>
+  <div class="scroll"><table class="first"><thead><tr><th>Domain</th><th>Test</th><th>Exact or published value</th></tr></thead><tbody>
+    <tr><td>ODE</td><td>harmonic oscillator</td><td>closed form, energy conserved</td></tr>
+    <tr><td>ODE, chaos</td><td>Lorenz-63</td><td>leading Lyapunov exponent near <span class="num">0.906</span>, reference spectra with error bars in dysts</td></tr>
+    <tr><td>SDE</td><td>Ornstein-Uhlenbeck</td><td>closed-form mean, variance, autocovariance and transition density</td></tr>
+    <tr><td>SDE</td><td>geometric Brownian motion</td><td>closed-form log-normal marginals</td></tr>
+    <tr><td>PDE</td><td>heat and advection on a periodic grid</td><td>exact Fourier solution</td></tr>
+    <tr><td>PDE</td><td>Taylor-Green vortex</td><td>exact decay</td></tr>
+    <tr><td>CFD</td><td>Schäfer-Turek cylinder, Re 20</td><td>C<sub>D</sub> <span class="num">5.57953523384</span>, C<sub>L</sub> <span class="num">0.010618948146</span>, &Delta;p <span class="num">0.11752016697</span></td></tr>
+    <tr><td>Chaos</td><td>Kolmogorov flow</td><td>linear stability threshold Re <span class="num">9.9669</span> at &alpha; = 1</td></tr>
+  </tbody></table></div>
+  <p>Everything domain-specific lives in a pack with the same parts: readers, solvers, metrics, diagnostics, canaries, rules, views and known-answer tests. Packs arrive in order: grid PDEs, then ODEs with chaos and SDEs, then CFD on meshes. Each item in a pack is listed, exercised by a test, or validated against an independent reference in the same test, and the public hub shows only validated items.</p>
+</section>
+
+<section>
+  <h2>Build with them, not on them</h2>
+  <p>Is it fine to build on NVIDIA PhysicsNeMo, OpenFOAM and other open-source projects? Yes, as long as they stay out of the core. The licences allow it on two conditions: GPL code stays in separate processes, and the OpenFOAM name stays out of product names. The technical reason matters more: a core that depends on one platform can no longer test every model on the same terms.</p>
+  <figure>
+    <div class="mmd"><pre class="mermaid">
+flowchart LR
+  subgraph Surfaces
+    W[Studio web app]
+    N[Notebook widgets]
+    L[Command line and CI]
+    P[Public hub: static Space]
+  end
+  subgraph Core[Core: Python, no torch]
+    PL[Planner and checker]
+    SC[Scorer and statistics]
+    IX[Case index: FAISS]
+    RC[Records]
+  end
+  subgraph Hosts[Hosts: one process per environment]
+    H1[Your model]
+    H2[Public model]
+    H3[PhysicsNeMo models]
+    S1[Solvers: OpenFOAM, SU2, exponax, diffrax]
+  end
+  subgraph Stores
+    D1[Your data]
+    D2[Hub datasets and reference bank]
+    PS[Prediction Sets: Zarr]
+    ST[Score tables: Parquet]
+  end
+  W --> PL
+  N --> PL
+  L --> PL
+  PL -->|jobs| H1
+  PL -->|jobs| H2
+  PL -->|jobs| H3
+  PL -->|new cases| S1
+  H1 -->|shards| PS
+  H2 -->|shards| PS
+  H3 -->|shards| PS
+  S1 -->|references| D2
+  D1 --> SC
+  D2 --> SC
+  PS --> SC
+  SC --> ST
+  ST --> IX
+  SC --> RC
+  ST -->|range reads from the browser| W
+  PS -->|range reads from the browser| W
+  RC -->|publish bundle| D2
+  D2 -->|range reads, no server| P
+</pre></div>
+    <figcaption>PhysicsNeMo models and OpenFOAM run as hosts like any other model or solver. The browser reads score tables and predictions by range requests, so the public hub needs no server.</figcaption>
+  </figure>
+  <div class="scroll"><table class="lab"><thead><tr><th>Project</th><th>Licence</th><th>Use here</th><th>Constraint found</th><th>Decision</th></tr></thead><tbody>
+    <tr><td>NVIDIA PhysicsNeMo 2.3</td><td>Apache-2.0</td><td>model zoo (FNO, MeshGraphNet, Transolver, DoMINO, diffusion), mesh tools, UQ scorers</td><td>needs torch 2.13 or newer; its CUDA 12 backend is Linux-only; pins a newer fsspec than The Well allows; experimental parts change between releases</td><td><span class="tag t-add">host</span> in its own environment, in WSL2 or Linux</td></tr>
+    <tr><td>PhysicsNeMo-CFD</td><td>Apache-2.0</td><td>a working benchmark harness for external aerodynamics</td><td>built around Hydra and its own case format</td><td><span class="tag t-add">interoperate</span> convert cases, offer rules upstream</td></tr>
+    <tr><td>OpenFOAM, Foundation v14 or ESI v2606</td><td>GPL-3.0</td><td>references and the simulation lab</td><td>code that includes it inherits the GPL. OpenCFD allows the name only to refer to its software: not in product, company or domain names, not shortened, never implying endorsement</td><td><span class="tag t-change">separate process</span> in a GPL adapter package whose name contains neither OpenFOAM nor FOAM</td></tr>
+    <tr><td>foamlib</td><td>GPL-3.0</td><td>reading and running cases from Python</td><td>GPL</td><td><span class="tag t-change">GPL adapter only</span></td></tr>
+    <tr><td>SU2 8.6</td><td>LGPL-2.1</td><td>compressible aerodynamics, native Windows binaries</td><td>none for use as a process</td><td><span class="tag t-add">solver host</span></td></tr>
+    <tr><td>exponax, PhiFlow, scikit-fem, diffrax, torchsde, SciPy, dysts</td><td>MIT, BSD, Apache-2.0</td><td>grid PDE, elliptic, ODE and SDE references; 222 chaotic systems with reference Lyapunov spectra</td><td>torchsde last released in 2023</td><td><span class="tag t-add">solver hosts</span></td></tr>
+    <tr><td>NVIDIA NIM, for example DoMINO</td><td>NVIDIA's own terms</td><td>hosted inference for large CFD models</td><td>not open source; terms and keys per user, not checked in detail</td><td><span class="tag t-change">optional</span> with the user's own key, never bundled</td></tr>
+    <tr><td>Julia SciML</td><td>MIT</td><td>many neural ODE and hybrid models</td><td>another runtime</td><td><span class="tag t-add">host</span> speaking the same protocol</td></tr>
+  </tbody></table></div>
+  <h3>What Hugging Face gives for free, and what that decides</h3>
+  <div class="scroll"><table><thead><tr><th>Hub documentation, read on 2 December</th><th>Consequence</th></tr></thead><tbody>
+    <tr><td>Static Spaces are free for everyone</td><td>the public hub is a static Space</td></tr>
+    <tr><td>Gradio and Docker Spaces need a paid plan to create; free accounts can host two ZeroGPU Spaces</td><td>no hosted scoring server; ZeroGPU only for two curated demos</td></tr>
+    <tr><td>Hub dataset files answer range requests from any web origin through the CDN (tested)</td><td>the hub reads Zarr and Parquet in the browser, with no server</td></tr>
+    <tr><td>Public storage is free within anti-abuse limits</td><td>records, reference banks and benchmark cards live on the Hub</td></tr>
+    <tr><td>Jobs need a positive credit balance</td><td>verification runs on free CI; rescoring from stored predictions needs no GPU</td></tr>
+  </tbody></table></div>
+  <h3>FAISS, Rust and other suggestions</h3>
+  <div class="scroll"><table class="first"><thead><tr><th>Suggestion</th><th>Verdict</th><th>Reason</th></tr></thead><tbody>
+    <tr><td>FAISS 1.16, MIT</td><td><span class="tag t-keep">adopt, optional</span></td><td>similar cases, nearest training cases, near-duplicates across splits. Windows blocked its compiled library here, so the core keeps an exact NumPy fallback, which is what a flat index computes. Shown as novelty, never as a risk score</td></tr>
+    <tr><td>usearch, LanceDB</td><td><span class="tag t-change">later</span></td><td>a persistent vector store, if case indexes outgrow memory</td></tr>
+    <tr><td>Rust in the core</td><td><span class="tag t-cut">not now</span></td><td>Smart App Control blocks unsigned compiled code it does not recognise, and signing costs money. NumPy, PyTorch and JAX already provide the kernels, and a second compiled language slows a single developer. Rust compiled to WebAssembly for the browser is the one place it could help later</td></tr>
+    <tr><td>Gradio Blocks</td><td><span class="tag t-change">demos only</span></td><td>it rebuilds the page from server state on each interaction</td></tr>
+    <tr><td>pysiglib 4.1, Apache-2.0</td><td><span class="tag t-keep">adopt in the SDE pack</span></td><td>path-law distances for stochastic models</td></tr>
+    <tr><td>An MCP server</td><td><span class="tag t-change">later</span></td><td>lets AI assistants list benchmarks and start runs; cheap once the API exists</td></tr>
+  </tbody></table></div>
+  <h3>What PINNeAPPle's own build teaches</h3>
+  <p>PINNeAPPle (Apache-2.0, v0.8.0) was read at the source: its repository tree, its architecture and decision records, and its arena, hub and app packages.</p>
+  <div class="scroll"><table><thead><tr><th>What its repository shows</th><th>Lesson here</th></tr></thead><tbody>
+    <tr><td><span class="num">15,314</span> files, 48 top-level packages and 68 app folders, 64 of them with their own Dockerfile</td><td>breadth multiplies maintenance; one core and one front-end here</td></tr>
+    <tr><td>Its own notes record formula errors found late, a solver mode that loses mass, and about 74 failing tests</td><td>correctness work must grow with scope; every pack item climbs from listed to exercised to validated</td></tr>
+    <tr><td>An item counts as validated only if a test compares it with an independent reference in the same test</td><td>adopted unchanged</td></tr>
+    <tr><td>Cards are refused when no computable check ran</td><td>adopted; records here also carry the hashes needed to re-run</td></tr>
+    <tr><td>When its hosted app cannot run a model, it returns the exact local command</td><td>adopted for the four doors</td></tr>
+    <tr><td>Models are installed with pip into the running environment</td><td>avoided: every model gets its own environment</td></tr>
+  </tbody></table></div>
+</section>
 
 <section>
   <h2>What your own files showed</h2>
@@ -125,7 +546,7 @@ ul, ol { margin: 0; padding-left: 1.2rem; max-width: 72ch; } li + li { margin-to
       <rect class="bx" x="235" y="16" width="150" height="38"/><text class="tx" x="310" y="40" text-anchor="middle">Command line</text>
       <rect class="bx" x="405" y="16" width="150" height="38"/><text class="tx" x="480" y="40" text-anchor="middle">HTTP API</text>
       <rect class="bx" x="575" y="16" width="150" height="38"/><text class="tx" x="650" y="40" text-anchor="middle">CI gate</text>
-      <rect class="bx" x="745" y="16" width="150" height="38"/><text class="tx" x="820" y="40" text-anchor="middle">Viewer</text>
+      <rect class="bx" x="745" y="16" width="150" height="38"/><text class="tx" x="820" y="40" text-anchor="middle">Studio</text>
       <path class="ln" d="M140 54 V74 H820 V54 M310 54 V74 M480 54 V74 M650 54 V74"/><path class="ln" d="M480 74 V98" marker-end="url(#a)"/>
       <rect class="bx" x="345" y="100" width="270" height="48"/><text class="tx" x="480" y="129" text-anchor="middle">Plan: resolved and hashed</text>
       <rect class="bx2" x="65" y="100" width="180" height="48"/><text class="tx" x="155" y="129" text-anchor="middle">Checker: 56 rules</text>
@@ -256,10 +677,10 @@ ul, ol { margin: 0; padding-left: 1.2rem; max-width: 72ch; } li + li { margin-to
   <h2>The brief, part by part</h2>
   <div class="scroll"><table class="first"><thead><tr><th>Part</th><th>Verdict</th><th>Why</th></tr></thead><tbody>
     <tr><td>01 Six capabilities</td><td><span class="tag t-keep">keep</span> <span class="tag t-add">add one</span></td><td>Cost against accuracy versus a solver is missing, and it is the reason surrogates exist</td></tr>
-    <tr><td>02 Users and domains</td><td><span class="tag t-add">add</span> <span class="tag t-cut">cut</span></td><td>No user is named. First user: you. First domain: 2D fields on grids, then one mesh</td></tr>
+    <tr><td>02 Users and domains</td><td><span class="tag t-add">add</span> <span class="tag t-change">order</span></td><td>No user is named. First user: you, then everyone through the public hub. One contract covers all domains from the start; packs arrive in order: grids and ODEs, SDEs and chaos, then meshes</td></tr>
     <tr><td>03 Architecture</td><td><span class="tag t-keep">keep</span> <span class="tag t-change">sharpen</span></td><td>Add the narrow waist and the process boundary</td></tr>
-    <tr><td>03 Hosted mode</td><td><span class="tag t-cut">cut</span></td><td>It means running strangers' code and paying for it</td></tr>
-    <tr><td>03 Streamlit first</td><td><span class="tag t-change">change</span></td><td>A self-contained report first, then one small player that any shell can embed</td></tr>
+    <tr><td>03 Hosted mode</td><td><span class="tag t-cut">cut</span></td><td>Running strangers' code on a server costs money and risk. The public hub is a static page that runs no code</td></tr>
+    <tr><td>03 Streamlit first</td><td><span class="tag t-change">change</span></td><td>Command line and report first, then a React Studio after a usability round. Streamlit cannot do linked views and synchronised playback well</td></tr>
     <tr><td>04 Profiles</td><td><span class="tag t-keep">keep</span> <span class="tag t-change">sharpen</span></td><td>The best part of the brief. It becomes the rule engine</td></tr>
     <tr><td>05 Large data</td><td><span class="tag t-keep">keep</span> <span class="tag t-add">add</span></td><td>Add sharding and a retention policy. Dask is optional</td></tr>
     <tr><td>06 Catalogue</td><td><span class="tag t-change">change</span></td><td>Three verified entries beat thirty listed ones. Published FNO weights for one Well dataset score 2.00 against 0.50</td></tr>
@@ -287,16 +708,17 @@ ul, ol { margin: 0; padding-left: 1.2rem; max-width: 72ch; } li + li { margin-to
 
 <section>
   <h2>Tools, all free and open source</h2>
-  <p>Versions, licences, Python ranges and Windows wheels were read from registries on 2026-12-01. The full register has 172 entries with a verdict each.</p>
+  <p>Versions, licences, Python ranges and Windows wheels were read from registries on 2026-12-01, and the front-end libraries on 2026-12-02. The full register has 172 entries with a verdict each.</p>
   <div class="scroll"><table class="layers"><thead><tr><th>Layer</th><th>Adopt</th><th>Avoid, and why</th></tr></thead><tbody>
     <tr><td>Data</td><td>zarr 3.4, h5py 3.16, xarray, pyarrow, DuckDB 2.0, huggingface-hub 2.5, PyVista for meshes</td><td>Small-file stores: 14 MB/s against 545 MB/s for shards on this disk</td></tr>
     <tr><td>Contracts</td><td>Pydantic 2.14 to validate, OmegaConf 2.4 to merge, JSON Schema, import-linter</td><td>Hydra takes over the entry point</td></tr>
     <tr><td>Hosts</td><td>uv 0.13, Appose 0.12 (spike), safetensors, psutil</td><td>MLflow or BentoML as runtimes, <code>.pt2</code> as a safe format</td></tr>
     <tr><td>Jobs</td><td>SQLite lease queue, later submitit</td><td>Anything that needs a broker or a server</td></tr>
-    <tr><td>Uncertainty</td><td>scoringrules 0.12, scores as a cross-check</td><td>Fortuna and properscoring (unmaintained), alibi-detect (not open source)</td></tr>
+    <tr><td>Uncertainty</td><td>scoringrules 0.12, scores as a cross-check, pysiglib 4.1 for path distances</td><td>Fortuna and properscoring (unmaintained), alibi-detect (not open source)</td></tr>
+    <tr><td>Case search</td><td>FAISS 1.16, optional, with an exact NumPy fallback</td><td>A compiled extension of our own: Windows blocks unrecognised unsigned code here</td></tr>
     <tr><td>Statistics and dynamics</td><td>SciPy, arch, dysts 1.0</td><td>rliable and physicsnemo-sym (archived), xrft (2023)</td></tr>
     <tr><td>Solvers and CFD</td><td>exponax, scikit-fem, CFDverify (GCI), OpenFOAM and foamlib as separate processes, SU2 8.6</td><td>GPL code inside the core</td></tr>
-    <tr><td>Viewer and reports</td><td>Jinja2, Plotly, one WebGL player with anywidget, FastAPI, Typst, Zensical</td><td>mkdocs-material (end of life 2027-05-05)</td></tr>
+    <tr><td>Studio and reports</td><td>React and TypeScript on Vite, uPlot, Observable Plot, regl, vtk.js, DuckDB-wasm, zarrita, FastAPI; the same components in notebooks through anywidget; Jinja2 and Plotly for reports, Typst for PDF, Zensical for docs</td><td>Streamlit and Gradio for the Studio; mkdocs-material (end of life 2027-05-05)</td></tr>
     <tr><td>Quality</td><td>pytest, hypothesis, nox, ruff, mypy, pip-licenses, pip-audit</td><td></td></tr>
   </tbody></table></div>
 </section>
@@ -315,43 +737,50 @@ ul, ol { margin: 0; padding-left: 1.2rem; max-width: 72ch; } li + li { margin-to
 
 <section>
   <h2>Roadmap, with the CFD track attached</h2>
-  <p>Each slice is useful on its own and ends with a test that can fail. Sizes are rough guesses at about ten hours a week.</p>
+  <p>Revised on 2 December for the wider goal. Each slice is useful on its own and ends with a test that can fail. Sizes are rough guesses at about ten hours a week. S0 to S3m is the smallest honest product, about 16 to 17 weeks.</p>
   <div class="scroll"><table class="first"><thead><tr><th>Slice</th><th>You can then</th><th>Exit test</th><th>Learning project that feeds it</th><th class="n">Weeks</th></tr></thead><tbody>
-    <tr><td>S0 Paper prototype</td><td>argue about the language cheaply</td><td>cards for your three datasets, every gap filled or marked unknown</td><td></td><td class="n">1</td></tr>
-    <tr><td>S1 Score a file</td><td>judge any stored prediction</td><td>reproduces a public prediction file, blocks a pixel-level split</td><td>1D advection-diffusion: exact solutions, observed order</td><td class="n">5</td></tr>
-    <tr><td>S2 Trust the reference</td><td>audit data before training on it</td><td>finds the debris unaided, and planted duplicates</td><td>Burgers, cavity, channel, plus a short spectral module</td><td class="n">3</td></tr>
-    <tr><td>S3 Run a model</td><td>evaluate in the model's own environment</td><td>survives a random kill with byte-identical scores</td><td></td><td class="n">5</td></tr>
-    <tr class="stop"><td colspan="5">Stop and decide: did it change a decision in your research?</td></tr>
-    <tr><td>S4 Look at it</td><td>show and publish</td><td>four panels at 256² at 30 fps, report opens offline</td><td></td><td class="n">3</td></tr>
-    <tr><td>S5 Shift it</td><td>say where a model may be used</td><td>viscosity ladder with controls, gate catches a planted regression</td><td>Kolmogorov flow: stability threshold, growth rates</td><td class="n">5</td></tr>
-    <tr><td>S6 Doubt it</td><td>make defensible uncertainty claims</td><td>coverage and ensemble results above become tests</td><td></td><td class="n">4</td></tr>
-    <tr><td>S7 Share it</td><td>let others check you</td><td>a second person verifies three entries</td><td></td><td class="n">4</td></tr>
-    <tr><td>S8 Mesh it</td><td>second modality</td><td>MeshGraphNet entry reproduced</td><td>Cylinder wake in OpenFOAM: Schäfer-Turek values, Strouhal number</td><td class="n">5</td></tr>
-    <tr><td>S9 Scale it</td><td>use a cluster</td><td>same record from laptop and cluster</td><td></td><td class="n">3</td></tr>
+    <tr><td>S0 Paper prototype</td><td>argue about the language while it is cheap</td><td>cards for your three datasets, one ODE, one SDE and the cylinder case, every field filled or marked unknown</td><td></td><td class="n">1&ndash;2</td></tr>
+    <tr><td>S1 Score a file</td><td>judge any stored prediction, PDE or ODE</td><td>reproduces a public prediction file; grid and ODE known-answer tests pass; a pixel-level split is blocked</td><td>1D advection-diffusion: exact solutions, observed order</td><td class="n">5</td></tr>
+    <tr><td>S2 Trust the reference</td><td>audit data before training on it</td><td>finds the debris unaided, reproduces the canary matrix, finds planted duplicates</td><td>Burgers, cavity, channel, plus a short spectral module</td><td class="n">3</td></tr>
+    <tr><td>S3 Run a model</td><td>test a model in its own environment, in WSL2</td><td>survives a random kill with byte-identical scores; a Windows block is reported as an environment error</td><td></td><td class="n">5</td></tr>
+    <tr><td>S3m Clickable mock</td><td>know the explorers work before building them</td><td>4 of 5 participants meet G4 and G9</td><td></td><td class="n">2</td></tr>
+    <tr class="stop"><td colspan="5">Stop and decide: did it change a decision in your research? Would a neighbouring project take the rules?</td></tr>
+    <tr><td>S4 Studio v1</td><td>see and explore results</td><td>G5, G7 and G8 pass in CI</td><td></td><td class="n">6</td></tr>
+    <tr><td>S5 Shift and simulate</td><td>say where a model may be used, generate new cases</td><td>viscosity ladder with controls, envelope drawn, gate catches a planted regression</td><td>Kolmogorov flow: stability threshold, growth rates</td><td class="n">5</td></tr>
+    <tr><td>S6 Doubt it</td><td>defensible uncertainty, stochastic models</td><td>coverage and ensemble results become tests; Ornstein-Uhlenbeck tests pass; path-law canaries are caught</td><td></td><td class="n">5</td></tr>
+    <tr><td>S7 Share it</td><td>let everyone check everyone</td><td>a stranger reproduces three entries at V1 and V3</td><td></td><td class="n">5</td></tr>
+    <tr><td>S8 Mesh and CFD</td><td>the CFD domain</td><td>MeshGraphNet entry reproduced; Schäfer-Turek values within their published ranges</td><td>Cylinder wake in OpenFOAM: Schäfer-Turek values, Strouhal number; then RANS and LES basics</td><td class="n">6</td></tr>
+    <tr><td>S9 Scale it</td><td>clusters, big models, the PhysicsNeMo host</td><td>one record from laptop and cluster at V3</td><td></td><td class="n">4</td></tr>
   </tbody></table></div>
+  <p class="small muted">V1: a record rescored from its stored predictions. V3: inference rerun on another machine, within the tolerance the record itself measured.</p>
 </section>
 
 <section>
   <h2>Decisions for you</h2>
-  <p>"Go with your recommendations" is a complete answer.</p>
-  <div class="scroll"><table class="first"><thead><tr><th>Decision</th><th>Recommendation</th><th>If you choose otherwise</th></tr></thead><tbody>
-    <tr><td>First user</td><td>You, replacing the evaluation code of the Navier-Stokes study</td><td>A public benchmark first moves sharing before running</td></tr>
-    <tr><td>Where hosts run</td><td>Install WSL2. The core stays native</td><td>Smart App Control blocked Python libraries in three of your environments today, intermittently. Native only also means no SFNO and no real isolation</td></tr>
-    <tr><td>First domain</td><td>2D fields on grids, then one mesh</td><td>More domains multiply references and rules</td></tr>
-    <tr><td>Interface</td><td>Command line, HTML report, then player</td><td>Streamlit earlier costs about two weeks and delays the audit</td></tr>
-    <tr><td>Configuration</td><td>OmegaConf for layers, Pydantic for validation</td><td>OmegaConf alone loses typed errors</td></tr>
-    <tr><td>Licence</td><td>Apache-2.0, public from S1</td><td>Private until S7 loses early feedback</td></tr>
-    <tr><td>Tests</td><td>pytest inside, <code>ses selftest</code> for users</td><td>One smoke test fits a study, not a library with plugins</td></tr>
-    <tr><td>Your dataset</td><td>Project it to version 2 before training on it again</td><td>Keep version 1 for old results and mark it</td></tr>
+  <p>Revised on 2 December. "Go with your recommendations" is a complete answer. Nothing is built until you say so.</p>
+  <div class="scroll"><table class="first"><thead><tr><th>#</th><th>Decision</th><th>Recommendation</th><th>If you choose otherwise</th></tr></thead><tbody>
+    <tr><td>D1</td><td>First user</td><td>You, then the public through the hub in S7</td><td>Going public before S3 means publishing an evaluator nobody has used</td></tr>
+    <tr><td>D2</td><td>Where compute runs</td><td>Install WSL2 now. Hosts run there by default; the core stays native and cross-platform</td><td>Native only: on 2 December Windows blocked torch in both of your environments and a fresh NumPy. Native only also means no SFNO and no real isolation</td></tr>
+    <tr><td>D3</td><td>Domain order</td><td>Grid PDEs and ODEs first, then SDEs and chaos, then CFD on meshes</td><td>CFD first means OpenFOAM, meshes and 3D viewers before anything works</td></tr>
+    <tr><td>D4</td><td>Interface</td><td>Command line and report first, then a React and TypeScript Studio after a usability round; no Streamlit</td><td>Streamlit or Gradio first is faster to start and cannot do linked views and playback well</td></tr>
+    <tr><td>D5</td><td>Configuration</td><td>OmegaConf for layers, Pydantic for validation</td><td>OmegaConf alone loses typed errors</td></tr>
+    <tr><td>D6</td><td>Licence</td><td>Apache-2.0 for the core; GPL adapters in separate packages</td><td>Without a licence the public repository is not reusable by anyone</td></tr>
+    <tr><td>D7</td><td>Tests</td><td>pytest inside, <code>ses selftest</code> for users</td><td>One smoke test fits a study, not a library with plugins</td></tr>
+    <tr><td>D8</td><td>Your dataset</td><td>Project it to version 2 before training on it again</td><td>Keep version 1 for old results and mark it</td></tr>
+    <tr><td>D9</td><td>Public surface</td><td>A static Hugging Face Space plus Hub datasets, verified by free CI</td><td>A hosted server needs a paid plan and runs strangers' code</td></tr>
+    <tr><td>D10</td><td>PhysicsNeMo, OpenFOAM and others</td><td>Build with them as hosts and separate processes, not on them</td><td>Depending on one platform in the core gives up model neutrality</td></tr>
+    <tr><td>D11</td><td>Hugging Face organisation and name</td><td>Choose a public name before S7; the OpenFOAM trademark rules apply to any CFD adapter</td><td>Late renaming breaks links to published records</td></tr>
   </tbody></table></div>
 </section>
 
 <section>
   <h2>What this does not show</h2>
   <ul>
-    <li>No user was interviewed and nobody outside this session has reviewed the design.</li>
+    <li>No user was interviewed and nobody outside this session has reviewed the design. The experience goals are targets; the first test with people is the clickable mock in S3m.</li>
     <li>No proposed component was benchmarked beyond the small tests listed in the evidence file.</li>
-    <li>2026 papers were read as abstracts unless stated. PhysicsNeMo-CFD was judged from its README and guides.</li>
+    <li>The novelty experiment used a simple linear model that is almost persistence. It shows that novelty and difficulty are different axes, not how a neural surrogate degrades.</li>
+    <li>Licence and trademark points are a reading of the projects' own pages, not legal advice. Hugging Face prices and limits were read on 2 December and can change.</li>
+    <li>2026 papers were read as abstracts unless stated. PhysicsNeMo-CFD was judged from its README and guides, and PhysicsNeMo was not installed here.</li>
     <li>Some engineering and data facts were measured by research agents. Those that drive decisions were re-run: five were confirmed and one was wrong, which changed the queue design.</li>
   </ul>
 </section>
@@ -432,5 +861,37 @@ ul, ol { margin: 0; padding-left: 1.2rem; max-width: 72ch; } li + li { margin-to
     R.forEach(function (r) { var tr = document.createElement("tr"), a = document.createElement("td"); a.textContent = r[0]; tr.appendChild(a);
       r.slice(1).forEach(function (v, j) { var d = document.createElement("td"), wrong = j === 2 && r[1] > 0 && r[1] < .06 && v > .511; d.className = "c " + (wrong ? "wrong" : v > th[j] ? "seen" : "miss"); d.textContent = v === 0 ? "0" : v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toFixed(3); if (wrong) d.setAttribute("aria-label", d.textContent + ", wrong order"); tr.appendChild(d); }); t.tBodies[0].appendChild(tr); });
   })();
+
+  /* mock-up rollout explorer: illustrative curves, not measurements */
+  (function () {
+    var box = document.getElementById("roll"); if (!box) return;
+    var S = [{ n: "persistence", c: "s1", d: "" }, { n: "twin run", c: "ink-2", d: "6 4" }, { n: "model, median and 90% band", c: "accent", d: "" }];
+    var leg = document.createElement("div"); leg.className = "legend";
+    S.forEach(function (s) { var d = document.createElement("span"), i = document.createElement("i"); i.style.borderColor = "var(--" + s.c + ")"; if (s.d) i.style.borderTopStyle = "dashed"; d.appendChild(i); d.appendChild(document.createTextNode(s.n)); leg.appendChild(d); });
+    box.appendChild(leg);
+    var W = 480, H = 190, L = 40, R = 12, T = 10, B = 36;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Illustrative rollout explorer: relative error against lead from 0 to 50 steps. Persistence rises fastest, a twin run starts near zero and rises above the model after about 22 steps, and the model's median rises with a widening band. A marker at step 20 shows where coverage falls below 90%." });
+    box.appendChild(svg);
+    var x = function (l) { return L + l / 50 * (W - L - R); }, y = function (v) { return T + (1.5 - v) / 1.5 * (H - T - B); };
+    [0, 0.5, 1, 1.5].forEach(function (v) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), "class": v === 0 ? "base" : "grid" }, svg); txt(svg, L - 8, y(v) + 4, v.toFixed(1), "end"); });
+    [0, 10, 20, 30, 40, 50].forEach(function (l) { txt(svg, x(l), H - B + 16, l, "middle"); });
+    txt(svg, (L + W - R) / 2, H - 4, "lead, steps", "middle");
+    var ls = []; for (var l = 0; l <= 50; l++) ls.push(l);
+    var per = function (l) { return 1.41 * (1 - Math.exp(-0.0554 * l)); }, twin = function (l) { return 1.41 / (1 + 140 * Math.exp(-0.16 * l)); }, med = function (l) { return 0.032 + 0.9 * Math.pow(l / 50, 1.6); };
+    function pts(f, k) { return ls.map(function (l) { return x(l) + "," + y(f(l) * (k || 1)); }); }
+    el("polygon", { points: pts(med, 1.3).concat(pts(med, 0.75).reverse()).join(" "), style: "fill:var(--accent-soft);stroke:none" }, svg);
+    el("line", { x1: x(20), x2: x(20), y1: T, y2: H - B, style: "stroke:var(--amber);stroke-width:1.2;stroke-dasharray:3 3" }, svg);
+    txt(svg, x(20) + 6, T + 12, "coverage under 90% from here", "start");
+    el("polyline", { points: pts(per).join(" "), style: "fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round" }, svg);
+    el("polyline", { points: pts(twin).join(" "), style: "fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:6 4" }, svg);
+    el("polyline", { points: pts(med).join(" "), style: "fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round" }, svg);
+  })();
 })();
+</script>
+
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "neutral" });
+await mermaid.run({ querySelector: "pre.mermaid" });
 </script>
