@@ -1,0 +1,8 @@
+kind: plan
+id: li2021-bring-predictions
+version: 1
+status: real
+title: Score a predictions file of any model, no adapter (the first of the four doors)
+task: li2021-10-to-40@1
+model: none
+protocol: li2021-10-to-40-run@1

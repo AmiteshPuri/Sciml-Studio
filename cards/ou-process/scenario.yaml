@@ -1,0 +1,22 @@
+kind: scenario
+id: ou-1d
+version: 1
+status: planned
+title: One-dimensional Ornstein-Uhlenbeck process, with its law in closed form
+generator:
+  host: "NumPy solver host (planned)"
+  method: "exact Gaussian transition X(t+h) = mu + (X(t) - mu) e^(-theta h) + sigma sqrt((1 - e^(-2 theta h)) / (2 theta)) xi, float64"
+  code: planned
+parameters:
+  theta: {range: [0.25, 4.0], default: 1.0, scale: log}
+  mu: {range: [0.0, 0.0], default: 0.0, scale: linear}
+  sigma: {range: [0.5, 0.5], default: 0.5, scale: linear}
+outputs: [x]
+qoi: [mean, variance, autocovariance, exit_time]
+benchmarks:
+  - {name: "mean at time t", value: "mu + (x0 - mu) e^(-theta t)", source: "closed form"}
+  - {name: "variance at time t", value: "sigma^2 (1 - e^(-2 theta t)) / (2 theta)", source: "closed form"}
+  - {name: "stationary law", value: "N(mu, sigma^2 / (2 theta))", source: "closed form"}
+  - {name: "stationary autocovariance at lag s", value: "sigma^2 / (2 theta) e^(-theta |s|)", source: "closed form"}
+cost_estimate: "milliseconds for thousands of paths"
+produces: ou-paths

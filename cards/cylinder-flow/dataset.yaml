@@ -1,0 +1,81 @@
+kind: dataset
+id: mgn-cylinder-flow
+version: 1
+status: real
+title: MeshGraphNets cylinder_flow (DeepMind), incompressible flow past a cylinder on triangle meshes
+source:
+  kind: hub
+  uri: unknown
+  revision: unknown
+  format: unknown
+  layout: "per trajectory: cells [M, 3], mesh_pos [N, 2], node_type [N, 1], velocity [T, N, 2], pressure [T, N, 1]"
+content:
+  sha256: unknown
+license: unknown
+support:
+  type: mesh
+  mesh:
+    element: triangle
+    per_case: true
+    nodes: "1885 on average"
+    markers: [normal, inflow, outflow, wall]
+    weights: "none stored; the published RMSE weights every node equally; cell areas follow from cells"
+time:
+  type: uniform
+  step: 0.01
+  count: 600
+  origin: "first stored frame of each trajectory"
+truth:
+  type: deterministic
+variables:
+  velocity: {quantity: velocity, unit: unknown, role: state, derived_from: none}
+  pressure: {quantity: pressure, unit: unknown, role: state, derived_from: none}
+  mesh_pos: {quantity: position, unit: unknown, role: geometry, derived_from: none}
+  node_type: {quantity: boundary_marker, unit: "1", role: marker, derived_from: none}
+units_system: unknown
+observations: [full_state, {qoi: [drag, lift, strouhal], stored: false}]
+inputs:
+  initial_state: true
+  parameters: "inflow speed differs between trajectories"
+  coefficient: none
+  forcing: none
+  geometry: "cylinder radius differs between trajectories"
+  distribution: unknown
+physics:
+  equation: "incompressible Navier-Stokes"
+  parameters: unknown
+  forcing: none
+  boundary: "inflow, outflow, no-slip channel walls and cylinder, marked per node"
+  conventions: none
+cases:
+  unit: trajectory
+  splits: {train: 1000, valid: 100, test: 100}
+  seeds: unknown
+  split_rule: unknown
+regime_axes:
+  inflow_speed: {scale: linear, values: unknown}
+  cylinder_radius: {scale: linear, values: unknown}
+lineage:
+  derived_from: none
+  transform: none
+sources:
+  source.layout: "field names from the model card of ketiswp/meshgraphnet-hf (cells, mesh_pos, node_type, velocity); pressure from Pfaff et al. 2021"
+  support.mesh.nodes: "Pfaff et al. 2021, Table 1"
+  support.mesh.markers: "Pfaff et al. 2021, section 4: fluid, wall and inflow/outflow node types"
+  time.step: "Pfaff et al. 2021, appendix A.1"
+  time.count: "Pfaff et al. 2021, appendix A.1"
+  cases.splits: "Pfaff et al. 2021, appendix A.1"
+  inputs.parameters: "dataset register of docs/07 (Hub card read on 2026-12-01); not stated in the paper"
+  inputs.geometry: "same as inputs.parameters"
+unknowns:
+  source.uri: "several copies exist with different licences; one must be chosen and pinned (docs/07)"
+  source.revision: "follows from source.uri"
+  source.format: "TFRecord in the original release; depends on the copy"
+  content.sha256: "not downloaded"
+  license: "Apache-2.0, MIT or other depending on the copy"
+  physics.parameters: "viscosity, density and inflow profile are not stated in the paper"
+  units_system: "the paper says water but gives no units"
+  variables: "no units are given in the paper"
+  inputs.distribution: "how inflow speed and radius were drawn is not stated"
+  cases.seeds: "not published"
+  cases.split_rule: "not published"

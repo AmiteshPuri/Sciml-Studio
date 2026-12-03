@@ -1,0 +1,42 @@
+kind: reference
+id: ns2d-kolmogorov-64-audit
+version: 1
+status: real
+title: What the stored version 1 fields are, and how far to trust them
+dataset: ns2d-kolmogorov-64@1
+semantics:
+  target: instantaneous
+  method_class: direct-simulation
+  description: "truncated pseudo-spectral simulation at 64x64; the stored fields also hold unevolved modes above the 2/3 cutoff"
+solver:
+  name: "NavierStokes2DSolver (tokenisation study)"
+  method: "pseudo-spectral, explicit RK4 on the spectral ODE; 2/3 dealiasing applied to the inputs of the nonlinear product, not to its output"
+  resolution: 64
+  dt: 2.0e-3
+  precision: unknown
+  code: "studies:spectral-patch-tokenization-1/datasets/ns2d_solver.py"
+representation:
+  transform: "identity in space; one frame saved every 20 solver steps; velocity recomputed from the full, not dealiased, vorticity spectrum"
+resolved_band: {kmax_per_axis: 21}
+floors:
+  operator: {value: 2.41, unit: "rms residual over rms(dw/dt), stored fields", after_projection_4th_order: 0.0066, evidence: A1}
+  representation: {value: 0.345, unit: "relative L2, stored vorticity against its in-band projection", evidence: A1}
+  resolution: {lead_10: 0.072, lead_50: 0.148, lead_100: 0.197, unit: "relative L2 of vorticity, 64x64 against 128x128 from the same state", evidence: A2}
+  predictability: {growth_rate_per_time_unit: 0.335, frames_for_1_percent_to_reach_30_percent: 254, evidence: A3}
+  precision: unknown
+  convention: unknown
+defects:
+  - id: OUT-OF-BAND
+    severity: block
+    finding: "12.9% of the enstrophy lies above the cutoff: aliasing products that never feed back"
+    evidence: A1
+    treatment: "project onto the band and publish as version 2 (decision D8)"
+credibility:
+  level: C1
+  claimed: none
+  basis: "solver, scheme, resolution, time step and boundaries are known from code and metadata; self-consistency fails (A1)"
+duplicates: {checked: false}
+unknowns:
+  solver.precision: "the generator has a NumPy path (float64) and a torch GPU path; the file does not record which one produced it"
+  floors.precision: "follows from solver.precision"
+  floors.convention: "no second discretisation compared yet"

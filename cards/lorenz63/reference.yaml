@@ -1,0 +1,36 @@
+kind: reference
+id: lorenz63-attractor-audit
+version: 1
+status: planned
+title: Planned audit of the generated Lorenz-63 trajectories
+dataset: lorenz63-attractor@1
+semantics:
+  target: instantaneous
+  method_class: ode-integration
+  description: "high-accuracy integration; a pointwise truth only before the predictability horizon, a statistical truth after it"
+solver:
+  name: "scipy.integrate.solve_ivp"
+  method: "DOP853, rtol 1e-12, atol 1e-12"
+  resolution: none
+  dt: "adaptive, output every 0.01"
+  precision: float64
+  code: planned
+representation:
+  transform: "dense output sampled every 0.01 time units"
+floors:
+  operator: unknown
+  representation: none
+  resolution: unknown
+  predictability: {leading_lyapunov_exponent: 0.906, lyapunov_time: 1.10, evidence: "dysts 1.0 reference spectra (docs/10)"}
+  precision: unknown
+  convention: none
+defects: none
+credibility:
+  level: C0
+  claimed: none
+  basis: "planned; a tolerance study gives C3, and the Lyapunov exponent against dysts is the known-answer check"
+duplicates: {checked: false}
+unknowns:
+  floors.operator: "residual of the stored samples under the vector field, to be measured at generation"
+  floors.resolution: "tolerance study rtol 1e-10 against 1e-12, to be run at generation"
+  floors.precision: "float64 against float32 rerun, to be run at generation"

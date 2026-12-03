@@ -1,0 +1,14 @@
+kind: protocol
+id: global
+version: 1
+status: real
+title: Defaults for every evaluation
+level: global
+extends: none
+statistics: {unit: case, interval: bca-bootstrap, pairs: by-case, multiplicity: holm}
+inference: {precision: fp32, tf32: false, seed: 7}
+retention: {samples: summary, keep_full_cases: 4}
+controls: [persistence]
+diagnostics: none
+uq: none
+accept: none

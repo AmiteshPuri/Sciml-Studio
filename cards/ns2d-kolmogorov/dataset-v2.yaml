@@ -1,0 +1,58 @@
+kind: dataset
+id: ns2d-kolmogorov-64
+version: 2
+status: planned
+title: Version 1 projected onto the band the solver evolves (decision D8)
+source:
+  kind: file
+  path: "studies:spectral-patch-tokenization-1/data/dataset_v2.h5"
+license: own
+support:
+  type: grid
+  grid:
+    shape: {y: 64, x: 64}
+    extent: {x: [0, 2pi], y: [0, 2pi]}
+    registration: node
+    periodic: [x, y]
+    axes: [y, x]
+time:
+  type: uniform
+  step: 0.04
+  count: 120
+  origin: "frame 0 at t = 4.0, after 2000 solver steps of spin-up"
+truth:
+  type: deterministic
+variables:
+  vorticity: {quantity: vorticity_z, unit: "1", role: state, derived_from: none}
+  velocity_u: {quantity: velocity_x, unit: "1", role: derived, derived_from: vorticity, via: "streamfunction of the projected spectrum"}
+  velocity_v: {quantity: velocity_y, unit: "1", role: derived, derived_from: vorticity, via: "streamfunction of the projected spectrum"}
+units_system: nondimensional
+observations: [full_state]
+inputs:
+  initial_state: true
+  parameters: none
+  coefficient: none
+  forcing: "fixed, the same for every case"
+  geometry: none
+  distribution: "as version 1"
+physics:
+  equation: "d(omega)/dt + u . grad(omega) = nu Laplacian(omega) + f,  Laplacian(psi) = -omega"
+  parameters: {nu: 1.0e-3}
+  forcing: "f(x, y) = 1.0 cos(4 y), added to the vorticity equation"
+  boundary: periodic
+  conventions: {u: "d(psi)/dy", v: "-d(psi)/dx", omega: "dv/dx - du/dy"}
+cases:
+  unit: trajectory
+  splits: {train: 500, val: 50, test: 50}
+  seeds: {train: 42, val: 1000042, test: 2000042}
+  split_rule: "the cases of version 1, unchanged"
+regime_axes:
+  nu: {scale: log, values: [1.0e-3]}
+lineage:
+  derived_from: [ns2d-kolmogorov-64@1]
+  transform: "every frame projected onto |kx|, |ky| <= 21; velocity recomputed from the projected vorticity"
+sources:
+  lineage.transform: "evidence A1: the projection recovers the fully dealiased solution to 1.5e-7"
+notes: >
+  Same cases as version 1, so a model trained on version 1 has seen these trajectories (rule T006):
+  results on version 2 are in-distribution, not generalisation.

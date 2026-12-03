@@ -1,0 +1,13 @@
+kind: protocol
+id: cylinder-rollout-run
+version: 1
+status: real
+title: Rollout error as published, plus an area-weighted error and the valid time
+level: run
+domain: cfd-mesh
+extends: [global@1, domain-cfd-mesh@1]
+metrics: [mgn_rmse@1, rel_l2@1, valid_time@1]
+diagnostics: none
+uq: none
+primary: {metric: mgn_rmse@1, variable: velocity, lead: 50, region: all}
+accept: none

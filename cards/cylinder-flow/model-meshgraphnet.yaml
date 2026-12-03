@@ -1,0 +1,52 @@
+kind: model
+id: meshgraphnet-hf-cylinder
+version: 1
+status: real
+title: MeshGraphNet for cylinder_flow, a public PyTorch reimplementation (ketiswp/meshgraphnet-hf)
+weights:
+  location: "hf://models/ketiswp/meshgraphnet-hf/model.safetensors"
+  sha256: unknown
+  format: safetensors
+  loader: "transformers AutoModel with trust_remote_code, which runs meshgraphnet.py"
+code:
+  location: "hf://models/ketiswp/meshgraphnet-hf/meshgraphnet.py"
+  revision: unknown
+runtime:
+  framework: "pytorch with transformers"
+  python: unknown
+  env: unknown
+signature:
+  inputs: {cells: [M, 3], mesh_pos: [N, 2], node_type: [N, 1], velocity: [N, 2]}
+  outputs: {velocity: [N, 2]}
+  network_output: {delta_velocity: [N, 2]}
+  dt: 0.01
+  resolution: none
+capabilities: [predict, rollout]
+output_representation: point
+normalisation: {owner: model, note: "normaliser statistics gathered in the first 1000 training steps, stored in the weights"}
+training:
+  dataset: mgn-cylinder-flow@1
+  split: train
+  support: unknown
+  seeds: 1
+licences: {code: Apache-2.0, weights: Apache-2.0}
+trust: {tier: T3, decided: unknown}
+results:
+  - {measure: "mgn_rmse@1 x 1e-3, one step", value: 2.35, interval: "0.09 standard error over 100 test trajectories", source: "its model card"}
+  - {measure: "mgn_rmse@1 x 1e-3, rollout 50", value: 6.67, interval: "0.30", source: "its model card"}
+  - {measure: "mgn_rmse@1 x 1e-3, rollout 600", value: 55.83, interval: "3.97", source: "its model card"}
+  - {measure: "the same three in the paper", value: [2.34, 6.3, 40.88], interval: [0.12, 0.7, 7.2], source: "Pfaff et al. 2021, Table 1"}
+sources:
+  signature.inputs: "its model card, Usage section"
+  normalisation.owner: "its model card, Training section"
+  licences.code: "its model card and LICENSE file"
+unknowns:
+  weights.sha256: "not downloaded"
+  code.revision: "the Hub commit is not pinned yet"
+  runtime.python: "not stated"
+  runtime.env: "no lock file; built in S3"
+  training.support: "the parameter ranges of cylinder_flow are unknown (dataset card)"
+  trust.decided: "custom code not reviewed, so tier T3 until it is"
+notes: >
+  The network predicts the change of velocity; the rollout integrates it. It does not predict pressure,
+  so drag and lift cannot be scored for this model.

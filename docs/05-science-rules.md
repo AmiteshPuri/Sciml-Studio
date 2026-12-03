@@ -34,6 +34,8 @@ Modelled on NASA-STD-7009B and PCMM ideas, reduced to what one researcher can do
 
 **Convention floor.** When two reasonable discretisations of the same problem disagree, the disagreement is a floor too. On PDEBench Darcy at beta 1 a solver with a different but valid wall treatment scores 6 to 7% against the labels, worse than the best FNO (B6b).
 
+**Added in S0.** Cards carry the convention floor as a sixth floor, a `sampling` floor for ensemble truths (the split-half null of each distributional metric), a `steady_convergence` entry for steady references (R011), and the credibility level `exact` for closed-form references, beside the level a provider claims ([spec/cards.md](../spec/cards.md)).
+
 ## 2. Rules
 
 ### Data and reference

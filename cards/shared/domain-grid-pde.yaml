@@ -1,0 +1,10 @@
+kind: protocol
+id: domain-grid-pde
+version: 1
+status: real
+title: Fields on regular grids
+level: domain
+domain: grid-pde
+extends: [global@1]
+controls: [persistence, climatology]
+diagnostics: [residual_over_floor@1]

@@ -1,0 +1,9 @@
+kind: plan
+id: cylinder-pressure-refused
+version: 1
+status: real
+title: Fixture that must be refused, the model does not predict pressure
+task: cylinder-rollout-velocity-pressure@1
+model: meshgraphnet-hf-cylinder@1
+protocol: cylinder-rollout-run@1
+expect: [T004]

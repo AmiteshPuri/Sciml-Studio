@@ -1,0 +1,40 @@
+kind: reference
+id: li2021-ns-64-audit
+version: 1
+status: real
+title: What the regenerated Li et al. fields are
+dataset: li2021-ns-64@1
+semantics:
+  target: instantaneous
+  method_class: direct-simulation
+  description: "regenerated with PINNeAPPle's reference solver from the equations and input law of Li et al. 2021, section 5.3; the original data used Crank-Nicolson at 256x256, dt 1e-4, downsampled to 64x64"
+solver:
+  name: "pinneapple_simulation.numerical_solvers.operator_benchmarks"
+  method: "Fourier pseudo-spectral, 2/3 dealiasing, ETDRK4"
+  resolution: 128
+  dt: 5.0e-2
+  precision: unknown
+  code: "PINNeAPPle repository, revision not given on the Hub card"
+representation:
+  transform: "solved at 128x128, stored at the nodes of the 64x64 grid; the sampling method is not stated"
+resolved_band: unknown
+floors:
+  operator: unknown
+  representation: unknown
+  resolution: {value: 4.0e-8, unit: "max relative L2 against 256x256 with dt 5e-3 on 4 inputs, 6.6e-8 at t = 50", evidence: "provider, Hub card; not reproduced by SES"}
+  predictability: unknown
+  precision: {value: 6.0e-8, unit: "float32 storage, relative", evidence: "provider, Hub card"}
+  convention: unknown
+defects: none
+credibility:
+  level: C1
+  claimed: C3
+  basis: "provider reports time-step convergence of fourth order, a converged 128x128 grid and an exact Taylor-Green test; SES has not run its audit"
+duplicates: {checked: false}
+unknowns:
+  solver.precision: "not stated; storage is float32"
+  resolved_band: "128x128 with 2/3 dealiasing resolves |k| <= 42; how modes above 32 were treated when storing at 64x64 is not stated"
+  floors.operator: "audit not run"
+  floors.representation: "audit not run"
+  floors.predictability: "no twin runs yet"
+  floors.convention: "the original Li et al. data used another scheme and resolution; the two sets were not compared"

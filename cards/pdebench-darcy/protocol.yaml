@@ -1,0 +1,17 @@
+kind: protocol
+id: darcy-a-to-u-run
+version: 1
+status: real
+title: Steady map accuracy, read against the label floors
+level: run
+domain: grid-pde
+extends: [global@1, domain-grid-pde@1]
+metrics: [rel_l2@1, worst_case@1]
+diagnostics: none
+controls: [mean-field]
+uq: none
+primary: {metric: rel_l2@1, variable: u, lead: none, region: all}
+accept: none
+notes: >
+  No spectral metric: the problem is not periodic, so spectra would need a window or another basis (rule P005).
+  Persistence and climatology mean nothing without time; the control is the mean training field.

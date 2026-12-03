@@ -1,0 +1,10 @@
+kind: protocol
+id: domain-ode
+version: 1
+status: real
+title: Ordinary differential equations, including chaotic ones
+level: domain
+domain: ode
+extends: [global@1]
+controls: [persistence, twin-1e-6]
+inference: {precision: fp64}

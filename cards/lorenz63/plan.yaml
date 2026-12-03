@@ -1,0 +1,8 @@
+kind: plan
+id: lorenz63-neural-ode
+version: 1
+status: example
+title: Forecast and vector-field test of a neural ODE
+task: lorenz63-forecast@1
+model: example-neural-ode-lorenz63@1
+protocol: lorenz63-forecast-run@1

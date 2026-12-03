@@ -1,0 +1,36 @@
+kind: reference
+id: ns2d-kolmogorov-64-audit
+version: 2
+status: planned
+title: Expected audit of version 2, from the measurements on version 1
+dataset: ns2d-kolmogorov-64@2
+semantics:
+  target: instantaneous
+  method_class: direct-simulation
+  description: "fully dealiased pseudo-spectral solution at 64x64"
+solver:
+  name: "NavierStokes2DSolver (tokenisation study), followed by the projection"
+  method: "pseudo-spectral, explicit RK4; projection onto |kx|, |ky| <= 21 after the solve"
+  resolution: 64
+  dt: 2.0e-3
+  precision: unknown
+  code: "studies:spectral-patch-tokenization-1/datasets/ns2d_solver.py"
+representation:
+  transform: "projection of version 1 onto the band the solver evolves"
+resolved_band: {kmax_per_axis: 21}
+floors:
+  operator: {value: 0.0066, unit: "rms residual over rms(dw/dt), 4th-order central time stencil", evidence: A1}
+  representation: none
+  resolution: {lead_10: 0.072, lead_50: 0.148, lead_100: 0.197, unit: "relative L2 of vorticity, 64x64 against 128x128", evidence: A2}
+  predictability: {growth_rate_per_time_unit: 0.335, frames_for_1_percent_to_reach_30_percent: 254, evidence: A3}
+  precision: {one_step_reproduction: 1.5e-7, unit: "relative L2, re-implemented solver against the projected next frame", evidence: A1}
+  convention: unknown
+defects: none
+credibility:
+  level: C0
+  claimed: none
+  basis: "planned; expected C1 after the audit, C2 once budgets close and duplicates are checked"
+duplicates: {checked: false}
+unknowns:
+  solver.precision: "as version 1"
+  floors.convention: "no second discretisation compared yet"

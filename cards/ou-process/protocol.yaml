@@ -1,0 +1,16 @@
+kind: protocol
+id: ou-paths-run
+version: 1
+status: real
+title: Is the law of the sampled paths right, at each time and as paths
+level: run
+domain: sde
+extends: [global@1, domain-sde@1]
+metrics: [crps@1, energy_score@1, marginal_w1@1, autocov_error@1, sig_mmd@1]
+diagnostics: none
+uq: {representation: samples, target: none}
+primary: {metric: crps@1, variable: x, lead: 100, region: all}
+accept: none
+notes: >
+  uq.target is none on purpose: with an ensemble truth the samples are the prediction, and their calibration is
+  judged by the distributional metrics. None of the three coverage targets of rule U003 applies.

@@ -1,0 +1,8 @@
+kind: plan
+id: cylinder-meshgraphnet-hf
+version: 1
+status: real
+title: Reproduce the published rollout errors of the public MeshGraphNet
+task: cylinder-rollout-velocity@1
+model: meshgraphnet-hf-cylinder@1
+protocol: cylinder-rollout-run@1

@@ -1,0 +1,29 @@
+# Metric ids used by the S0 cards, with what each one needs. A protocol may name only ids listed here.
+# needs.truth     truth types the metric is defined against (task truth_used)
+# needs.output    model output representations it accepts
+# needs.support   supports it is defined on
+# needs.capability  model capabilities it calls
+# needs.time      true when it needs a time axis
+# Definitions of the @1 metrics of docs/05 section 4 are not repeated here.
+
+version: "0.1"
+
+metrics:
+  rel_l2@1:              {family: pointwise, needs: {truth: [deterministic]}, defined_in: "docs/05, section 4"}
+  vrmse@1:               {family: pointwise, needs: {truth: [deterministic]}, defined_in: "docs/05, section 4"}
+  worst_case@1:          {family: pointwise, needs: {truth: [deterministic]}, defined_in: "docs/05, section 4"}
+  spectrum_log_error@2:  {family: statistical, needs: {support: [grid]}, defined_in: "docs/05, section 4"}
+  valid_time@1:          {family: trajectory, needs: {truth: [deterministic], time: true}, defined_in: "docs/05, section 4"}
+  fail_rate@1:           {family: trajectory, needs: {time: true}, defined_in: "docs/05, section 4"}
+  residual_over_floor@1: {family: physics, needs: {}, defined_in: "docs/05, section 4"}
+  skill@1:               {family: pointwise, needs: {truth: [deterministic]}, defined_in: "docs/05, section 4"}
+  crps@1:                {family: marginal, needs: {truth: [deterministic, ensemble], output: [samples, quantiles, gaussian]}, defined_in: "fair CRPS, docs/05 section 4"}
+  energy_score@1:        {family: marginal, needs: {truth: [deterministic, ensemble], output: [samples]}, defined_in: "fair energy score, docs/05 section 4"}
+  marginal_w1@1:         {family: marginal, needs: {truth: [ensemble, statistical], output: [samples]}, defined_in: "Wasserstein-1 between marginals at each lead (new in S0)"}
+  autocov_error@1:       {family: path, needs: {truth: [ensemble, statistical], output: [samples], time: true}, defined_in: "relative L2 of the autocovariance over lags (new in S0)"}
+  sig_mmd@1:             {family: path, needs: {truth: [ensemble], output: [samples], time: true}, defined_in: "signature-kernel MMD between path laws, pysiglib (new in S0, built in S6)"}
+  invariant_measure_w1@1: {family: statistical, needs: {truth: [statistical], time: true}, defined_in: "sliced Wasserstein-1 between long-run state distributions (new in S0)"}
+  lyapunov_error@1:      {family: statistical, needs: {truth: [statistical], capability: [rollout], time: true}, defined_in: "relative error of the leading Lyapunov exponent, offered only where the reference estimate is stable (docs/05, section 7)"}
+  vector_field_error@1:  {family: vector-field, needs: {support: [vector], capability: [vector_field]}, defined_in: "relative L2 of f(x) on states sampled from the reference attractor (new in S0)"}
+  mgn_rmse@1:            {family: pointwise, needs: {truth: [deterministic], support: [mesh]}, defined_in: "Pfaff et al. 2021, appendix A.5.2: RMSE over coordinates, nodes and steps of one trajectory, unweighted; mean and standard error over trajectories"}
+  qoi_error@1:           {family: qoi, needs: {truth: [deterministic]}, defined_in: "relative error of a declared quantity of interest (new in S0)"}

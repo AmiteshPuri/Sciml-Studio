@@ -1,0 +1,10 @@
+kind: plan
+id: ns2d-vqvae-reconstruct
+version: 1
+status: real
+title: Score the VQ-VAE reconstruction on the version 1 test split
+task: ns2d-reconstruct@1
+model: vqvae-vit-physics@1
+protocol: ns2d-reconstruct-run@1
+overrides:
+  - {finding: "DEFECT OUT-OF-BAND", reason: "version 1 is scored on purpose, beside the band-projection control, to compare with a later version 2 run"}

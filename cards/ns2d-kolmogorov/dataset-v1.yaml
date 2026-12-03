@@ -1,0 +1,76 @@
+kind: dataset
+id: ns2d-kolmogorov-64
+version: 1
+status: real
+title: 2D Navier-Stokes with Kolmogorov forcing, 64x64, viscosity 1e-3 (tokenisation study)
+source:
+  kind: file
+  path: "studies:spectral-patch-tokenization-1/data/dataset.h5"
+  format: hdf5
+  layout: "{split}/{variable}[case, time, y, x], float32, gzip chunks of one frame"
+  sidecars: [metadata.json, summary_statistics.csv]
+content:
+  sha256: af836b26f3cc0f2528abdb774d3da3d350844c09c0395d37f9753013a013a4d6
+  bytes: 3288534925
+license: own
+support:
+  type: grid
+  grid:
+    shape: {y: 64, x: 64}
+    extent: {x: [0, 2pi], y: [0, 2pi]}
+    registration: node
+    periodic: [x, y]
+    axes: [y, x]
+time:
+  type: uniform
+  step: 0.04
+  count: 120
+  origin: "frame 0 at t = 4.0, after 2000 solver steps of spin-up"
+truth:
+  type: deterministic
+variables:
+  vorticity: {quantity: vorticity_z, unit: "1", role: state, derived_from: none}
+  velocity_u: {quantity: velocity_x, unit: "1", role: derived, derived_from: vorticity, via: "streamfunction of the full stored spectrum"}
+  velocity_v: {quantity: velocity_y, unit: "1", role: derived, derived_from: vorticity, via: "streamfunction of the full stored spectrum"}
+units_system: nondimensional
+observations: [full_state]
+inputs:
+  initial_state: true
+  parameters: none
+  coefficient: none
+  forcing: "fixed, the same for every case"
+  geometry: none
+  distribution: "initial vorticity: Gaussian random field with power (|k|^2 + 3^2)^-2, mean removed, rescaled to std 1.5, then 4.0 time units of spin-up"
+physics:
+  equation: "d(omega)/dt + u . grad(omega) = nu Laplacian(omega) + f,  Laplacian(psi) = -omega"
+  parameters: {nu: 1.0e-3}
+  forcing: "f(x, y) = 1.0 cos(4 y), added to the vorticity equation"
+  boundary: periodic
+  conventions: {u: "d(psi)/dy", v: "-d(psi)/dx", omega: "dv/dx - du/dy"}
+cases:
+  unit: trajectory
+  splits: {train: 500, val: 50, test: 50}
+  seeds: {train: 42, val: 1000042, test: 2000042}
+  split_rule: "disjoint base seeds per split; each trajectory draws from its own child SeedSequence"
+regime_axes:
+  nu: {scale: log, values: [1.0e-3]}
+lineage:
+  derived_from: none
+  transform: none
+sources:
+  source.layout: "file: shapes and chunks read on 2026-12-03; axis order from the docstring of datasets/ns2d_solver.py"
+  content.sha256: "measured on 2026-12-03"
+  support.grid.registration: "code: datasets/ns2d_solver.py, linspace(0, 2pi, N, endpoint=False)"
+  support.grid.axes: "code: datasets/ns2d_solver.py docstring, (..., H, W) with H = y"
+  time.step: "file attribute dt_data; sidecar metadata.json (dt 0.002 x save_every 20)"
+  time.origin: "sidecar metadata.json, spin_up_steps 2000 x dt 0.002"
+  inputs.distribution: "code: sample_grf_vorticity; sidecar metadata.json ic_tau, ic_alpha, ic_std"
+  physics.equation: "code: module docstring of datasets/ns2d_solver.py"
+  physics.forcing: "code: _forcing_numpy; sidecar metadata.json k_f, amplitude"
+  physics.conventions: "code: module docstring of datasets/ns2d_solver.py"
+  cases.splits: "file: group shapes"
+  cases.seeds: "sidecar metadata.json"
+  cases.split_rule: "code: datasets/generate_dataset.py"
+notes: >
+  Holds unevolved modes above the 2/3 cutoff, a third of the stored vorticity (evidence A1).
+  Version 2 is its projection onto the band the solver evolves (decision D8).

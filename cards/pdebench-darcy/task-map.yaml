@@ -1,0 +1,16 @@
+kind: task
+id: darcy-a-to-u
+version: 1
+status: real
+title: Map the coefficient field to the pressure field
+dataset: pdebench-darcy-b1-64@1
+mode: map
+inputs: {variables: [a]}
+outputs: {variables: [u]}
+truth_used: deterministic
+claim: emulates-solver
+split: test
+region: all
+notes: >
+  emulates-solver means matching the PDEBench labels. A solves-equation claim would be read against the 3.4%
+  convergence floor and the 6 to 7% convention floor of the reference card.

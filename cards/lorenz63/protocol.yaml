@@ -1,0 +1,13 @@
+kind: protocol
+id: lorenz63-forecast-run
+version: 1
+status: real
+title: How long a forecast stays useful, and whether the learned vector field is right off the data
+level: run
+domain: ode
+extends: [global@1, domain-ode@1]
+metrics: [rel_l2@1, valid_time@1, vector_field_error@1]
+diagnostics: none
+uq: none
+primary: {metric: valid_time@1, variable: all, lead: none, region: all}
+accept: none

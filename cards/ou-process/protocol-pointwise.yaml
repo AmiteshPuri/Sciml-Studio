@@ -1,0 +1,13 @@
+kind: protocol
+id: ou-pointwise-run
+version: 1
+status: real
+title: A protocol that makes no sense for this data, kept as a fixture
+level: run
+domain: sde
+extends: [global@1, domain-sde@1]
+metrics: [rel_l2@1]
+diagnostics: none
+uq: none
+primary: {metric: rel_l2@1, variable: x, lead: 100, region: all}
+accept: none

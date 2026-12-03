@@ -1,0 +1,15 @@
+kind: task
+id: ns2d-next-40
+version: 1
+status: planned
+title: Autoregressive vorticity rollout over 40 frames, for the DiT stage (no DiT checkpoint exists yet)
+dataset: ns2d-kolmogorov-64@2
+mode: rollout
+inputs: {variables: [velocity_u, velocity_v, vorticity], history: 1}
+outputs: {variables: [vorticity], horizon: 40, stride: 1}
+horizon_unit: frames
+initial_offsets: [0, 40]
+truth_used: deterministic
+claim: emulates-solver
+split: test
+region: all

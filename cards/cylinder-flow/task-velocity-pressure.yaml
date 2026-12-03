@@ -1,0 +1,15 @@
+kind: task
+id: cylinder-rollout-velocity-pressure
+version: 1
+status: real
+title: Roll out velocity and pressure, as in the paper; needed for drag and lift
+dataset: mgn-cylinder-flow@1
+mode: rollout
+inputs: {variables: [velocity, mesh_pos, node_type], history: 1}
+outputs: {variables: [velocity, pressure], horizon: 599, stride: 1}
+horizon_unit: frames
+initial_offsets: [0]
+truth_used: deterministic
+claim: emulates-solver
+split: test
+region: all

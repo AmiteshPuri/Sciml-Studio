@@ -1,0 +1,184 @@
+# Card language 0.1: every field, when it applies, its allowed values, and the rules that read it.
+#
+# path       dotted path; "*" means every key of a map, "[]" every item of a list
+# when       condition for the field to apply; clauses joined by " and ";
+#            "dataset." reads the dataset the card points to
+# enum       allowed values (each item, for lists)
+# concrete   true: `unknown` and `none` are not accepted
+# type       int, number, bool, list, map, str
+# q          which contract question of docs/10 it answers: Q1 support, Q2 time, Q3 truth,
+#            Q4 model output, Q5 observed; C other contract fields of docs/10 section 2
+# rules      rule ids of docs/05 that read the field
+# Fields not listed here may appear in cards; they are not checked.
+
+version: "0.1"
+
+header:
+  - {path: kind, concrete: true, enum: [dataset, reference, scenario, task, model, protocol, plan]}
+  - {path: id, concrete: true, type: str}
+  - {path: version, concrete: true, type: int}
+  - {path: status, concrete: true, enum: [real, planned, example]}
+  - {path: title, type: str}
+
+kinds:
+  dataset:
+    - {path: source.kind, concrete: true, enum: [file, hub, generated], rules: [T005]}
+    - {path: source.path, when: "source.kind == file"}
+    - {path: source.uri, when: "source.kind == hub"}
+    - {path: source.revision, when: "source.kind == hub", rules: [X002]}
+    - {path: source.generator, when: "source.kind == generated"}
+    - {path: source.format, when: "status == real", enum: [hdf5, zarr, npz, parquet, tfrecord, netcdf, vtk, csv, other]}
+    - {path: source.layout, when: "status == real", rules: [R001]}
+    - {path: content.sha256, when: "status == real"}
+    - {path: license, rules: [T007]}
+    - {path: support.type, concrete: true, q: Q1, enum: [vector, grid, mesh, points, graph]}
+    - {path: support.grid.shape, when: "support.type == grid", q: Q1, rules: [T003]}
+    - {path: support.grid.extent, when: "support.type == grid", q: Q1, rules: [R001]}
+    - {path: support.grid.registration, when: "support.type == grid", q: Q1, enum: [node, cell, offset], rules: [R001]}
+    - {path: support.grid.periodic, when: "support.type == grid", q: Q1, rules: [R004, P005]}
+    - {path: support.grid.axes, when: "support.type == grid", q: Q1, rules: [R001, R010]}
+    - {path: support.mesh.element, when: "support.type == mesh", q: Q1}
+    - {path: support.mesh.per_case, when: "support.type == mesh", q: Q1, type: bool}
+    - {path: support.mesh.nodes, when: "support.type == mesh", q: Q1}
+    - {path: support.mesh.markers, when: "support.type == mesh", q: Q1, rules: [P006]}
+    - {path: support.mesh.weights, when: "support.type == mesh", q: Q1}
+    - {path: support.vector.dim, when: "support.type == vector", q: Q1, type: int}
+    - {path: support.vector.components, when: "support.type == vector", q: Q1}
+    - {path: time.type, concrete: true, q: Q2, enum: [steady, uniform, irregular, continuous]}
+    - {path: time.step, when: "time.type == uniform", q: Q2, rules: [T001]}
+    - {path: time.count, when: "time.type in [uniform, irregular]", q: Q2}
+    - {path: time.origin, when: "time.type != steady", q: Q2}
+    - {path: truth.type, concrete: true, q: Q3, enum: [deterministic, ensemble, statistical]}
+    - {path: truth.members, when: "truth.type == ensemble", q: Q3}
+    - {path: truth.noise_stored, when: "truth.type == ensemble", q: Q3}
+    - {path: variables, concrete: true, type: map, q: C}
+    - {path: "variables.*.quantity", q: C}
+    - {path: "variables.*.unit", q: C, rules: [R002]}
+    - {path: "variables.*.role", q: C, enum: [state, solution, coefficient, forcing, parameter, derived, marker, geometry]}
+    - {path: "variables.*.derived_from", q: C, rules: [P001, R010]}
+    - {path: units_system, enum: [nondimensional, SI, mixed], rules: [R002]}
+    - {path: observations, q: Q5}
+    - {path: inputs.initial_state, q: C}
+    - {path: inputs.parameters, q: C}
+    - {path: inputs.coefficient, q: C}
+    - {path: inputs.forcing, q: C}
+    - {path: inputs.geometry, q: C}
+    - {path: inputs.distribution, q: C, rules: [O004]}
+    - {path: physics.equation, rules: [P002, R003]}
+    - {path: physics.parameters}
+    - {path: physics.forcing, rules: [P002]}
+    - {path: physics.boundary, rules: [P005, P006]}
+    - {path: physics.conventions, rules: [R010]}
+    - {path: cases.unit, concrete: true, q: C, enum: [trajectory, parameter_draw, geometry, initial_condition, sample], rules: [R006, S005]}
+    - {path: cases.splits, rules: [R006]}
+    - {path: cases.seeds}
+    - {path: cases.split_rule, rules: [R005, R006, U001]}
+    - {path: regime_axes, rules: [O004]}
+    - {path: lineage.derived_from, rules: [T006]}
+    - {path: lineage.transform, rules: [T006]}
+
+  reference:
+    - {path: dataset, concrete: true, ref: dataset}
+    - {path: semantics.target, enum: [instantaneous, steady, filtered, averaged, statistical, distribution], rules: [R007]}
+    - {path: semantics.method_class, enum: [direct-simulation, les, rans, steady-solve, ode-integration, sde-simulation, analytic, measured], rules: [R007]}
+    - {path: semantics.description}
+    - {path: solver.name, rules: [R008]}
+    - {path: solver.method, rules: [R008]}
+    - {path: solver.resolution, rules: [R008]}
+    - {path: solver.dt, when: "dataset.time.type != steady", rules: [R008]}
+    - {path: solver.precision, rules: [R008]}
+    - {path: solver.code, rules: [R008]}
+    - {path: representation.transform, rules: [R001]}
+    - {path: resolved_band, when: "dataset.support.type == grid", rules: [R004]}
+    - {path: floors.operator, rules: [R003, P003]}
+    - {path: floors.representation}
+    - {path: floors.resolution, rules: [R009, O002]}
+    - {path: floors.predictability, when: "dataset.time.type != steady", rules: [S006]}
+    - {path: floors.precision}
+    - {path: floors.convention}
+    - {path: floors.sampling, when: "dataset.truth.type == ensemble"}
+    - {path: steady_convergence, when: "dataset.time.type == steady", rules: [R011]}
+    - {path: defects}
+    - {path: credibility.level, concrete: true, enum: [C0, C1, C2, C3, C4, exact], rules: [R008]}
+    - {path: credibility.claimed}
+    - {path: credibility.basis}
+    - {path: duplicates.checked, type: bool, rules: [R005]}
+
+  scenario:
+    - {path: generator.host}
+    - {path: generator.method}
+    - {path: generator.code}
+    - {path: parameters, type: map, rules: [O001]}
+    - {path: "parameters.*.range", rules: [O001]}
+    - {path: "parameters.*.scale", enum: [linear, log]}
+    - {path: outputs}
+    - {path: qoi}
+    - {path: benchmarks, rules: [O002]}
+    - {path: cost_estimate}
+    - {path: produces}
+
+  task:
+    - {path: dataset, concrete: true, ref: dataset}
+    - {path: mode, concrete: true, enum: [map, one-step, rollout, reconstruct, sample-paths, statistics, probe]}
+    - {path: inputs.variables, rules: [T004]}
+    - {path: inputs.history, when: "dataset.time.type != steady", rules: [T001]}
+    - {path: outputs.variables, q: Q5, rules: [T004]}
+    - {path: outputs.horizon, when: "mode in [rollout, sample-paths, statistics]"}
+    - {path: outputs.stride, when: "dataset.time.type != steady", rules: [T001]}
+    - {path: horizon_unit, when: "dataset.time.type != steady", enum: [frames, time, lyapunov_times]}
+    - {path: initial_offsets, when: "dataset.time.type != steady", rules: [S005]}
+    - {path: truth_used, concrete: true, q: Q3, enum: [deterministic, ensemble, statistical]}
+    - {path: claim, concrete: true, enum: [emulates-solver, solves-equation, reproduces-data, matches-statistics], rules: [R009]}
+    - {path: split, rules: [T006, U001]}
+    - {path: region, enum: [all, interior, boundary, roi], rules: [P006]}
+    - {path: readout, when: "mode == probe"}
+
+  model:
+    - {path: weights.location}
+    - {path: weights.sha256, when: "status == real", rules: [X002]}
+    - {path: weights.format, rules: [X001]}
+    - {path: weights.loader, rules: [X001]}
+    - {path: code.location}
+    - {path: code.revision, rules: [X002]}
+    - {path: runtime.framework}
+    - {path: runtime.python}
+    - {path: runtime.env}
+    - {path: signature.inputs, rules: [T004]}
+    - {path: signature.outputs, rules: [T004]}
+    - {path: signature.dt, rules: [T001]}
+    - {path: signature.resolution, rules: [T003]}
+    - {path: capabilities, concrete: true, q: Q4, enum: [predict, rollout, step, sample, members, quantiles, vector_field, jacobian, continuous_time, noise_input, encode], rules: [T004]}
+    - {path: output_representation, q: Q4, enum: [point, samples, quantiles, gaussian, interval], rules: [U008]}
+    - {path: normalisation.owner, enum: [adapter, model, ses], rules: [T002]}
+    - {path: training.dataset, rules: [T005, T006]}
+    - {path: training.split, rules: [T006]}
+    - {path: training.support, rules: [O004]}
+    - {path: training.seeds, rules: [T008]}
+    - {path: licences.code, rules: [T007]}
+    - {path: licences.weights, rules: [T007]}
+    - {path: trust.tier, enum: [T0, T1, T2, T3, T4], rules: [X001]}
+    - {path: trust.decided, rules: [X002]}
+
+  protocol:
+    - {path: level, concrete: true, enum: [global, domain, dataset, run]}
+    - {path: extends}
+    - {path: domain, when: "level in [domain, run]", enum: [grid-pde, ode, sde, cfd-mesh, chaos]}
+    - {path: metrics, when: "level == run", concrete: true, type: list}
+    - {path: diagnostics, when: "level == run"}
+    - {path: controls, when: "level == run", rules: [O003]}
+    - {path: uq, when: "level == run", rules: [U003, U008]}
+    - {path: statistics.unit, when: "level == run", rules: [S005]}
+    - {path: statistics.interval, when: "level == run", rules: [S003]}
+    - {path: statistics.multiplicity, when: "level == run", rules: [S004]}
+    - {path: primary.metric, when: "level == run", concrete: true, rules: [S010]}
+    - {path: primary.variable, when: "level == run", rules: [S010]}
+    - {path: primary.lead, when: "level == run", rules: [S010]}
+    - {path: primary.region, when: "level == run", rules: [S010]}
+    - {path: accept, when: "level == run", rules: [S009]}
+    - {path: inference.precision, when: "level == run"}
+    - {path: retention, when: "level == run"}
+
+  plan:
+    - {path: task, concrete: true, ref: task}
+    - {path: model, ref: model}
+    - {path: protocol, concrete: true, ref: protocol}

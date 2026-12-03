@@ -1,0 +1,16 @@
+kind: task
+id: lorenz63-forecast
+version: 1
+status: planned
+title: Forecast from one state, 10 time units (about 9 Lyapunov times)
+dataset: lorenz63-attractor@1
+mode: rollout
+inputs: {variables: [x, y, z], history: 1}
+outputs: {variables: [x, y, z], horizon: 1000, stride: 1}
+horizon_unit: lyapunov_times
+initial_offsets: [0, 2000, 4000, 6000, 8000]
+truth_used: deterministic
+claim: solves-equation
+split: test
+region: all
+notes: "horizon and offsets are in frames; leads are reported in Lyapunov times. Pointwise errors beyond the horizon are marked (rule S006)."

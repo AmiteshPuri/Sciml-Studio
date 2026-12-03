@@ -1,0 +1,11 @@
+kind: protocol
+id: domain-sde
+version: 1
+status: real
+title: Stochastic differential equations
+level: domain
+domain: sde
+extends: [global@1]
+controls: [stationary-distribution]
+inference: {precision: fp64, samples: 256}
+retention: {samples: full}

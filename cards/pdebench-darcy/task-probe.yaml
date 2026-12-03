@@ -1,0 +1,21 @@
+kind: task
+id: darcy-probe-a-to-u
+version: 1
+status: real
+title: Frozen-representation probe, the primary endpoint of the I-JEPA study
+dataset: pdebench-darcy-b1-64@1
+mode: probe
+inputs: {variables: [a]}
+outputs: {variables: [u]}
+truth_used: deterministic
+claim: emulates-solver
+split: "val: the 200 training fields held out from pretraining"
+region: all
+readout:
+  kind: ridge
+  features: "all frozen tokens of the encoder, one global linear map"
+  fit_on: "the pretraining fields"
+  ridge_strength: "chosen on the last 20% of the fitting rows, then refit on all of them"
+  scored_on: "the 200 held-out training fields; the test split only for the final model"
+sources:
+  readout: "code: ijepa_analysis.py docstring and ridge_probe"

@@ -1,0 +1,49 @@
+kind: reference
+id: pdebench-darcy-b1-64-audit
+version: 1
+status: real
+title: How close the PDEBench Darcy labels are to the steady solution
+dataset: pdebench-darcy-b1-64@1
+semantics:
+  target: steady
+  method_class: steady-solve
+  description: "PDEBench labels, time-marched toward the steady state of the Darcy problem; not an exact solve"
+solver:
+  name: "PDEBench Darcy generator"
+  method: unknown
+  resolution: 128
+  precision: unknown
+  code: "PDEBench repository, revision unknown"
+representation:
+  transform: "stride-2 subsample of 128x128 cell values, no averaging"
+resolved_band: none
+floors:
+  operator: unknown
+  representation: unknown
+  resolution: unknown
+  precision: unknown
+  convention: {range: [0.060, 0.068], unit: "nRMSE of a valid finite-volume solve with the wall value on the face instead of one cell outside", evidence: B6b}
+steady_convergence: {result: 0.034, unit: "mean nRMSE of the labels against an exact solve of the same discrete problem, beta 1", evidence: B6, confirmed: "on your local copy"}
+defects:
+  - id: UNCONVERGED-STEADY
+    severity: caveat
+    finding: "labels are 3.4% from the exact discrete solution at beta 1 (16.4% and 37.6% at beta 0.1 and 0.01 in the other files)"
+    evidence: B6
+    treatment: "print the floor beside every error; never rank two models whose errors are both below twice the floor"
+  - id: GRID-OFFSET
+    severity: caveat
+    finding: "the subsample sits a quarter of a coarse cell from 64x64 cell centres, and coordinates are not stored"
+    evidence: "inferred from the Hub copy's CellData and download_data.py"
+    treatment: "declare the offset; resample only as a recorded step with its own floor (rule T003)"
+credibility:
+  level: C0
+  claimed: none
+  basis: "the scheme and the time-marching settings of the generator are not recorded here, so C1 is not reached; C1 once the PDEBench generator settings are read into this card"
+duplicates: {checked: false}
+unknowns:
+  solver.method: "PDEBench generator code not read"
+  solver.precision: "not recorded"
+  floors.operator: "audit not run"
+  floors.representation: "subsample against the full 128x128 field not measured"
+  floors.resolution: "no refinement study"
+  floors.precision: "not recorded"

@@ -9,8 +9,8 @@ Status of this file: design. The domain packs in section 6 do not exist yet.
 | Question | Options | Why it matters |
 | --- | --- | --- |
 | Where does the state live? | **vector** (ODE, SDE, reduced models), **grid** (structured fields), **mesh** (unstructured, possibly different per case), **points** (particles, variable count), **graph** | decides weights, interpolation, viewers, symmetry tests |
-| How is time sampled? | none (steady), uniform, irregular per case, continuous (model can be queried at any t) | decides rollout metrics, horizon units, neural ODE tests |
-| What kind of truth exists? | **deterministic** (one reference per case), **ensemble** (many reference realisations per case, as for an SDE or a chaotic flow with unresolved noise), **statistical** (only long-time statistics are meaningful) | decides whether pointwise error is even defined |
+| How is time sampled? | steady (no time axis), uniform, irregular per case, continuous (model can be queried at any t) | decides rollout metrics, horizon units, neural ODE tests |
+| What kind of truth exists? | **deterministic** (one reference per case), **ensemble** (many reference realisations per case, as for an SDE or a chaotic flow with unresolved noise), **statistical** (only long-time statistics are meaningful) | decides whether pointwise error is even defined. The task picks which truth it uses, because one file can serve several: Lorenz-63 trajectories are a pointwise truth for about nine Lyapunov times and a statistical truth after (S0) |
 | What does the model return? | point, samples, quantiles, Gaussian, interval, plus optional vector field, Jacobian or latent | decides uncertainty metrics, and which tests are possible |
 | What is observed? | full state, some variables, sensor points, quantities of interest (drag, Strouhal number, exit time) | decides what "error" means to the user |
 
@@ -21,7 +21,7 @@ The rule engine refuses combinations that make no sense. Pointwise error against
 ```yaml
 kind: dataset
 support: {type: grid | mesh | vector | points | graph, ...}     # coordinates, registration, periodicity, mesh files
-time: {type: none | uniform | irregular | continuous, step: 0.04}
+time: {type: steady | uniform | irregular | continuous, step: 0.04}
 truth: {type: deterministic | ensemble | statistical, members: 256}
 variables: {...}                                                 # quantity, unit, role, derived_from
 inputs: {parameters: {Re: {unit: "1", scale: log}}, initial_state: true, forcing: "...", geometry: "..."}

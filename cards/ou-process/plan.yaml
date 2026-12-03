@@ -1,0 +1,8 @@
+kind: plan
+id: ou-neural-sde
+version: 1
+status: example
+title: Law-level test of a neural SDE
+task: ou-paths-from-x0@1
+model: example-neural-sde-ou@1
+protocol: ou-paths-run@1

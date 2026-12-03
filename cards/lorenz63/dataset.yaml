@@ -1,0 +1,51 @@
+kind: dataset
+id: lorenz63-attractor
+version: 1
+status: planned
+title: Lorenz-63 trajectories of 100 time units on the attractor
+source:
+  kind: generated
+  generator: lorenz63@1
+license: own
+support:
+  type: vector
+  vector: {dim: 3, components: [x, y, z]}
+time:
+  type: uniform
+  step: 0.01
+  count: 10001
+  origin: "after a transient of 100 time units from a random start"
+truth:
+  type: deterministic
+variables:
+  x: {quantity: lorenz_x, unit: "1", role: state, derived_from: none}
+  y: {quantity: lorenz_y, unit: "1", role: state, derived_from: none}
+  z: {quantity: lorenz_z, unit: "1", role: state, derived_from: none}
+units_system: nondimensional
+observations: [full_state]
+inputs:
+  initial_state: true
+  parameters: none
+  coefficient: none
+  forcing: none
+  geometry: none
+  distribution: "points on the attractor: a random start near the origin, then 100 time units discarded"
+physics:
+  equation: "dx/dt = sigma (y - x), dy/dt = x (rho - z) - y, dz/dt = x y - beta z"
+  parameters: {sigma: 10.0, rho: 28.0, beta: 2.6666666666666665}
+  forcing: none
+  boundary: none
+  conventions: none
+cases:
+  unit: initial_condition
+  splits: {train: 200, val: 50, test: 50}
+  seeds: {train: 1, val: 2, test: 3}
+  split_rule: "independent seeds per split; the attractor is shared, so splits differ by initial state only"
+regime_axes:
+  rho: {scale: linear, values: [28.0]}
+lineage:
+  derived_from: none
+  transform: none
+notes: >
+  All splits sample one invariant measure, so a test trajectory is new only in its initial state. Long-time
+  statistics are the same law in every split, which is why the climate task cannot claim generalisation.

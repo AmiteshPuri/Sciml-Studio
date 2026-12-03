@@ -8,10 +8,10 @@ Revised on 2026-12-02 for the wider goal: every kind of AI-for-science model, a 
 
 | # | Slice | You can then | Exit test | Size |
 | --- | --- | --- | --- | --- |
-| S0 | **Paper prototype.** Cards for your three datasets, one ODE system, one SDE and the cylinder case; tasks; one protocol per domain | argue about the language while it is cheap | every field of [10](10-all-domains.md) filled or marked unknown for all six examples | 1 to 2 weeks |
+| S0 | **Paper prototype.** Cards for your three datasets, one ODE system, one SDE and the cylinder case; tasks; one protocol per domain. **Done on 2026-12-03, exit test passed** ([findings](../spec/s0-findings.md)) | argue about the language while it is cheap | every field of [10](10-all-domains.md) filled or marked unknown for all six examples | 1 to 2 weeks |
 | S1 | **Score a file.** Contracts for grid and vector supports, readers, metrics with ids, per-case tables, paired statistics, first rules, `ses quick`, HTML report | judge any stored prediction, PDE or ODE | reproduces a public prediction file; known-answer tests of grid and ODE packs pass; a pixel-level split is blocked | 5 weeks |
 | S2 | **Trust the reference.** Audit, floors, canaries, credibility card | audit data before training on it | finds A1 unaided; canary matrix of A5 reproduced; planted duplicates found | 3 weeks |
-| S3 | **Run a model.** Host protocol, locked environments, WSL2 hosts, rollout, shards, at-least-once queue with fencing, resume | test a model in its own environment | your DiT rollout survives a random kill with byte-identical scores; a Windows policy block is reported as an environment error | 5 weeks |
+| S3 | **Run a model.** Host protocol, locked environments, WSL2 hosts, rollout, shards, at-least-once queue with fencing, resume | test a model in its own environment | your VQ-VAE, or the DiT once trained, survives a random kill with byte-identical scores (changed in S0: no DiT checkpoint exists); a Windows policy block is reported as an environment error | 5 weeks |
 | S3m | **Clickable mock and first usability round** | know the explorer works before building it | G4 and G9 of 09 met by 4 of 5 participants | 2 weeks |
 | | **Stop and decide** (03): did it change a research decision? would a neighbour project take the rules? | | | |
 | S4 | **Studio v1.** Results explorer: verdict, scorecard, regimes, rollout, one case, evidence; notebook widgets | see and explore results | G5, G7, G8 in CI | 6 weeks |
@@ -64,7 +64,7 @@ The 20-week plan is kept. Each project now delivers an asset.
 
 ## 4. Decisions for you
 
-Revised on 2026-12-02. "Go with your recommendations" is a complete answer.
+Revised on 2026-12-02 and **accepted as recommended on 2026-12-03**. D6 is in effect: the repository is licensed Apache-2.0. D2 (install WSL2) and D8 (project your dataset to version 2) are actions on your machine and in your other repository, and are not done yet.
 
 | # | Decision | Recommendation | If you choose otherwise |
 | --- | --- | --- | --- |

@@ -89,6 +89,10 @@ A solver is a host like any other. Baselines, OOD references, twin runs and coar
 | **Prediction Set** | fingerprint | arrays, per-case status, timings, seeds, precision | host or user |
 | **Score table** | fingerprint + metric ids | one row per case, lead, variable, region, metric | scorer |
 | **Record** | run id, hash | everything above by reference, rules fired, environment, verification results | runner |
+| **Scenario** | id, version | a family of cases a solver can generate: generator, parameter ranges, quantities of interest, benchmark values | user (added in S0) |
+| **Plan** | id, version | one evaluation: task, model or none, protocol, overrides with written reasons | user (added in S0) |
+
+The card language for these objects, with every field and the rules that read it, is fixed in [spec/cards.md](../spec/cards.md). Real cards for six examples are in [cards/](../cards/). The YAML examples below predate S0 and show the idea; where they differ, the cards are the reference.
 
 **Why Task is separate.** Your Navier-Stokes data can be one-step (1 frame in, 1 out), FNO-style (10 in, 40 out), reconstruction, or a generative next-step. These are four tasks on one dataset. Without the object, the adapter hard-codes the choice and models stop being comparable.
 

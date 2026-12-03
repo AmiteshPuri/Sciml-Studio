@@ -1,0 +1,15 @@
+kind: task
+id: cylinder-rollout-velocity
+version: 1
+status: real
+title: Roll out the velocity from the first frame over 599 steps
+dataset: mgn-cylinder-flow@1
+mode: rollout
+inputs: {variables: [velocity, mesh_pos, node_type], history: 1}
+outputs: {variables: [velocity], horizon: 599, stride: 1}
+horizon_unit: frames
+initial_offsets: [0]
+truth_used: deterministic
+claim: emulates-solver
+split: test
+region: all

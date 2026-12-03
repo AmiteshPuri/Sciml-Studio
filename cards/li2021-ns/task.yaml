@@ -1,0 +1,18 @@
+kind: task
+id: li2021-10-to-40
+version: 1
+status: real
+title: The usual benchmark task, first 10 snapshots in, next 40 out
+dataset: li2021-ns-64@1
+mode: rollout
+inputs: {variables: [w], history: 10}
+outputs: {variables: [w], horizon: 40, stride: 1}
+horizon_unit: time
+initial_offsets: [0]
+truth_used: deterministic
+claim: solves-equation
+split: test
+region: all
+notes: >
+  The claim is solves-equation because the provider's convergence study supports it; until SES audits the
+  reference (credibility C1), rule R008 attaches a caveat to every accuracy number.

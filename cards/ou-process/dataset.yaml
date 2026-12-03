@@ -1,0 +1,48 @@
+kind: dataset
+id: ou-paths
+version: 1
+status: planned
+title: Ornstein-Uhlenbeck paths, 256 members per initial state
+source:
+  kind: generated
+  generator: ou-1d@1
+license: own
+support:
+  type: vector
+  vector: {dim: 1, components: [x]}
+time:
+  type: uniform
+  step: 0.01
+  count: 1001
+  origin: "t = 0 at the initial state"
+truth:
+  type: ensemble
+  members: 256
+  noise_stored: "yes: the standard normal draws xi of the exact transition, not Brownian increments"
+variables:
+  x: {quantity: state, unit: "1", role: state, derived_from: none}
+units_system: nondimensional
+observations: [full_state]
+inputs:
+  initial_state: true
+  parameters: none
+  coefficient: none
+  forcing: none
+  geometry: none
+  distribution: "x0 drawn from N(0, 0.5^2), wider than the stationary law N(0, 0.125), so early times test transients"
+physics:
+  equation: "dX = theta (mu - X) dt + sigma dW (Ito)"
+  parameters: {theta: 1.0, mu: 0.0, sigma: 0.5}
+  forcing: none
+  boundary: none
+  conventions: {calculus: Ito}
+cases:
+  unit: initial_condition
+  splits: {train: 64, val: 16, test: 16}
+  seeds: {train: 11, val: 12, test: 13}
+  split_rule: "independent seeds per split; members of one initial state never cross splits"
+regime_axes:
+  theta: {scale: log, values: [1.0]}
+lineage:
+  derived_from: none
+  transform: none

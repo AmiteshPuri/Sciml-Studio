@@ -1,0 +1,39 @@
+kind: reference
+id: ou-paths-audit
+version: 1
+status: planned
+title: The law is exact; only the finite ensemble adds error
+dataset: ou-paths@1
+semantics:
+  target: distribution
+  method_class: analytic
+  description: "marginal laws, autocovariance and transition density in closed form; paths drawn with the exact transition"
+solver:
+  name: "exact Gaussian transition (NumPy)"
+  method: "no discretisation error in law"
+  resolution: none
+  dt: 0.01
+  precision: float64
+  code: planned
+representation:
+  transform: identity
+floors:
+  operator: none
+  representation: none
+  resolution: none
+  predictability: none
+  precision: unknown
+  convention: none
+  sampling: unknown
+defects: none
+credibility:
+  level: exact
+  claimed: none
+  basis: "closed-form law; the paths are exact draws, so only the 256-member sample adds error"
+duplicates: {checked: false}
+unknowns:
+  floors.precision: "float64 against float32 rerun, to be measured at generation"
+  floors.sampling: "split-half null of each distributional metric over the 256 members, computed at generation"
+notes: >
+  floors.predictability is none because single paths are not predictable here; the law is. Strong (pathwise) error
+  is defined only against these draws of xi, which are not Brownian increments on a finer grid.

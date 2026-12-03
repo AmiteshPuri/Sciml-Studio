@@ -1,0 +1,15 @@
+kind: task
+id: ou-paths-from-x0
+version: 1
+status: planned
+title: Sample paths from an initial state; judged on their law, not path by path
+dataset: ou-paths@1
+mode: sample-paths
+inputs: {variables: [x], history: 1}
+outputs: {variables: [x], horizon: 1000, stride: 1}
+horizon_unit: time
+initial_offsets: [0]
+truth_used: ensemble
+claim: matches-statistics
+split: test
+region: all

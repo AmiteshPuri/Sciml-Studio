@@ -1,0 +1,42 @@
+kind: reference
+id: mgn-cylinder-flow-audit
+version: 1
+status: real
+title: What is known about the solver behind cylinder_flow
+dataset: mgn-cylinder-flow@1
+semantics:
+  target: instantaneous
+  method_class: direct-simulation
+  description: "COMSOL incompressible Navier-Stokes on a fixed triangle mesh per trajectory, adaptive internal steps, one output every 0.01"
+solver:
+  name: COMSOL
+  method: unknown
+  resolution: "1885 nodes on average"
+  dt: "adaptive internally, output every 0.01"
+  precision: unknown
+  code: "proprietary"
+representation:
+  transform: "identity: node values on the simulation mesh"
+floors:
+  operator: unknown
+  representation: none
+  resolution: unknown
+  predictability: unknown
+  precision: unknown
+  convention: unknown
+defects: none
+credibility:
+  level: C0
+  claimed: none
+  basis: "the solver is named, but the scheme, boundary values and Reynolds numbers are not stated, so C1 is not reached"
+duplicates: {checked: false}
+unknowns:
+  solver.method: "not stated in Pfaff et al. 2021"
+  solver.precision: "not stated"
+  floors.operator: "no audit without the equations' parameters"
+  floors.resolution: "no refinement data"
+  floors.predictability: "no twin runs"
+  floors.precision: "not stated"
+  floors.convention: "a second solver on the same cases is planned with the Schaefer-Turek scenario (S8)"
+sources:
+  semantics.description: "Pfaff et al. 2021, appendix A.1"

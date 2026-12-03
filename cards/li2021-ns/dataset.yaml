@@ -1,0 +1,69 @@
+kind: dataset
+id: li2021-ns-64
+version: 1
+status: real
+title: 2D Navier-Stokes vorticity after the recipe of Li et al. (2021), viscosity 1e-3, 64x64 (I-JEPA study)
+source:
+  kind: file
+  path: "studies:ijepa-pde/data/ns.h5"
+  format: hdf5
+  layout: "{split}/w[case, time, a, b], float32; the order of the two spatial axes is not stated"
+content:
+  sha256: a4d9398ccf31f1c7ef4e966f6672fca03d36fe8bc0f988bea1156bdd8bb168df
+  bytes: 167125376
+license: CC-BY-4.0
+support:
+  type: grid
+  grid:
+    shape: {a: 64, b: 64}
+    extent: {x: [0, 1], y: [0, 1]}
+    registration: node
+    periodic: [x, y]
+    axes: unknown
+time:
+  type: uniform
+  step: 1.0
+  count: 51
+  origin: "frame 0 is the initial vorticity w0"
+truth:
+  type: deterministic
+variables:
+  w: {quantity: vorticity_z, unit: "1", role: state, derived_from: none}
+units_system: nondimensional
+observations: [full_state]
+inputs:
+  initial_state: true
+  parameters: none
+  coefficient: none
+  forcing: "fixed, the same for every case"
+  geometry: none
+  distribution: "w0 ~ N(0, 7^(3/2) (-Laplacian + 49 I)^(-2.5)), Nyquist modes removed"
+physics:
+  equation: "w_t + u . grad(w) = nu Laplacian(w) + f,  -Laplacian(psi) = w"
+  parameters: {nu: 1.0e-3}
+  forcing: "f(x, y) = 0.1 (sin 2pi(x + y) + cos 2pi(x + y))"
+  boundary: periodic
+  conventions: {u: "d(psi)/dy", v: "-d(psi)/dx"}
+cases:
+  unit: trajectory
+  splits: {train: 100, test: 100}
+  seeds: "one seed (20213) for the whole generated set of 1200 runs"
+  split_rule: "the first 100 train and first 100 test runs of the Hub copy (rows 0-999 train, 1000-1199 test there); the study carves 20 validation trajectories out of train in code"
+regime_axes:
+  nu: {scale: log, values: [1.0e-3]}
+lineage:
+  derived_from: ["hf://datasets/PINNeAPPle-Labs/navier-stokes-2d-li2021-nu1e-3@v1.0.0.post1"]
+  transform: "shards train-00.npz and test-00.npz, copied as float32 into HDF5 by download_data.py"
+sources:
+  content.sha256: "measured on 2026-12-03"
+  support.grid.registration: "hub card: stored on the 64 x 64 grid x_i = i / 64"
+  time.step: "file attribute times = 0, 1, ..., 50"
+  inputs.distribution: "hub card; Li et al. 2021, appendix A.3.3"
+  physics.forcing: "hub card; Li et al. 2021, appendix A.3.3"
+  cases.seeds: "hub card, Provenance section"
+  cases.split_rule: "hub card; code: download_data.py; code: ijepa_analysis.py docstring"
+unknowns:
+  support.grid.axes: "neither the file nor the Hub card says which array axis is x; it decides the sign of u and v derived from w"
+notes: >
+  Not the original files of Li et al. 2021: the Hub copy was regenerated with another solver (see the reference card).
+  Published numbers on the original data, such as FNO-3D 0.0086 at this viscosity, were measured on other samples.

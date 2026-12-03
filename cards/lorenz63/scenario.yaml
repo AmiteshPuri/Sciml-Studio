@@ -1,0 +1,22 @@
+kind: scenario
+id: lorenz63
+version: 1
+status: planned
+title: Lorenz-63 trajectories on the attractor, generated on demand
+generator:
+  host: "SciPy solver host (planned)"
+  method: "solve_ivp with DOP853, rtol 1e-12, atol 1e-12, float64; dense output sampled every 0.01"
+  code: planned
+parameters:
+  sigma: {range: [10.0, 10.0], default: 10.0, scale: linear}
+  rho: {range: [28.0, 28.0], default: 28.0, scale: linear}
+  beta: {range: [2.6666666666666665, 2.6666666666666665], default: 2.6666666666666665, scale: linear}
+outputs: [x, y, z]
+qoi: [leading_lyapunov_exponent, mean_z, autocorrelation_of_x]
+benchmarks:
+  - {name: "leading Lyapunov exponent at sigma 10, rho 28, beta 8/3", value: 0.906, source: "dysts 1.0 reference spectra (docs/10, section 5)"}
+cost_estimate: "under a second per trajectory on one CPU core (to be measured)"
+produces: lorenz63-attractor
+notes: >
+  rho is fixed for now. A rho ladder for shift tests is chosen in S5, after checking that every rung is chaotic:
+  near rho = 24.74 the attractor coexists with stable fixed points.

@@ -1,0 +1,9 @@
+kind: protocol
+id: domain-cfd-mesh
+version: 1
+status: real
+title: Flows on unstructured meshes
+level: domain
+domain: cfd-mesh
+extends: [global@1]
+controls: [persistence]

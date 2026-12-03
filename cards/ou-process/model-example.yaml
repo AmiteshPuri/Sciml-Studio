@@ -1,0 +1,31 @@
+kind: model
+id: example-neural-sde-ou
+version: 1
+status: example
+title: Illustrative neural SDE that samples and accepts its noise (no such checkpoint exists)
+weights:
+  location: none
+  format: safetensors
+  loader: "safetensors with an architecture from a known package"
+code:
+  location: none
+  revision: none
+runtime:
+  framework: "pytorch with torchsde"
+  python: "3.12"
+  env: none
+signature:
+  inputs: {x: [1], noise: [1]}
+  outputs: {x: [1]}
+  dt: 0.01
+  resolution: none
+capabilities: [rollout, sample, noise_input]
+output_representation: samples
+normalisation: {owner: adapter}
+training:
+  dataset: ou-paths@1
+  split: train
+  support: {theta: [1.0, 1.0]}
+  seeds: 5
+licences: {code: own, weights: own}
+trust: {tier: T1, decided: none}

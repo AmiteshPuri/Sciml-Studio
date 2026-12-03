@@ -1,0 +1,9 @@
+kind: plan
+id: ou-pointwise-refused
+version: 1
+status: example
+title: Fixture that must be refused, pointwise error against an ensemble truth
+task: ou-paths-from-x0@1
+model: example-neural-sde-ou@1
+protocol: ou-pointwise-run@1
+expect: [APPLICABILITY]

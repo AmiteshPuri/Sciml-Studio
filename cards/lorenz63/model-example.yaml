@@ -1,0 +1,31 @@
+kind: model
+id: example-neural-ode-lorenz63
+version: 1
+status: example
+title: Illustrative neural ODE that exposes its vector field (no such checkpoint exists)
+weights:
+  location: none
+  format: safetensors
+  loader: "safetensors with an architecture from a known package"
+code:
+  location: none
+  revision: none
+runtime:
+  framework: "jax with diffrax"
+  python: "3.12"
+  env: none
+signature:
+  inputs: {x: [1], y: [1], z: [1], t: scalar}
+  outputs: {x: [1], y: [1], z: [1], vector_field: [3]}
+  dt: continuous
+  resolution: none
+capabilities: [rollout, vector_field, jacobian, continuous_time]
+output_representation: point
+normalisation: {owner: adapter}
+training:
+  dataset: lorenz63-attractor@1
+  split: train
+  support: {rho: [28.0, 28.0]}
+  seeds: 5
+licences: {code: own, weights: own}
+trust: {tier: T1, decided: none}

@@ -1,0 +1,50 @@
+kind: model
+id: vqvae-vit-physics
+version: 1
+status: real
+title: VQ-VAE with a ViT encoder, stage 1 of the tokenisation study
+weights:
+  location: "studies:spectral-patch-tokenization-1/outputs/vit_physics/checkpoints/vqvae/best.pt"
+  sha256: 09a5ec9acdba416a274433b56499a4b902b4afcdb8c770b216d9e8b5be74afcd
+  format: torch-zip
+  loader: weights_only
+code:
+  location: "studies:spectral-patch-tokenization-1 (models/, configs/base.yaml, configs/vit_physics.yaml)"
+  revision: unknown
+runtime:
+  framework: "pytorch 2.13"
+  python: "3.14 (conda base, where evidence A10 ran)"
+  env: unknown
+signature:
+  inputs: {velocity_u: [64, 64], velocity_v: [64, 64], vorticity: [64, 64]}
+  outputs: {velocity_u: [64, 64], velocity_v: [64, 64], vorticity: [64, 64]}
+  stacking: "one tensor [3, 64, 64], channels in the order above"
+  dt: none
+  resolution: 64
+capabilities: [predict, encode]
+output_representation: point
+normalisation: {owner: none, note: "trained and run on raw fields; only the stage-2 diffusion target is normalised"}
+training:
+  dataset: ns2d-kolmogorov-64@1
+  split: train
+  support: {nu: [1.0e-3, 1.0e-3]}
+  seeds: 1
+  epochs: 15
+licences: {code: own, weights: own}
+trust: {tier: T2, decided: unknown}
+results:
+  - {measure: "relative L2 of the three channels together, 192 test frames (16 trajectories x 12)", value: 0.480, evidence: "exp7.py, A10"}
+  - {measure: "relative L2 of vorticity against the stored reference, same frames", value: 0.502, evidence: A1}
+  - {measure: "relative L2 of vorticity against the projected reference", value: 0.400, evidence: A1}
+sources:
+  weights.sha256: "measured on 2026-12-03"
+  signature.inputs: "evidence exp7.py: channels stacked in this order"
+  normalisation.owner: "code: training/train_vqvae.py feeds raw x; datasets/datamodule.py does not scale"
+  training.epochs: "checkpoint field epoch = 15 (exp7.json)"
+unknowns:
+  code.revision: "the study repository's commit was not recorded with the checkpoint"
+  runtime.env: "no lock file; to be built in S3"
+  trust.decided: "no trust decision written yet"
+notes: >
+  The design docs used a DiT rollout of this pipeline as the example model, but only the VQ-VAE stage has a
+  checkpoint. The roadmap's S3 exit test is adjusted accordingly (spec/s0-findings.md).

@@ -1,5 +1,11 @@
 # SciML Studio: concept and system design
 
+## Update, 2026-12-03: S0 done
+
+Decisions D1 to D11 were accepted as recommended. S0, the paper prototype, is done and its exit test passed: the card language is in [spec/cards.md](../spec/cards.md), 51 cards for six examples are in [cards/](../cards/), and what writing them changed and found is in [spec/s0-findings.md](../spec/s0-findings.md). The repository is licensed Apache-2.0.
+
+---
+
 ## Update, 2026-12-02
 
 The goal widened: one testing ground for everyone, for every kind of AI-for-science model (neural ODEs, SDEs, PDE operators, CFD surrogates, chaotic systems), with the experience of testing and reading results at the centre. Four new documents answer that:

@@ -1,0 +1,70 @@
+kind: dataset
+id: pdebench-darcy-b1-64
+version: 1
+status: real
+title: PDEBench 2D Darcy flow, forcing beta = 1, subsampled to 64x64 (I-JEPA study)
+source:
+  kind: file
+  path: "studies:ijepa-pde/data/darcy.h5"
+  format: hdf5
+  layout: "{split}/{a, u}[case, 1, i, j], float32; 128x128 cell values reshaped row-major, orientation not recorded"
+content:
+  sha256: 93daddeae2caa506ed3b42350b38731ce67410808dd7bd733cb8b8c87d6a2cba
+  bytes: 65545056
+license: CC-BY-4.0
+support:
+  type: grid
+  grid:
+    shape: {i: 64, j: 64}
+    extent: {x: [0, 1], y: [0, 1]}
+    registration: offset
+    offset: "values at the centres of every second 128x128 cell: x = (2i + 0.5) / 128 = (i + 0.25) / 64, a quarter of a coarse cell from 64x64 cell centres"
+    periodic: none
+    axes: unknown
+time:
+  type: steady
+truth:
+  type: deterministic
+variables:
+  a: {quantity: diffusion_coefficient, unit: "1", role: coefficient, derived_from: none}
+  u: {quantity: pressure, unit: "1", role: solution, derived_from: none}
+units_system: nondimensional
+observations: [full_state]
+inputs:
+  initial_state: false
+  parameters: none
+  coefficient: "a(x), piecewise constant with values 0.1 and 1.0"
+  forcing: "fixed, beta = 1.0"
+  geometry: none
+  distribution: unknown
+physics:
+  equation: "-div(a grad u) = beta on (0, 1)^2"
+  parameters: {beta: 1.0}
+  forcing: "constant beta = 1.0"
+  boundary: "u = 0 on all four walls"
+  conventions: none
+cases:
+  unit: parameter_draw
+  splits: {train: 1800, test: 200}
+  seeds: unknown
+  split_rule: "first 1800 rows of one Parquet file train, next 200 test; the study holds out 200 training fields for validation in code"
+regime_axes:
+  beta: {scale: log, values: [1.0]}
+lineage:
+  derived_from: ["hf://datasets/Nionio/PDEBench_2D_DarcyFlow_beta1.0 (data/train-00000-of-00003.parquet, row groups 0 and 1)", "doi:10.18419/darus-2986 (PDEBench, 2D_DarcyFlow_beta1.0)"]
+  transform: "first 2000 samples; every second cell in each direction of the 128x128 grid, no averaging"
+sources:
+  content.sha256: "measured on 2026-12-03"
+  support.grid.registration: "inferred: the Hub copy stores CellData (feature names); download_data.py takes [::2, ::2]"
+  inputs.coefficient: "code: download_data.py docstring"
+  physics.equation: "evidence B6 (PDEBench Darcy is time-marched toward this steady state)"
+  physics.boundary: "code comment in download_data.py: u is about 0 on all four walls"
+  cases.split_rule: "code: download_data.py; code: ijepa_analysis.py docstring"
+  lineage.derived_from: "file attribute source; Hub card of the copy"
+unknowns:
+  support.grid.axes: "the reshape is row-major on a 128x128 grid, but which axis is x is not recorded"
+  inputs.distribution: "the law of a(x) in PDEBench was not read"
+  cases.seeds: "not in the file or the Hub copy"
+notes: >
+  The Hub revision is not pinned by download_data.py (the Navier-Stokes download is pinned), so the copy could change
+  under the same name. The coordinates of the original PDEBench file are not carried by the copy.

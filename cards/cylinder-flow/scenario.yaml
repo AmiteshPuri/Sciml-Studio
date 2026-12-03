@@ -1,0 +1,25 @@
+kind: scenario
+id: schaefer-turek-2d
+version: 1
+status: planned
+title: DFG benchmark channel with a cylinder, for the simulation lab in S8
+generator:
+  host: "OpenFOAM or SU2 in WSL2, through the separate GPL adapter package"
+  method: "incompressible, laminar, two-dimensional"
+  code: planned
+geometry: "channel 2.2 x 0.41, cylinder of diameter 0.1 centred at (0.2, 0.2), nu = 1e-3, rho = 1, parabolic inflow"
+parameters:
+  re: {range: [20.0, 200.0], default: 100.0, scale: linear, unit: "1", note: "mean inflow velocity times diameter over nu; the real wake turns three-dimensional near Re 190, so results above it are two-dimensional idealisations"}
+outputs: [velocity, pressure]
+qoi: [drag_coefficient, lift_coefficient, pressure_difference, strouhal_number]
+benchmarks:
+  - {name: "2D-1, Re 20, steady: drag coefficient", value: 5.57953523384, source: "featflow benchmark page (docs/10, section 5)"}
+  - {name: "2D-1, Re 20, steady: lift coefficient", value: 0.010618948146, source: "featflow benchmark page (docs/10, section 5)"}
+  - {name: "2D-1, Re 20, steady: pressure difference", value: 0.11752016697, source: "featflow benchmark page (docs/10, section 5)"}
+  - {name: "2D-2, Re 100, periodic: maximum drag, maximum lift, Strouhal number", value: unknown, source: "to be read from the same page in S8"}
+cost_estimate: unknown
+produces: schaefer-turek-2d-cases
+sources:
+  geometry: "Schaefer and Turek (1996), DFG benchmark definition, as on the featflow benchmark pages"
+unknowns:
+  cost_estimate: "measured at the first run in S8"

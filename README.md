@@ -6,7 +6,7 @@ You bring a model (yours, someone else's or a public checkpoint), or only its st
 
 ## Status
 
-**Design phase. No code yet.** Building starts after the open decisions in [docs/08-roadmap.md](docs/08-roadmap.md) are settled.
+**Design done. S0 done on 2026-12-03.** Decisions D1 to D11 are accepted. S0, the paper prototype of the card language, passed its exit test ([spec/s0-findings.md](spec/s0-findings.md)). No product code yet: S1, scoring a stored prediction file, is next.
 
 ## Read this first
 
@@ -25,9 +25,21 @@ You bring a model (yours, someone else's or a public checkpoint), or only its st
 | [docs/10-all-domains.md](docs/10-all-domains.md) | One contract from neural ODEs and SDEs to CFD on meshes |
 | [docs/11-build-with.md](docs/11-build-with.md) | PhysicsNeMo, OpenFOAM, Hugging Face, FAISS: build with them, not on them |
 | [docs/12-maps.md](docs/12-maps.md) | Mind map, decision graph, system and journey |
+| [spec/cards.md](spec/cards.md) | The card language: seven kinds, values, unknowns, provenance |
+| [spec/s0-findings.md](spec/s0-findings.md) | What writing 51 real cards changed, and what they found in the data |
+| [cards/](cards/) | Cards for six examples: three study datasets, Lorenz-63, an Ornstein-Uhlenbeck process, cylinder flow |
 
 `docs/overview.html` is a one-page visual summary with the mind map and graphs; open it in a browser (the diagrams load Mermaid from a CDN). `docs/evidence/` holds the scripts and registry snapshots behind the numbers.
 
+## Check the cards
+
+```
+python tools/s0_check.py --write   # exit test, writes spec/s0-coverage.md
+python tools/s0_mutations.py       # plants known errors; the checker must catch each
+```
+
+Python 3.10 or newer with PyYAML.
+
 ## Licence
 
-Not chosen yet (decision D6). Until a licence file is added, the default copyright rules apply.
+Apache-2.0, see [LICENSE](LICENSE). Adapters that link GPL code, such as an OpenFOAM adapter, will be separate packages under their own licence (decision D6).

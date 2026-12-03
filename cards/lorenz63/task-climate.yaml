@@ -1,0 +1,15 @@
+kind: task
+id: lorenz63-climate
+version: 1
+status: planned
+title: Long-run statistics of free runs, the same data read as a statistical truth
+dataset: lorenz63-attractor@1
+mode: statistics
+inputs: {variables: [x, y, z], history: 1}
+outputs: {variables: [x, y, z], horizon: 10000, stride: 1}
+horizon_unit: lyapunov_times
+initial_offsets: [0]
+truth_used: statistical
+claim: matches-statistics
+split: test
+region: all

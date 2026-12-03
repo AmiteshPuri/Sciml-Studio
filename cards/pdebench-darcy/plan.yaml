@@ -1,0 +1,8 @@
+kind: plan
+id: darcy-bring-predictions
+version: 1
+status: real
+title: Score stored predictions of any coefficient-to-solution model
+task: darcy-a-to-u@1
+model: none
+protocol: darcy-a-to-u-run@1
