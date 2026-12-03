@@ -1,0 +1,60 @@
+# Every rule of docs/05-science-rules.md: id, severity and text. tests/test_spec.py checks the two agree.
+version: "0.1"
+rules:
+  R001: {severity: block, text: "Coordinates and registration (node, cell, offset) declared", why: "one pixel = 43% error (A5); half a cell = 1.3%"}
+  R002: {severity: caveat, text: "Units or an explicit 'nondimensional' for every variable", why: "physics diagnostics need them"}
+  R003: {severity: block, text: "Operator floor measured for every residual-type diagnostic", why: "without it the value means nothing (A1)"}
+  R004: {severity: block, text: "Spectral metrics restricted to the resolved band, k = 0 excluded, binning declared", why: "A5"}
+  R005: {severity: block, text: "No duplicate or near-duplicate cases across splits, checked **per variable**", why: "B1, and B2 where only some channels leak"}
+  R006: {severity: block, text: "Splits are by case", why: "A7"}
+  R007: {severity: block, text: "Target semantics declared (instantaneous, filtered, averaged; DNS, LES, RANS) and equal on both sides", why: "brief, section 12"}
+  R008: {severity: caveat, text: "Reference level C2 or better for accuracy claims", why: "A1, B6"}
+  R009: {severity: caveat, text: "Task states its claim: emulates this solver, or solves this equation", why: "A2, B12"}
+  R010: {severity: block, text: "Derived variables use one declared operator for reference and prediction", why: "convention errors"}
+  R011: {severity: caveat, text: "Steady references show convergence to steady state", why: "B6"}
+  T001: {severity: block, text: "Model time step equals task stride times data step", why: "silent wrong dynamics"}
+  T002: {severity: block, text: "Exactly one owner of normalisation", why: "double or missing scaling"}
+  T003: {severity: caveat, text: "Inference resolution equals training resolution, otherwise labelled 'resolution shift'", why: "B11"}
+  T004: {severity: block, text: "Capability requested by the protocol is declared by the model", why: "no fake uncertainty"}
+  T005: {severity: caveat, text: "Training lineage known. If unknown, OOD labels read 'unknown'", why: "principle 6"}
+  T006: {severity: block, text: "Evaluation cases not in the training lineage for any claim of generalisation", why: "B1, Walrus on The Well"}
+  T007: {severity: caveat, text: "Licences of code, weights and data known and compatible with the stated use", why: "catalogue"}
+  T008: {severity: caveat, text: "A claim about an *architecture* needs several training seeds. One checkpoint supports a claim about that checkpoint", why: "B14"}
+  S001: {severity: info, text: "Smallest detectable difference printed before running", why: "A7"}
+  S002: {severity: block, text: "Comparisons pair the same cases, task, reference and metric ids", why: "A6, A7"}
+  S003: {severity: caveat, text: "Fewer than 20 cases in a cell: show the points, no interval", why: "bootstrap unreliable"}
+  S004: {severity: caveat, text: "More than one comparison: adjusted intervals", why: "multiplicity"}
+  S005: {severity: block, text: "Frames, pixels, windows or samples never counted as independent", why: "A7"}
+  S006: {severity: caveat, text: "Pointwise metrics beyond the predictable horizon are marked", why: "A3"}
+  S007: {severity: block, text: "Diverged cases stay in the denominator", why: "survivorship"}
+  S008: {severity: info, text: "Test-set ledger count shown", why: "adaptive reuse"}
+  S009: {severity: caveat, text: "'No significant difference' is not equivalence. Use a margin", why: "2610.23700"}
+  S010: {severity: block, text: "Exactly one primary endpoint, fixed before the test split is scored", why: "your `improvement_plan.md`"}
+  U001: {severity: block, text: "Calibration unit is the case, and calibration cases are disjoint from training and test", why: "exchangeability"}
+  U002: {severity: caveat, text: "Coverage transfers only to the regime it was calibrated on", why: "shift"}
+  U003: {severity: block, text: "Coverage target named: pooled pixels, field fraction per case, or simultaneous", why: "A8"}
+  U004: {severity: block, text: "n at least ceil(1/alpha) - 1 calibration cases (9 for 90%, 19 for 95%)", why: "finite threshold"}
+  U005: {severity: info, text: "Realised-coverage range from Beta(k, n+1-k) shown next to the nominal level", why: "A8"}
+  U006: {severity: caveat, text: "Sample-quantile intervals corrected for ensemble size, or replaced by t or fair scores", why: "A9"}
+  U007: {severity: caveat, text: "A calibration at one lead is not used at another", why: "B15"}
+  U008: {severity: block, text: "Uncertainty unavailable is shown as unavailable", why: "principle 6"}
+  U010: {severity: block, text: "The scale model that normalises residuals is fitted on data disjoint from calibration", why: "exchangeability"}
+  U009: {severity: caveat, text: "MC dropout verified to be stochastic at inference (two passes differ)", why: "it silently returns zero in eval mode"}
+  P001: {severity: block, text: "Divergence only on directly predicted velocity", why: "A1, A5"}
+  P002: {severity: block, text: "Conservation only for closed systems, otherwise a budget with forcing, dissipation and boundary flux", why: "forced flows"}
+  P003: {severity: caveat, text: "Residual time stencil stated, with its floor", why: "0.0066 to 0.19 on the same data (A1)"}
+  P004: {severity: caveat, text: "Small residual is never reported as accuracy", why: "A5, B13"}
+  P005: {severity: block, text: "Non-periodic spectra need a window or a non-Fourier basis, declared", why: "leakage"}
+  P006: {severity: caveat, text: "Interior and boundary errors reported separately for wall-bounded flow", why: "averages hide walls"}
+  P007: {severity: caveat, text: "Metamorphic check admitted only if the symmetry holds for the equation, forcing, boundaries **and** data law, with tolerance above the floor", why: "your `verify_physics.py`; 2606.17529"}
+  O001: {severity: block, text: "Parameter shifts use generated or retrieved references, never edited arrays", why: "brief, section 04"}
+  O002: {severity: block, text: "The reference is re-verified at each shifted regime", why: "floor grows from 2% to 44% across viscosity (A2)"}
+  O003: {severity: block, text: "A degradation ratio is shown with at least one model-free control at the same shift", why: "A4"}
+  O004: {severity: caveat, text: "Label is a relation: inside support, interpolation gap, extrapolation with distance, or unknown", why: "principle 4"}
+  O005: {severity: info, text: "Absolute errors shown beside ratios", why: "denominators change"}
+  O006: {severity: block, text: "Detection performance and prediction performance reported separately", why: "brief, section 07"}
+  K001: {severity: block, text: "A speed-up names the solver, its resolution, its error, the hardware and whether training cost is included", why: "B8"}
+  K002: {severity: caveat, text: "Accuracy matched, or runtime matched, stated", why: "2407.07218, 2605.15399"}
+  X001: {severity: block, text: "Loader allowed for the trust tier", why: "C9, C10"}
+  X002: {severity: block, text: "Hash of weights and code unchanged since the trust decision", why: "tampering"}
+  M001: {severity: block, text: "Every metric's needs (truth, support, output, capability, time, band) are met by the task, the data and the model", why: "docs/10, section 1"}

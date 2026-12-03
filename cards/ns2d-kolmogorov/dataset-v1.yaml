@@ -8,6 +8,8 @@ source:
   path: "studies:spectral-patch-tokenization-1/data/dataset.h5"
   format: hdf5
   layout: "{split}/{variable}[case, time, y, x], float32, gzip chunks of one frame"
+  key: "{split}/{variable}"
+  dims: [case, time, y, x]
   sidecars: [metadata.json, summary_statistics.csv]
 content:
   sha256: af836b26f3cc0f2528abdb774d3da3d350844c09c0395d37f9753013a013a4d6

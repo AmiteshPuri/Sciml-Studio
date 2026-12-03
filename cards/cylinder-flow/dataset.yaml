@@ -9,6 +9,8 @@ source:
   revision: unknown
   format: unknown
   layout: "per trajectory: cells [M, 3], mesh_pos [N, 2], node_type [N, 1], velocity [T, N, 2], pressure [T, N, 1]"
+  key: unknown
+  dims: unknown
 content:
   sha256: unknown
 license: unknown
@@ -70,6 +72,8 @@ sources:
 unknowns:
   source.uri: "several copies exist with different licences; one must be chosen and pinned (docs/07)"
   source.revision: "follows from source.uri"
+  source.key: "follows from source.uri"
+  source.dims: "meshes differ per trajectory; follows from the copy chosen"
   source.format: "TFRecord in the original release; depends on the copy"
   content.sha256: "not downloaded"
   license: "Apache-2.0, MIT or other depending on the copy"

@@ -6,7 +6,7 @@ S0, the paper prototype, done on 2026-12-03. The goal was to argue about the car
 
 **The exit test passed.** 51 cards: 1,144 fields apply, 975 have a value, 56 are `unknown`, 113 are `none`, none is missing ([s0-coverage.md](s0-coverage.md)).
 
-- **The checker is not vacuous.** `tools/s0_mutations.py` plants eight known errors one at a time: a missing field, a wrong allowed value, a broken reference, a status claim stronger than its target, a time-step mismatch (T001), a block defect without an override, a time metric on a steady problem, and a fixture refused for the wrong reason. The checker catches all eight and passes the unmodified cards.
+- **The checker is not vacuous.** `tools/s0_mutations.py` (since S1: `tests/test_cards.py`) plants eight known errors one at a time: a missing field, a wrong allowed value, a broken reference, a status claim stronger than its target, a time-step mismatch (T001), a block defect without an override, a time metric on a steady problem, and a fixture refused for the wrong reason. The checker catches all eight and passes the unmodified cards.
 - **Rule readiness.** 39 rules of [05](../docs/05-science-rules.md) read card fields. Over the six examples, 179 rule-example pairs have every input they read, 34 hit an `unknown` and would report that they cannot decide, and 21 do not apply.
 - **Two plans are refused for the right reason.** Pointwise error against the ensemble truth of an SDE (metric applicability), and pressure asked of a model that predicts only velocity (T004).
 
@@ -51,7 +51,7 @@ Only 43 of 720 filled values carry a source (6%). Written by hand, sources went 
 
 ## 5. Changes to the roadmap
 
-- **S1** starts from this language: Pydantic models generated from [fields.yaml](fields.yaml), `tools/s0_check.py` grows into `ses check`, and the mutation test becomes the two-fixture rule of [05](../docs/05-science-rules.md).
+- **S1** starts from this language. As built: [fields.yaml](../src/ses/spec/fields.yaml) drives validation directly instead of generated Pydantic models (decision D5 amended, [13](../docs/13-s1-score-a-file.md)), `tools/s0_check.py` grew into `ses cards` and `ses check`, and the mutation test became the two-fixture rule of [05](../docs/05-science-rules.md).
 - **S1** adds automatic provenance to `ses data add` (section 3).
 - **S3** exit test: the VQ-VAE (or the DiT once trained) survives a random kill with byte-identical scores.
 - **Before S8**: choose and pin one copy of `cylinder_flow`; copies differ in licence.

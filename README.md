@@ -6,7 +6,7 @@ You bring a model (yours, someone else's or a public checkpoint), or only its st
 
 ## Status
 
-**Design done. S0 done on 2026-12-03.** Decisions D1 to D11 are accepted. S0, the paper prototype of the card language, passed its exit test ([spec/s0-findings.md](spec/s0-findings.md)). No product code yet: S1, scoring a stored prediction file, is next.
+**S1 in progress.** Decisions D1 to D11 are accepted. S0, the card language, passed its exit test ([spec/s0-findings.md](spec/s0-findings.md)). S1, scoring a stored prediction file, is built and tested; one exit test, reproducing a public prediction file, is open ([docs/13-s1-score-a-file.md](docs/13-s1-score-a-file.md)). No model is run yet: that is S3.
 
 ## Read this first
 
@@ -25,20 +25,28 @@ You bring a model (yours, someone else's or a public checkpoint), or only its st
 | [docs/10-all-domains.md](docs/10-all-domains.md) | One contract from neural ODEs and SDEs to CFD on meshes |
 | [docs/11-build-with.md](docs/11-build-with.md) | PhysicsNeMo, OpenFOAM, Hugging Face, FAISS: build with them, not on them |
 | [docs/12-maps.md](docs/12-maps.md) | Mind map, decision graph, system and journey |
+| [docs/13-s1-score-a-file.md](docs/13-s1-score-a-file.md) | S1: what the code does, what it reproduced, what remains |
 | [spec/cards.md](spec/cards.md) | The card language: seven kinds, values, unknowns, provenance |
 | [spec/s0-findings.md](spec/s0-findings.md) | What writing 51 real cards changed, and what they found in the data |
 | [cards/](cards/) | Cards for six examples: three study datasets, Lorenz-63, an Ornstein-Uhlenbeck process, cylinder flow |
 
 `docs/overview.html` is a one-page visual summary with the mind map and graphs; open it in a browser (the diagrams load Mermaid from a CDN). `docs/evidence/` holds the scripts and registry snapshots behind the numbers.
 
-## Check the cards
+## Use it
+
+Python 3.10 or newer with NumPy, h5py, PyYAML and OmegaConf; pyarrow for Parquet tables. From the repository:
 
 ```
-python tools/s0_check.py --write   # exit test, writes spec/s0-coverage.md
-python tools/s0_mutations.py       # plants known errors; the checker must catch each
+pip install -e .                      # or set PYTHONPATH=src
+ses selftest                          # known-answer checks
+ses quick preds.npz ref.h5           # score a file, no cards
+ses check li2021-bring-predictions@1  # rules only, cards in ./cards
+ses score preds.npz --plan li2021-bring-predictions@1
+ses cards                             # validate every card
+pytest                                # 67 tests; set SES_ROOT_STUDIES to include the study-data reproductions
 ```
 
-Python 3.10 or newer with PyYAML.
+Each run writes `runs/<run_id>/` with a manifest, logs, per-case score tables and a self-contained HTML report.
 
 ## Licence
 

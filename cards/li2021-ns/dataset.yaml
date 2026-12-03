@@ -8,6 +8,8 @@ source:
   path: "studies:ijepa-pde/data/ns.h5"
   format: hdf5
   layout: "{split}/w[case, time, a, b], float32; the order of the two spatial axes is not stated"
+  key: "{split}/{variable}"
+  dims: [case, time, a, b]
 content:
   sha256: a4d9398ccf31f1c7ef4e966f6672fca03d36fe8bc0f988bea1156bdd8bb168df
   bytes: 167125376

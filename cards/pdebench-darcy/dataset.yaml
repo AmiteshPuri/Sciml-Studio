@@ -8,6 +8,8 @@ source:
   path: "studies:ijepa-pde/data/darcy.h5"
   format: hdf5
   layout: "{split}/{a, u}[case, 1, i, j], float32; 128x128 cell values reshaped row-major, orientation not recorded"
+  key: "{split}/{variable}"
+  dims: [case, channel, i, j]
 content:
   sha256: 93daddeae2caa506ed3b42350b38731ce67410808dd7bd733cb8b8c87d6a2cba
   bytes: 65545056

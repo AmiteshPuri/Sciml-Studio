@@ -1,5 +1,9 @@
 # SciML Studio: concept and system design
 
+## Update, 2026-12-03: S1 built
+
+S1 is built and tested: `ses quick`, `ses score`, `ses check`, `ses cards`, `ses selftest`, with 67 tests. It reproduces evidence A1 on your data to 1e-9 with the product code. One exit test is open, reproducing a public prediction file. See [13](13-s1-score-a-file.md).
+
 ## Update, 2026-12-03: S0 done
 
 Decisions D1 to D11 were accepted as recommended. S0, the paper prototype, is done and its exit test passed: the card language is in [spec/cards.md](../spec/cards.md), 51 cards for six examples are in [cards/](../cards/), and what writing them changed and found is in [spec/s0-findings.md](../spec/s0-findings.md). The repository is licensed Apache-2.0.

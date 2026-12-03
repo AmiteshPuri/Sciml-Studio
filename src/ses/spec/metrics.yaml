@@ -4,6 +4,8 @@
 # needs.support   supports it is defined on
 # needs.capability  model capabilities it calls
 # needs.time      true when it needs a time axis
+# needs.band      true when it needs the resolved band of the reference card (rule R004)
+# needs.periodic  true when it needs periodic axes, or a declared window (rule P005)
 # Definitions of the @1 metrics of docs/05 section 4 are not repeated here.
 
 version: "0.1"
@@ -11,8 +13,9 @@ version: "0.1"
 metrics:
   rel_l2@1:              {family: pointwise, needs: {truth: [deterministic]}, defined_in: "docs/05, section 4"}
   vrmse@1:               {family: pointwise, needs: {truth: [deterministic]}, defined_in: "docs/05, section 4"}
+  rmse@1:                {family: pointwise, needs: {truth: [deterministic]}, defined_in: "sqrt(mean_x w e^2) per (case, variable, lead), no normalisation (new in S1)"}
   worst_case@1:          {family: pointwise, needs: {truth: [deterministic]}, defined_in: "docs/05, section 4"}
-  spectrum_log_error@2:  {family: statistical, needs: {support: [grid]}, defined_in: "docs/05, section 4"}
+  spectrum_log_error@2:  {family: statistical, needs: {support: [grid], band: true, periodic: true}, defined_in: "docs/05, section 4"}
   valid_time@1:          {family: trajectory, needs: {truth: [deterministic], time: true}, defined_in: "docs/05, section 4"}
   fail_rate@1:           {family: trajectory, needs: {time: true}, defined_in: "docs/05, section 4"}
   residual_over_floor@1: {family: physics, needs: {}, defined_in: "docs/05, section 4"}

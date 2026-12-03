@@ -29,6 +29,8 @@ kinds:
     - {path: source.generator, when: "source.kind == generated"}
     - {path: source.format, when: "status == real", enum: [hdf5, zarr, npz, parquet, tfrecord, netcdf, vtk, csv, other]}
     - {path: source.layout, when: "status == real", rules: [R001]}
+    - {path: source.key, when: "status == real", rules: [R001]}
+    - {path: source.dims, when: "status == real", rules: [R001]}
     - {path: content.sha256, when: "status == real"}
     - {path: license, rules: [T007]}
     - {path: support.type, concrete: true, q: Q1, enum: [vector, grid, mesh, points, graph]}

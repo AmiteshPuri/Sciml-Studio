@@ -9,7 +9,7 @@ Revised on 2026-12-02 for the wider goal: every kind of AI-for-science model, a 
 | # | Slice | You can then | Exit test | Size |
 | --- | --- | --- | --- | --- |
 | S0 | **Paper prototype.** Cards for your three datasets, one ODE system, one SDE and the cylinder case; tasks; one protocol per domain. **Done on 2026-12-03, exit test passed** ([findings](../spec/s0-findings.md)) | argue about the language while it is cheap | every field of [10](10-all-domains.md) filled or marked unknown for all six examples | 1 to 2 weeks |
-| S1 | **Score a file.** Contracts for grid and vector supports, readers, metrics with ids, per-case tables, paired statistics, first rules, `ses quick`, HTML report | judge any stored prediction, PDE or ODE | reproduces a public prediction file; known-answer tests of grid and ODE packs pass; a pixel-level split is blocked | 5 weeks |
+| S1 | **Score a file.** **Built 2026-12-03; two of three exit tests pass, see [13](13-s1-score-a-file.md).** Contracts for grid and vector supports, readers, metrics with ids, per-case tables, paired statistics, first rules, `ses quick`, HTML report | judge any stored prediction, PDE or ODE | reproduces a public prediction file; known-answer tests of grid and ODE packs pass; a pixel-level split is blocked | 5 weeks |
 | S2 | **Trust the reference.** Audit, floors, canaries, credibility card | audit data before training on it | finds A1 unaided; canary matrix of A5 reproduced; planted duplicates found | 3 weeks |
 | S3 | **Run a model.** Host protocol, locked environments, WSL2 hosts, rollout, shards, at-least-once queue with fencing, resume | test a model in its own environment | your VQ-VAE, or the DiT once trained, survives a random kill with byte-identical scores (changed in S0: no DiT checkpoint exists); a Windows policy block is reported as an environment error | 5 weeks |
 | S3m | **Clickable mock and first usability round** | know the explorer works before building it | G4 and G9 of 09 met by 4 of 5 participants | 2 weeks |
@@ -72,7 +72,7 @@ Revised on 2026-12-02 and **accepted as recommended on 2026-12-03**. D6 is in ef
 | D2 | Where compute runs | Install WSL2 now. Hosts run there by default; the core stays native and cross-platform | Native only: on 2026-12-02 Windows blocked torch in both of your environments and a fresh NumPy (C17) |
 | D3 | Domain order | Grid PDEs and ODEs first, then SDEs and chaos, then CFD on meshes | CFD first means OpenFOAM, meshes and 3D viewers before anything works |
 | D4 | Interface | CLI and report first, then a React and TypeScript Studio after a usability round; no Streamlit | Streamlit or Gradio first is faster to start and cannot do linked views and playback well |
-| D5 | Configuration | OmegaConf for layers, Pydantic for validation | OmegaConf alone loses typed errors |
+| D5 | Configuration | OmegaConf for layers, Pydantic for validation. Amended in S1: cards are validated by the field list itself, not by Pydantic ([13](13-s1-score-a-file.md), section 4) | OmegaConf alone loses typed errors |
 | D6 | Licence | Apache-2.0 for the core; GPL adapters in separate packages | Without a licence the public repository is not reusable by anyone |
 | D7 | Tests | pytest inside, `ses selftest` for users | One smoke test fits a study, not a library with plugins |
 | D8 | Your dataset | Project it to version 2 before training on it again | Keep version 1 for old results and mark it |

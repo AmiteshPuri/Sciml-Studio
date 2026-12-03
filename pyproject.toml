@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sciml-studio"
+version = "0.1.0.dev0"
+description = "A testing ground for machine-learning models of physical systems"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6",
+    "omegaconf>=2.3",
+    "h5py>=3.8",
+]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=14"]
+test = ["pytest>=8", "scipy>=1.11"]
+
+[project.scripts]
+ses = "ses.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ses = ["spec/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "data: needs the study datasets; set SES_ROOT_STUDIES to the folder that holds them",
+]

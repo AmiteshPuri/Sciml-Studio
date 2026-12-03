@@ -6,7 +6,10 @@ title: Rollout accuracy for stored predictions on the regenerated Li et al. data
 level: run
 domain: grid-pde
 extends: [global@1, domain-grid-pde@1]
-metrics: [rel_l2@1, valid_time@1, spectrum_log_error@2, worst_case@1]
+metrics: [rel_l2@1, valid_time@1, worst_case@1]
 uq: none
 primary: {metric: rel_l2@1, variable: w, lead: 40, region: all}
 accept: none
+notes: >
+  No spectral metric until the reference card declares the resolved band: rule R004 blocks spectra without it,
+  and S1's rule engine did exactly that to the first version of this protocol.

@@ -1,6 +1,6 @@
 # Card language 0.1
 
-Status: written in S0, the paper prototype, on 2026-12-03. Cards are the text part of the narrow waist ([04](../docs/04-system-design.md), section 3). This page says how they are written. [fields.yaml](fields.yaml) lists every field, when it applies and which rules read it; [metrics.yaml](metrics.yaml) lists the metric ids with what each needs; [s0-findings.md](s0-findings.md) says what writing real cards changed; [s0-coverage.md](s0-coverage.md) is the generated report of the exit test.
+Status: written in S0, the paper prototype, on 2026-12-03. Cards are the text part of the narrow waist ([04](../docs/04-system-design.md), section 3). This page says how they are written. [fields.yaml](../src/ses/spec/fields.yaml) lists every field, when it applies and which rules read it; [metrics.yaml](../src/ses/spec/metrics.yaml) lists the metric ids with what each needs; [rules.yaml](../src/ses/spec/rules.yaml) lists every rule; [s0-findings.md](s0-findings.md) says what writing real cards changed; [s0-coverage.md](s0-coverage.md) is the generated report of the exit test.
 
 ## 1. Seven kinds
 
@@ -53,8 +53,10 @@ A run-level protocol lists the levels it `extends`, in order. Maps merge by key,
 ## 7. Checking
 
 ```
-python tools/s0_check.py --write     # checks cards/, writes spec/s0-coverage.md, exit code 0 when the exit test passes
-python tools/s0_mutations.py         # plants eight known errors; the checker must catch each one
+ses cards                            # validates every card in ./cards
+ses check PLAN                       # runs the rules on one plan
+python tools/s0_check.py --write     # the S0 exit test and spec/s0-coverage.md
+pytest tests/test_cards.py           # the planted-error test of S0
 ```
 
-Python 3.10 or newer with PyYAML. The checker also previews six rules on every plan (T001, T003, T004, S010, R008, block-severity defects) and refuses metrics whose needs do not match the task, the data or the model. These previews test that the cards carry what the rules need. The rule engine itself is S1.
+Since S1 the field list lives in the package (`src/ses/spec/`), and the rules run in the rule engine of `ses check` ([13](../docs/13-s1-score-a-file.md)).

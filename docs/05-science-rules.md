@@ -129,6 +129,12 @@ Modelled on NASA-STD-7009B and PCMM ideas, reduced to what one researcher can do
 | X001 | block | Loader allowed for the trust tier | C9, C10 |
 | X002 | block | Hash of weights and code unchanged since the trust decision | tampering |
 
+### Metrics
+
+| Id | Severity | Rule | Why |
+| --- | --- | --- | --- |
+| M001 | block | Every metric's needs (truth, support, output, capability, time, band) are met by the task, the data and the model | docs/10, section 1 |
+
 ## 3. Canaries
 
 **Definition.** A canary is a predictor built from the reference by a known defect. Before any model is scored, the protocol is run on all canaries. The output is a matrix (defect by metric) with three states: *seen*, *missed*, *wrong order* (the metric ranks this canary better than a worse one).
