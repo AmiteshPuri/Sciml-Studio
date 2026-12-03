@@ -27,7 +27,7 @@ from ses.record.run import Run, write_json_atomic
 from ses.report.html import fmt, interval_text, render
 from ses.score import metrics as M
 from ses.score.scorer import BlockSource, FrameSource, Scoring, score
-from ses.score.summary import ALL, Summary, summarise, values_for
+from ses.score.summary import ALL, ALL_LEADS, Summary, lead_text, summarise, values_for
 
 log = logging.getLogger("ses")
 
@@ -79,8 +79,8 @@ def _series(scoring: Scoring, summary: Summary) -> dict[str, tuple[list, list, l
         return {}
     series = {}
     for name in scoring.tables:
-        rows = sorted((r for r in summary.rows if r.predictor == name and r.metric == p.metric and r.variable == p.variable),
-                      key=lambda r: r.lead)
+        rows = sorted((r for r in summary.rows if r.predictor == name and r.metric == p.metric and r.variable == p.variable
+                       and r.lead >= 0), key=lambda r: r.lead)
         if rows:
             series[name] = ([r.lead for r in rows], [r.mean.estimate for r in rows], [r.mean.low for r in rows],
                             [r.mean.high for r in rows])
@@ -111,7 +111,11 @@ def _print_result(run: Run, summary: Summary, findings: list[Finding]) -> None:
     p = summary.primary
     if p is not None:
         var = "mean over variables" if p.variable == ALL else p.variable
-        out(f"\n{p.metric} of {var} at lead {p.lead}: {interval_text(p)}, {p.mean.n_cases} cases")
+        out(f"\n{p.metric} of {var} {lead_text(p.lead)}: {interval_text(p)}, {p.mean.n_cases} cases")
+    for r in summary.rows:
+        if r.predictor == "model" and r.lead == ALL_LEADS and p is not None and (r.metric, r.variable) != (p.metric, p.variable) \
+                and r.variable == p.variable:
+            out(f"  {r.metric} {lead_text(r.lead)}: {interval_text(r)}")
     for c in summary.comparisons:
         out(f"  against {c.control}: difference {fmt(c.difference.estimate)} [{fmt(c.difference.low)}, {fmt(c.difference.high)}], "
             f"skill {fmt(c.skill.estimate)}, smallest detectable difference {fmt(c.smallest_detectable)}")
@@ -167,8 +171,11 @@ def _pair(pred: DataFile, ref: DataFile, pairs: list[str] | None) -> list[tuple[
     if pairs:
         out_ = []
         for p in pairs:
-            a, _, b = p.partition("=")
-            out_.append((b.split("/")[-1] if b else a.split("/")[-1], a, b or a))
+            name, sep, mapping = p.partition(":")
+            if not sep:
+                name, mapping = "", p
+            a, _, b = mapping.partition("=")
+            out_.append((name or (b or a).split("/")[-1], a, b or a))
         return out_
     if len(pred.arrays) == 1 and len(ref.arrays) == 1:
         (a,), (b,) = pred.arrays, ref.arrays
@@ -205,35 +212,50 @@ def cmd_quick(args: argparse.Namespace) -> int:
             raise SesError(f"the predictions have {n} cases and the reference only {ref_shape[ref_layout.axis('case')]}")
         frames = inputs = None
         leads = [0]
+        skip = args.skip
+        if skip and args.ref_time_start:
+            raise SesError("use --skip (input frames present in both files) or --ref-time-start (predictions start later), not both")
         if layout.time_dim:
-            steps = shape[layout.axis(layout.time_dim)]
-            start = args.ref_time_start
+            steps = shape[layout.axis(layout.time_dim)] - skip
+            start = skip or args.ref_time_start
+            if steps < 1:
+                raise SesError(f"--skip {skip} leaves no frames to score")
             if ref_layout.time_dim is None or ref_shape[ref_layout.axis(ref_layout.time_dim)] < start + steps:
-                raise SesError(f"the reference needs {start + steps} frames from --ref-time-start {start}")
+                raise SesError(f"the reference needs {start + steps} frames from frame {start}")
             frames = [[start + j for j in range(steps)]]
             inputs = [start - 1] if start >= 1 else None
             leads = list(range(1, steps + 1))
+            if skip:
+                notes.append(f"the first {skip} frames of both files are inputs and are not scored")
+        elif skip:
+            raise SesError("--skip needs a time axis")
         names_p = {v: p for v, p, _ in pairs}
         names_r = {v: r for v, _, r in pairs}
         per = args.frames_per_case
         positions = list(range(n))
         case_ids = [i // per for i in positions] if per else positions
         truth = FrameSource(ref, names_r, ref_layout, positions, frames, inputs)
-        predictors = {"model": BlockSource(pred, names_p, layout, positions)}
+        predictors = {"model": BlockSource(pred, names_p, layout, positions, slice(skip, None) if skip else None)}
         if inputs is not None:
             predictors["persistence"] = truth.persistence
         else:
-            notes.append("no persistence control: pass --ref-time-start K when the predictions start at frame K")
+            notes.append("no persistence control: pass --ref-time-start K or --skip K when frame K is the first predicted one")
         if per:
             notes.append(f"{per} consecutive entries form one case: intervals resample whole cases (rule S005)")
-        metric_ids = ["rel_l2@1", "rmse@1", "vrmse@1"] + (["valid_time@1"] if frames else [])
+        metric_ids = ["rel_l2@1", "rmse@1", "vrmse@1"] + (["valid_time@1", "rel_l2_joint@1"] if frames else [])
         if args.band:
             metric_ids.append("spectrum_log_error@2")
             notes.append(f"spectra up to shell {args.band}, with periodic axes as declared by --band")
         variable = pairs[0][0] if len(pairs) == 1 else ALL
-        primary = {"metric": "rel_l2@1", "variable": variable, "lead": args.primary_lead if args.primary_lead is not None else leads[-1]}
+        if args.primary_lead is None:
+            lead = leads[-1]
+        elif args.primary_lead == "all":
+            lead = ALL_LEADS
+        else:
+            lead = int(args.primary_lead)
+        primary = {"metric": "rel_l2@1", "variable": variable, "lead": lead}
         config = {"command": "quick", "pred": str(args.pred), "ref": str(args.ref), "pairs": pairs, "dims": list(layout.dims),
-                  "ref_dims": list(ref_layout.dims), "ref_time_start": args.ref_time_start, "frames_per_case": per,
+                  "ref_dims": list(ref_layout.dims), "ref_time_start": args.ref_time_start, "skip": skip, "frames_per_case": per,
                   "band": args.band, "metrics": metric_ids, "primary": primary, "n_boot": args.n_boot, "seed": args.seed}
         inputs_meta = [{"role": "predictions", "path": str(args.pred), "id": quick_id(args.pred)},
                        {"role": "reference", "path": str(args.ref), "id": quick_id(args.ref)}]
@@ -358,15 +380,18 @@ def build_parser() -> argparse.ArgumentParser:
     q = sub.add_parser("quick", help="score a predictions file against a reference file, no cards needed")
     q.add_argument("pred", help="predictions: .npz, .npy, .h5")
     q.add_argument("ref", help="reference: .npz, .npy, .h5")
-    q.add_argument("--var", action="append", metavar="PRED=REF", help="pair arrays when names differ; repeat per variable")
+    q.add_argument("--var", action="append", metavar="[NAME:]PRED=REF",
+                   help="pair arrays when names differ, optionally naming the variable; repeat per variable")
     q.add_argument("--dims", help="axes of the predictions, for example case,time,y,x")
     q.add_argument("--ref-dims", help="axes of the reference, if they differ from the predictions'")
     q.add_argument("--ref-time-start", type=int, default=0, metavar="K",
                    help="reference frame of the first predicted frame; K >= 1 also adds a persistence control")
+    q.add_argument("--skip", type=int, default=0, metavar="K",
+                   help="the first K frames of both files are inputs: score from frame K on, with a persistence control")
     q.add_argument("--frames-per-case", type=int, default=0, metavar="N",
                    help="N consecutive entries of the case axis belong to one case, such as frames of one trajectory")
     q.add_argument("--band", type=int, help="periodic axes: add spectrum_log_error@2 over shells 1..BAND")
-    q.add_argument("--primary-lead", type=int, help="lead of the primary endpoint (default: the last)")
+    q.add_argument("--primary-lead", help="lead of the primary endpoint, or 'all' for the mean over leads (default: the last)")
     for p in (q,):
         p.add_argument("--out", help="folder for the run directory (default $SES_HOME/runs or ./runs)")
         p.add_argument("--n-boot", type=int, default=10000)

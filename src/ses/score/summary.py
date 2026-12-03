@@ -69,13 +69,22 @@ class Summary:
     primary_spec: dict = field(default_factory=dict)
 
 
+ALL_LEADS = WHOLE_ROLLOUT
+
+
+def lead_text(lead: int) -> str:
+    return "over all leads" if lead == ALL_LEADS else f"at lead {lead}"
+
+
 def values_for(table: ScoreTable, metric: str, variable: str, lead: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """(case, offset, value) for one cell; variable ``all`` averages the variables of each (case, offset)."""
-    if variable != ALL:
-        s = table.select(metric, variable, lead)
-        return s["case"], s["offset"], s["value"]
-    s = table.select(metric, None, lead)
-    if len(s["value"]) == 0:
+    """(case, offset, value) for one cell of a summary.
+
+    Variable ``all`` averages the variables of each (case, offset); lead -1 averages the leads of each
+    (case, offset). With equal counts per lead this is the reduction order of docs/05: space, variable,
+    lead, then case. For a per-rollout metric such as valid_time@1, lead -1 selects its single value.
+    """
+    s = table.select(metric, None if variable == ALL else variable, None if lead == ALL_LEADS else lead)
+    if len(s["value"]) == 0 or (variable != ALL and lead != ALL_LEADS):
         return s["case"], s["offset"], s["value"]
     keys = np.stack([s["case"], s["offset"]], axis=1)
     uniq, inv = np.unique(keys, axis=0, return_inverse=True)
@@ -125,8 +134,11 @@ def summarise(scoring: Scoring, primary: dict, n_boot: int = 10000, seed: int = 
             variables = table.variables(metric)
             if len(variables) > 1:
                 variables = variables + [ALL]
+            leads = table.leads(metric)
+            if sum(lead >= 0 for lead in leads) > 1:
+                leads = leads + [ALL_LEADS]
             for var in variables:
-                for lead in table.leads(metric):
+                for lead in leads:
                     cases, _, vals = values_for(table, metric, var, lead)
                     rows.append(_row(name, metric, var, lead, cases, vals, n_boot, seed))
     fails = {name: (scoring.diverged[name] / scoring.blocks if scoring.blocks else 0.0) for name in scoring.tables}

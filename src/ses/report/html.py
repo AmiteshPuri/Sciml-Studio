@@ -13,7 +13,7 @@ from typing import Any
 
 from ses.check.engine import Finding
 from ses.core.cards import load_spec
-from ses.score.summary import ALL, Row, Summary
+from ses.score.summary import ALL, Row, Summary, lead_text
 
 CSS = """
 :root{--bg:#f6f8fa;--panel:#fff;--ink:#16212c;--ink2:#4f5d6b;--rule:#d5dde4;--accent:#0f7372;--block:#a32d24;
@@ -181,7 +181,7 @@ def render(path: Path, title: str, run: dict, summary: Summary, findings: list[F
         parts.append(f"<p>No row matches the primary endpoint {_e(spec)}.</p>")
     else:
         var = "the mean over variables" if p.variable == ALL else p.variable
-        parts.append(f"<p class='lead'><b>{_e(p.metric)}</b> of {_e(var)} at lead {p.lead}: "
+        parts.append(f"<p class='lead'><b>{_e(p.metric)}</b> of {_e(var)} {_e(lead_text(p.lead))}: "
                      f"<b>{_e(interval_text(p))}</b>, over {p.mean.n_cases} cases"
                      f"{f' and {p.mean.n_values} values' if p.mean.n_values != p.mean.n_cases else ''}.</p>")
         for c in summary.comparisons:
@@ -220,7 +220,7 @@ def render(path: Path, title: str, run: dict, summary: Summary, findings: list[F
                      f"<th>Censored</th><th>Blocks</th></tr>{rows}</table></div>")
     parts.append("<h2>All summaries</h2>")
     for name in dict.fromkeys(r.predictor for r in summary.rows):
-        rows = "".join(f"<tr><td><code>{_e(r.metric)}</code></td><td>{_e(r.variable)}</td><td class='n'>{r.lead}</td>"
+        rows = "".join(f"<tr><td><code>{_e(r.metric)}</code></td><td>{_e(r.variable)}</td><td class='n'>{'all' if r.lead < 0 else r.lead}</td>"
                        f"<td>{_e(interval_text(r))}</td><td class='n'>{fmt(r.median)}</td><td class='n'>{fmt(r.p95)}</td>"
                        f"<td class='n'>{fmt(r.worst)} (case {r.worst_case})</td><td class='n'>{r.mean.n_cases}</td></tr>"
                        for r in summary.rows if r.predictor == name)

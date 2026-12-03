@@ -141,11 +141,11 @@ ul, ol { margin: 0; padding-left: 1.2rem; max-width: 72ch; } li + li { margin-to
     <p class="muted">The brief asks how accurate a model is. The evidence gathered for this design says another question comes first: would the evaluation have noticed if something were wrong?</p>
   </div>
   <div class="cert"><dl>
-    <div><dt>Phase</dt><dd>Design done. S0, the card language, done and passed. No product code yet.</dd></div>
+    <div><dt>Phase</dt><dd>S0 and S1 done and passed: the card language, and <code>ses</code> scoring stored predictions. No model is run yet.</dd></div>
     <div><dt>Date</dt><dd><span class="num">2026-12-01</span>, updated <span class="num">2026-12-03</span></dd></div>
     <div><dt>Basis</dt><dd>Your 15-page brief, your two PDE repositories, 13 experiments on your data, about 270 packages and 100 repositories checked, PINNeAPPle's source, primary documentation</dd></div>
-    <div><dt>Full text</dt><dd>13 design files in <a href="https://github.com/AmiteshPuri/Sciml-Studio/tree/main/docs">docs</a>, the card language in <a href="https://github.com/AmiteshPuri/Sciml-Studio/tree/main/spec">spec</a> and 51 cards in <a href="https://github.com/AmiteshPuri/Sciml-Studio/tree/main/cards">cards</a>, every number with its script or source</dd></div>
-    <div><dt>Waiting for</dt><dd>Your review of the cards written for your three datasets, then S1</dd></div>
+    <div><dt>Full text</dt><dd>14 design files in <a href="https://github.com/AmiteshPuri/Sciml-Studio/tree/main/docs">docs</a>, the card language in <a href="https://github.com/AmiteshPuri/Sciml-Studio/tree/main/spec">spec</a>, 51 cards in <a href="https://github.com/AmiteshPuri/Sciml-Studio/tree/main/cards">cards</a> and the ses package in <a href="https://github.com/AmiteshPuri/Sciml-Studio/tree/main/src">src</a>, every number with its script or source</dd></div>
+    <div><dt>Waiting for</dt><dd>Your review of the cards written for your three datasets, and your go-ahead for S2</dd></div>
   </dl></div>
 </header>
 
@@ -740,7 +740,7 @@ flowchart LR
   <p>Revised on 2 December for the wider goal. Each slice is useful on its own and ends with a test that can fail. Sizes are rough guesses at about ten hours a week. S0 to S3m is the smallest honest product, about 16 to 17 weeks.</p>
   <div class="scroll"><table class="first"><thead><tr><th>Slice</th><th>You can then</th><th>Exit test</th><th>Learning project that feeds it</th><th class="n">Weeks</th></tr></thead><tbody>
     <tr><td>S0 Paper prototype <span class="tag t-keep">done, passed</span></td><td>argue about the language while it is cheap</td><td>cards for your three datasets, one ODE, one SDE and the cylinder case, every field filled or marked unknown</td><td></td><td class="n">1&ndash;2</td></tr>
-    <tr><td>S1 Score a file</td><td>judge any stored prediction, PDE or ODE</td><td>reproduces a public prediction file; grid and ODE known-answer tests pass; a pixel-level split is blocked</td><td>1D advection-diffusion: exact solutions, observed order</td><td class="n">5</td></tr>
+    <tr><td>S1 Score a file <span class="tag t-keep">done, passed</span></td><td>judge any stored prediction, PDE or ODE</td><td>reproduces a public prediction file; grid and ODE known-answer tests pass; a pixel-level split is blocked</td><td>1D advection-diffusion: exact solutions, observed order</td><td class="n">5</td></tr>
     <tr><td>S2 Trust the reference</td><td>audit data before training on it</td><td>finds the debris unaided, reproduces the canary matrix, finds planted duplicates</td><td>Burgers, cavity, channel, plus a short spectral module</td><td class="n">3</td></tr>
     <tr><td>S3 Run a model</td><td>test a model in its own environment, in WSL2</td><td>survives a random kill with byte-identical scores; a Windows block is reported as an environment error</td><td></td><td class="n">5</td></tr>
     <tr><td>S3m Clickable mock</td><td>know the explorers work before building them</td><td>4 of 5 participants meet G4 and G9</td><td></td><td class="n">2</td></tr>

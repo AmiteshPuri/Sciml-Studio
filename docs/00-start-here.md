@@ -1,8 +1,8 @@
 # SciML Studio: concept and system design
 
-## Update, 2026-12-03: S1 built
+## Update, 2026-12-03: S1 done
 
-S1 is built and tested: `ses quick`, `ses score`, `ses check`, `ses cards`, `ses selftest`, with 67 tests. It reproduces evidence A1 on your data to 1e-9 with the product code. One exit test is open, reproducing a public prediction file. See [13](13-s1-score-a-file.md).
+S1 is done and all three exit tests pass: `ses quick`, `ses score`, `ses check`, `ses cards`, `ses selftest`, with 69 tests. It reproduces evidence A1 on your data to 1e-9 and a published PDEBench result (3.45e-4) with all 1000 stored per-sample scores. Its persistence control showed that published model to be 10 times worse than copying the last input frame (B21). See [13](13-s1-score-a-file.md).
 
 ## Update, 2026-12-03: S0 done
 

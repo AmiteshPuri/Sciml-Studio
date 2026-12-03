@@ -47,13 +47,17 @@ class BlockSource:
         positions: Index along the case axis for each case position.
     """
 
-    def __init__(self, file: DataFile, names: dict[str, str], layout: Layout, positions: Sequence[int]) -> None:
+    def __init__(self, file: DataFile, names: dict[str, str], layout: Layout, positions: Sequence[int],
+                 time_slice: slice | None = None) -> None:
         self.file, self.names, self.layout, self.positions = file, names, layout, list(positions)
+        self.time_slice = time_slice
 
     def __call__(self, pos: int, var: str) -> np.ndarray:
         dims = list(self.layout.dims)
-        idx = [slice(None)] * len(dims)
+        idx: list = [slice(None)] * len(dims)
         idx[dims.index("case")] = self.positions[pos]
+        if self.time_slice is not None and self.layout.time_dim is not None:
+            idx[dims.index(self.layout.time_dim)] = self.time_slice
         arr = self.file.read(self.names[var], tuple(idx))
         dims.remove("case")
         arr, dims = _squeeze_channels(arr, dims)
@@ -157,6 +161,10 @@ def _score_block(table: ScoreTable, case: int, offset: int, var: str, p: np.ndar
                 i = M.first_exceedance(rl2)
                 value = leads[i] if i is not None else leads[-1]
                 table.add(case, offset, [WHOLE_ROLLOUT], var, mid, [value], censored=[i is None])
+            continue
+        if mid == "rel_l2_joint@1":
+            joint = np.inf if first_bad is not None else M.rel_l2_joint(p, r, weights)
+            table.add(case, offset, [WHOLE_ROLLOUT], var, mid, [joint])
             continue
         if mid in M.FIELD:
             vals = rl2 if mid == "rel_l2@1" else M.FIELD[mid](p, r, weights)

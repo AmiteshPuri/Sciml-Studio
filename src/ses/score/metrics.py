@@ -50,6 +50,22 @@ def rel_l2(pred: np.ndarray, ref: np.ndarray, weights: np.ndarray | None = None)
     return np.where(den > 0, out, np.nan)
 
 
+def rel_l2_joint(pred: np.ndarray, ref: np.ndarray, weights: np.ndarray | None = None) -> float:
+    """rel_l2_joint@1: one relative L2 over every lead and point of a block, a per-case scalar.
+
+    This is the "Frobenius" or "global" nRMSE of the PDEBench re-evaluation, without its 1e-20.
+
+    Args:
+        pred: Prediction, shape (lead, *space).
+        ref: Reference, same shape.
+        weights: Quadrature weights over space, or None for equal weights.
+    """
+    w = 1.0 if weights is None else weights
+    num = float(np.sqrt((w * (pred - ref) ** 2).sum()))
+    den = float(np.sqrt((w * ref * ref).sum()))
+    return num / den if den > 0 else float("nan")
+
+
 def rmse(pred: np.ndarray, ref: np.ndarray, weights: np.ndarray | None = None) -> np.ndarray:
     """rmse@1: sqrt(mean_x w e^2) per lead."""
     return np.sqrt(_wmean((pred - ref) ** 2, weights))
@@ -111,6 +127,6 @@ def first_exceedance(series: np.ndarray, threshold: float = VALID_TIME_THRESHOLD
 
 FIELD: dict[str, Callable[..., np.ndarray]] = {"rel_l2@1": rel_l2, "rmse@1": rmse, "vrmse@1": vrmse}
 SPECTRAL = {"spectrum_log_error@2": spectrum_log_error}
-SERIES = ("valid_time@1",)
+SERIES = ("valid_time@1", "rel_l2_joint@1")
 SUMMARY = ("worst_case@1", "fail_rate@1")
 IMPLEMENTED = tuple(FIELD) + tuple(SPECTRAL) + SERIES + SUMMARY

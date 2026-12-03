@@ -14,6 +14,7 @@ metrics:
   rel_l2@1:              {family: pointwise, needs: {truth: [deterministic]}, defined_in: "docs/05, section 4"}
   vrmse@1:               {family: pointwise, needs: {truth: [deterministic]}, defined_in: "docs/05, section 4"}
   rmse@1:                {family: pointwise, needs: {truth: [deterministic]}, defined_in: "sqrt(mean_x w e^2) per (case, variable, lead), no normalisation (new in S1)"}
+  rel_l2_joint@1:        {family: pointwise, needs: {truth: [deterministic], time: true}, defined_in: "sqrt(sum over leads and space of w e^2) / sqrt(sum of w u^2) per (case, variable): the Frobenius or global nRMSE of the PDEBench re-evaluation, without its 1e-20 (new in S1)"}
   worst_case@1:          {family: pointwise, needs: {truth: [deterministic]}, defined_in: "docs/05, section 4"}
   spectrum_log_error@2:  {family: statistical, needs: {support: [grid], band: true, periodic: true}, defined_in: "docs/05, section 4"}
   valid_time@1:          {family: trajectory, needs: {truth: [deterministic], time: true}, defined_in: "docs/05, section 4"}

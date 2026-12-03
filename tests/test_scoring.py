@@ -87,6 +87,24 @@ def test_quick_keeps_a_diverged_case_in_the_denominator(tmp_path):
     assert s["primary"]["median"] == pytest.approx(0.05, abs=1e-12)
 
 
+def test_quick_skip_scores_after_the_inputs_over_all_leads_and_jointly(tmp_path):
+    rng = np.random.default_rng(5)
+    target = rng.normal(size=(25, 32, 9, 1))
+    pred = target.copy()
+    pred[:, :, 3:] *= 1.2
+    np.savez(tmp_path / "f.npz", preds=pred, targets=target)
+    f, out = str(tmp_path / "f.npz"), tmp_path / "runs"
+    assert main(["quick", f, f, "--var", "u:preds=targets", "--dims", "case,x,time,channel", "--skip", "3",
+                 "--primary-lead", "all", "--out", str(out), "--n-boot", "300"]) == 0
+    s = _summary(out)
+    assert (s["primary"]["lead"], s["primary"]["variable"]) == (-1, "u")
+    assert s["primary"]["mean"]["estimate"] == pytest.approx(0.2, abs=1e-12)
+    table = __import__("pyarrow.parquet", fromlist=["x"]).read_table(_run_dir(out) / "scores-model.parquet").to_pydict()
+    joint = [v for m, v in zip(table["metric"], table["value"]) if m == "rel_l2_joint@1"]
+    assert len(joint) == 25 and np.allclose(joint, 0.2, atol=1e-12)
+    assert [c["control"] for c in s["comparisons"]] == ["persistence"]
+
+
 def test_quick_asks_which_axis_is_which_when_it_cannot_tell(tmp_path, capsys):
     ref = np.zeros((30, 16, 16))
     np.savez(tmp_path / "ref.npz", w=ref + 1)

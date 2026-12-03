@@ -6,7 +6,7 @@ You bring a model (yours, someone else's or a public checkpoint), or only its st
 
 ## Status
 
-**S1 in progress.** Decisions D1 to D11 are accepted. S0, the card language, passed its exit test ([spec/s0-findings.md](spec/s0-findings.md)). S1, scoring a stored prediction file, is built and tested; one exit test, reproducing a public prediction file, is open ([docs/13-s1-score-a-file.md](docs/13-s1-score-a-file.md)). No model is run yet: that is S3.
+**S0 and S1 done.** Decisions D1 to D11 are accepted. S0, the card language, passed its exit test ([spec/s0-findings.md](spec/s0-findings.md)). S1, scoring a stored prediction file, passed all three of its exit tests, including the reproduction of a published PDEBench result ([docs/13-s1-score-a-file.md](docs/13-s1-score-a-file.md)). No model is run yet: that is S3.
 
 ## Read this first
 
@@ -43,7 +43,7 @@ ses quick preds.npz ref.h5           # score a file, no cards
 ses check li2021-bring-predictions@1  # rules only, cards in ./cards
 ses score preds.npz --plan li2021-bring-predictions@1
 ses cards                             # validate every card
-pytest                                # 67 tests; set SES_ROOT_STUDIES to include the study-data reproductions
+pytest                                # 69 tests; SES_ROOT_STUDIES and SES_ROOT_PUBLIC add the real-data reproductions
 ```
 
 Each run writes `runs/<run_id>/` with a manifest, logs, per-case score tables and a self-contained HTML report.
